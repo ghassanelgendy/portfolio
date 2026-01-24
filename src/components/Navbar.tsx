@@ -13,8 +13,12 @@ const Navbar = () => {
     <header className="sticky top-4 z-20 mb-6 rounded-2xl border border-white/10 bg-[#0b1224]/70 px-4 py-3 shadow-glow-sky backdrop-blur">
       <div className="flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-sky-700 text-lg font-semibold text-white">
-            GE
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-sky-700 text-white">
+            <img
+              src="/android-chrome-192x192.png"
+              alt="Ghassan El Gendy"
+              className="h-9 w-9"
+            />
           </div>
           <div className="leading-tight">
             <p className="text-xs uppercase tracking-[0.24em] text-slate-400">

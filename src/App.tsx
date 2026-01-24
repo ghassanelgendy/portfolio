@@ -95,8 +95,8 @@ function AppContent() {
     <div className="min-h-screen text-slate-100">
       <div className="relative">
         <div className="pointer-events-none absolute inset-0 opacity-60">
-          <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-sky-500 blur-3xl" />
-          <div className="absolute right-0 top-10 h-72 w-72 rounded-full bg-sky-600 blur-3xl" />
+          <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-sky-500 blur-3xl spotlight-slow-a" />
+          <div className="absolute right-0 top-10 h-72 w-72 rounded-full bg-sky-600 blur-3xl spotlight-slow-b" />
         </div>
 
         <div className="relative mx-auto max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">

@@ -10,6 +10,19 @@ export default function ECard() {
     fetchSettings().then(setSettings);
   }, []);
 
+  useEffect(() => {
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+    };
+  }, []);
+
   const whatsappMessage = "I just got the number from the e-card!";
   const whatsapp = `https://wa.me/201120766619?text=${encodeURIComponent(whatsappMessage)}`;
   const linkedin = settings?.socials?.linkedin || "";
@@ -18,13 +31,17 @@ export default function ECard() {
   return (
     <div className="flex min-h-[70vh] items-center justify-center py-10">
       <section className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-white/10 bg-[#0b1224]/80 p-6 shadow-2xl shadow-black/30 sm:p-8">
-        <div className="pointer-events-none absolute -left-12 -top-10 h-40 w-40 rounded-full bg-sky-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-12 right-0 h-40 w-40 rounded-full bg-sky-400/10 blur-3xl" />
+        <div className="pointer-events-none absolute -left-12 -top-10 h-40 w-40 rounded-full bg-sky-500/20 blur-3xl spotlight-slow-a" />
+        <div className="pointer-events-none absolute -bottom-12 right-0 h-40 w-40 rounded-full bg-sky-400/10 blur-3xl spotlight-slow-b" />
 
         <div className="relative space-y-6">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-sky-700 text-lg font-semibold text-white">
-              GE
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-sky-700 text-white">
+              <img
+                src="/android-chrome-192x192.png"
+                alt="Ghassan El Gendy"
+                className="h-12 w-12"
+              />
             </div>
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
@@ -37,6 +54,10 @@ export default function ECard() {
                 Cloud & DevOps Engineer
               </p>
             </div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-slate-200">
+            Hey there, stargazer! Welcome to the shortest tour of my universe.
+          
           </div>
 
           <div className="grid gap-3 text-sm sm:grid-cols-3">

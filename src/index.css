@@ -18,6 +18,8 @@ body {
   --sb-track-color: #1f4252;
   --sb-thumb-color: #2693e8;
   --sb-size: 3px;
+  --bg-x: 0px;
+  --bg-y: 0px;
   margin: 0;
   min-height: 100vh;
   font-family: "Space Grotesk", "Manrope", system-ui, sans-serif;
@@ -25,6 +27,25 @@ body {
     radial-gradient(circle at calc(80% + var(--bg-x)) calc(5% + var(--bg-y)), rgba(56, 189, 248, 0.12), transparent 20%),
     linear-gradient(135deg, #050b16, #0b1224);
   color: #e2e8f0;
+}
+
+@keyframes background-drift {
+  0% {
+    --bg-x: 0px;
+    --bg-y: 0px;
+  }
+  50% {
+    --bg-x: 18px;
+    --bg-y: -14px;
+  }
+  100% {
+    --bg-x: -12px;
+    --bg-y: 16px;
+  }
+}
+
+body {
+  animation: background-drift 24s ease-in-out infinite;
 }
 
 body::-webkit-scrollbar {
@@ -58,6 +79,43 @@ body::-webkit-scrollbar-thumb {
 
 .float-blob {
   will-change: transform, opacity;
+}
+
+.spotlight-slow-a,
+.spotlight-slow-b {
+  will-change: transform;
+}
+
+@keyframes spotlight-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -10px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-12px, 16px, 0) scale(0.98);
+  }
+}
+
+@keyframes spotlight-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 12px, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(16px, -8px, 0) scale(1);
+  }
+}
+
+.spotlight-slow-a {
+  animation: spotlight-drift-a 22s ease-in-out infinite;
+}
+
+.spotlight-slow-b {
+  animation: spotlight-drift-b 26s ease-in-out infinite;
 }
 
 .glass {
@@ -168,6 +226,15 @@ body::-webkit-scrollbar-thumb {
 
 /* Reduced motion - show cards statically */
 @media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+
+  .spotlight-slow-a,
+  .spotlight-slow-b {
+    animation: none;
+  }
+
   .cert-cards li {
     position: relative !important;
     opacity: 1 !important;
