@@ -1,12 +1,15 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { supabase } from '../lib/supabase';
+import { getSupabase } from '../lib/supabase';
 import TiltCard from '../components/ui/TiltCard';
 import { cn } from '../lib/utils';
 import { useModalAnimation } from '../hooks/useModalAnimation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGsap } from '../hooks/useGsap';
+import type { Database } from '../types/database.types';
+
+type ProjectsRow = Database['public']['Tables']['projects']['Row'];
 
 interface ImageItem {
     url: string;
@@ -58,7 +61,7 @@ export default function Projects() {
     const loadProjects = async () => {
         try {
             setLoading(true);
-            const { data, error } = await supabase
+            const { data, error } = await getSupabase()
                 .from('projects')
                 .select('*')
                 .eq('status', 'published')
@@ -67,9 +70,9 @@ export default function Projects() {
             if (error) throw error;
 
             // Parse images JSON if needed
-            const parsedProjects = (data || []).map((p) => ({
+            const parsedProjects = ((data || []) as ProjectsRow[]).map((p) => ({
                 ...p,
-                images: Array.isArray(p.images) ? p.images : [],
+                images: Array.isArray(p.images) ? (p.images as unknown as ImageItem[]) : [],
             }));
 
             setProjects(parsedProjects);

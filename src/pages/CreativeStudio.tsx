@@ -1,9 +1,12 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { supabase } from '../lib/supabase';
+import { getSupabase } from '../lib/supabase';
 import TiltCard from '../components/ui/TiltCard';
 import { cn } from '../lib/utils';
 import { useModalAnimation } from '../hooks/useModalAnimation';
+import type { Database } from '../types/database.types';
+
+type GraphicsRow = Database['public']['Tables']['graphics']['Row'];
 
 // Types
 interface Graphic {
@@ -82,12 +85,12 @@ export default function CreativeStudio() {
             setLoading(true);
 
             const [graphicsResult, reelsResult] = await Promise.all([
-                supabase
+                getSupabase()
                     .from('graphics')
                     .select('*')
                     .eq('status', 'published')
                     .order('created_at', { ascending: false }),
-                supabase
+                getSupabase()
                     .from('reels')
                     .select('*')
                     .eq('status', 'published')
@@ -97,9 +100,9 @@ export default function CreativeStudio() {
             if (graphicsResult.error) throw graphicsResult.error;
             if (reelsResult.error) throw reelsResult.error;
 
-            setGraphics((graphicsResult.data || []).map((g) => ({
+            setGraphics(((graphicsResult.data || []) as GraphicsRow[]).map((g) => ({
                 ...g,
-                asset_urls: Array.isArray(g.asset_urls) ? g.asset_urls : []
+                asset_urls: Array.isArray(g.asset_urls) ? (g.asset_urls as string[]) : []
             })));
             setReels(reelsResult.data || []);
         } catch (err) {

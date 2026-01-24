@@ -1,4 +1,5 @@
-import { ReactNode, useEffect, useRef } from "react";
+import type { ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import gsap from "gsap";
 
@@ -57,7 +58,7 @@ export default function PageTransition({ children }: PageTransitionProps) {
         "-=0.18"
       );
 
-    return () => tl.kill();
+    return () => { tl.kill(); };
   }, [location.pathname]);
 
   return (

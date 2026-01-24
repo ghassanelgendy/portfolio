@@ -8,6 +8,7 @@ import {
     Alert,
 } from '../../components/admin/FormComponents';
 import { settingsService } from '../../services/admin';
+import type { Json } from '../../types/database.types';
 
 interface SocialsData {
     email?: string;
@@ -76,8 +77,8 @@ export default function SettingsManager() {
                 availability_status: formData.availability_status || null,
                 hero_copy: formData.hero_copy || null,
                 cv_url: formData.cv_url || null,
-                socials: formData.socials,
-                seo_defaults: formData.seo_defaults,
+                socials: formData.socials as Json,
+                seo_defaults: formData.seo_defaults as Json,
             });
             setSuccess('Settings saved successfully');
             loadSettings();

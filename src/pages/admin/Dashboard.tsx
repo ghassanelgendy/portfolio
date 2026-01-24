@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { dashboardService } from '../../services/admin';
-import { supabase } from '../../lib/supabase';
+import { getSupabase } from '../../lib/supabase';
 import { cn } from '../../lib/utils';
 
 interface Stats {
@@ -43,7 +43,7 @@ export default function Dashboard() {
         
         try {
             // Try to read the user's own record from users table
-            const { data, error } = await supabase
+            const { data, error } = await getSupabase()
                 .from('users')
                 .select('id, email, role')
                 .eq('id', user.id)

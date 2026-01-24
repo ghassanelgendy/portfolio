@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { supabase } from "../lib/supabase";
+import { getSupabase } from "../lib/supabase";
 import { cn } from "../lib/utils";
 
 export default function Login() {
@@ -20,7 +20,7 @@ export default function Login() {
         setError(null);
 
         try {
-            const { error } = await supabase.auth.signInWithPassword({
+            const { error } = await getSupabase().auth.signInWithPassword({
                 email,
                 password,
             });

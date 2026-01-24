@@ -1,12 +1,13 @@
-import { useEffect, RefObject } from "react";
+import { useEffect } from "react";
+import type { RefObject } from "react";
 import gsap from "gsap";
 
 interface ModalAnimationOptions {
   isClosing: boolean;
   onClosed: () => void;
-  overlayRef: RefObject<HTMLElement>;
-  panelRef: RefObject<HTMLElement>;
-  morphRef?: RefObject<SVGPathElement>;
+  overlayRef: RefObject<HTMLElement | null>;
+  panelRef: RefObject<HTMLElement | null>;
+  morphRef?: RefObject<SVGPathElement | null>;
 }
 
 export function useModalAnimation({
@@ -52,7 +53,7 @@ export function useModalAnimation({
         "-=0.1"
       );
 
-    return () => tl.kill();
+    return () => { tl.kill(); };
   }, [overlayRef, panelRef, morphRef]);
 
   useEffect(() => {
@@ -103,6 +104,6 @@ export function useModalAnimation({
       "-=0.12"
     );
 
-    return () => tl.kill();
+    return () => { tl.kill(); };
   }, [isClosing, onClosed, overlayRef, panelRef, morphRef]);
 }

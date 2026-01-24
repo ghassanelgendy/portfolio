@@ -1,9 +1,12 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { supabase } from '../lib/supabase';
+import { getSupabase } from '../lib/supabase';
 import TiltCard from '../components/ui/TiltCard';
 import { cn } from '../lib/utils';
 import { useModalAnimation } from '../hooks/useModalAnimation';
+import type { Database } from '../types/database.types';
+
+type HobbiesRow = Database['public']['Tables']['hobbies']['Row'];
 
 // Types
 interface BlogPost {
@@ -82,12 +85,12 @@ export default function FunZone() {
             setLoading(true);
             
             const [blogResult, hobbiesResult] = await Promise.all([
-                supabase
+                getSupabase()
                     .from('blog_posts')
                     .select('*')
                     .eq('status', 'published')
                     .order('published_at', { ascending: false }),
-                supabase
+                getSupabase()
                     .from('hobbies')
                     .select('*')
                     .eq('status', 'published')
@@ -98,9 +101,9 @@ export default function FunZone() {
             if (hobbiesResult.error) throw hobbiesResult.error;
 
             setBlogPosts(blogResult.data || []);
-            setHobbies((hobbiesResult.data || []).map((h) => ({
+            setHobbies(((hobbiesResult.data || []) as HobbiesRow[]).map((h) => ({
                 ...h,
-                media_urls: Array.isArray(h.media_urls) ? h.media_urls : []
+                media_urls: Array.isArray(h.media_urls) ? (h.media_urls as string[]) : []
             })));
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Failed to load content');

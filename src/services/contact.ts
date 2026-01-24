@@ -1,5 +1,5 @@
 
-import { supabase } from "../lib/supabase";
+import { getSupabase } from "../lib/supabase";
 
 export interface ContactSubmission {
     name: string;
@@ -32,10 +32,6 @@ export const submitContactForm = async (submission: ContactSubmission) => {
     // Check rate limit before sending
     checkAndRecordRateLimit();
 
-    if (!supabase) {
-        throw new Error("Supabase client is not initialized");
-    }
-
     const payload = {
         name: submission.name,
         email: submission.email,
@@ -43,7 +39,7 @@ export const submitContactForm = async (submission: ContactSubmission) => {
         source_page: submission.source_page || (typeof window !== 'undefined' ? window.location.pathname : ''),
     };
 
-    const { error } = await supabase.from("contact_submissions").insert(payload);
+    const { error } = await getSupabase().from("contact_submissions").insert(payload as never);
 
     if (error) {
         throw error;

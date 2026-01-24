@@ -12,3 +12,9 @@ if (!supabaseUrl || !supabaseAnonKey) {
 export const supabase: SupabaseClient<Database> | null = supabaseUrl && supabaseAnonKey
     ? createClient<Database>(supabaseUrl, supabaseAnonKey)
     : null;
+
+/** Returns the Supabase client or throws if not configured. Use in services that require Supabase. */
+export function getSupabase(): SupabaseClient<Database> {
+    if (!supabase) throw new Error('Supabase is not configured');
+    return supabase;
+}

@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { getSupabase } from '../lib/supabase';
 import type { Database } from '../types/database.types';
 
 // Type aliases for cleaner code
@@ -46,7 +46,7 @@ export function generateSlug(title: string): string {
 // Projects Service
 export const projectsService = {
     async getAll(): Promise<Project[]> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('projects')
             .select('*')
             .order('created_at', { ascending: false });
@@ -55,7 +55,7 @@ export const projectsService = {
     },
 
     async getById(id: string): Promise<Project | null> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('projects')
             .select('*')
             .eq('id', id)
@@ -65,9 +65,9 @@ export const projectsService = {
     },
 
     async create(project: ProjectInsert): Promise<Project> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('projects')
-            .insert(project)
+            .insert(project as never)
             .select()
             .single();
         if (error) throw error;
@@ -75,9 +75,9 @@ export const projectsService = {
     },
 
     async update(id: string, project: ProjectUpdate): Promise<Project> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('projects')
-            .update(project)
+            .update(project as never)
             .eq('id', id)
             .select()
             .single();
@@ -86,7 +86,7 @@ export const projectsService = {
     },
 
     async delete(id: string): Promise<void> {
-        const { error } = await supabase
+        const { error } = await getSupabase()
             .from('projects')
             .delete()
             .eq('id', id);
@@ -94,7 +94,7 @@ export const projectsService = {
     },
 
     async checkSlugExists(slug: string, excludeId?: string): Promise<boolean> {
-        let query = supabase
+        let query = getSupabase()
             .from('projects')
             .select('id')
             .eq('slug', slug);
@@ -109,7 +109,7 @@ export const projectsService = {
 // Graphics Service
 export const graphicsService = {
     async getAll(): Promise<Graphic[]> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('graphics')
             .select('*')
             .order('created_at', { ascending: false });
@@ -118,7 +118,7 @@ export const graphicsService = {
     },
 
     async getById(id: string): Promise<Graphic | null> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('graphics')
             .select('*')
             .eq('id', id)
@@ -128,9 +128,9 @@ export const graphicsService = {
     },
 
     async create(graphic: GraphicInsert): Promise<Graphic> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('graphics')
-            .insert(graphic)
+            .insert(graphic as never)
             .select()
             .single();
         if (error) throw error;
@@ -138,9 +138,9 @@ export const graphicsService = {
     },
 
     async update(id: string, graphic: GraphicUpdate): Promise<Graphic> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('graphics')
-            .update(graphic)
+            .update(graphic as never)
             .eq('id', id)
             .select()
             .single();
@@ -149,7 +149,7 @@ export const graphicsService = {
     },
 
     async delete(id: string): Promise<void> {
-        const { error } = await supabase
+        const { error } = await getSupabase()
             .from('graphics')
             .delete()
             .eq('id', id);
@@ -157,7 +157,7 @@ export const graphicsService = {
     },
 
     async checkSlugExists(slug: string, excludeId?: string): Promise<boolean> {
-        let query = supabase
+        let query = getSupabase()
             .from('graphics')
             .select('id')
             .eq('slug', slug);
@@ -172,7 +172,7 @@ export const graphicsService = {
 // Reels Service
 export const reelsService = {
     async getAll(): Promise<Reel[]> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('reels')
             .select('*')
             .order('created_at', { ascending: false });
@@ -181,7 +181,7 @@ export const reelsService = {
     },
 
     async getById(id: string): Promise<Reel | null> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('reels')
             .select('*')
             .eq('id', id)
@@ -191,9 +191,9 @@ export const reelsService = {
     },
 
     async create(reel: ReelInsert): Promise<Reel> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('reels')
-            .insert(reel)
+            .insert(reel as never)
             .select()
             .single();
         if (error) throw error;
@@ -201,9 +201,9 @@ export const reelsService = {
     },
 
     async update(id: string, reel: ReelUpdate): Promise<Reel> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('reels')
-            .update(reel)
+            .update(reel as never)
             .eq('id', id)
             .select()
             .single();
@@ -212,7 +212,7 @@ export const reelsService = {
     },
 
     async delete(id: string): Promise<void> {
-        const { error } = await supabase
+        const { error } = await getSupabase()
             .from('reels')
             .delete()
             .eq('id', id);
@@ -220,7 +220,7 @@ export const reelsService = {
     },
 
     async checkSlugExists(slug: string, excludeId?: string): Promise<boolean> {
-        let query = supabase
+        let query = getSupabase()
             .from('reels')
             .select('id')
             .eq('slug', slug);
@@ -235,7 +235,7 @@ export const reelsService = {
 // Blog Posts Service
 export const blogPostsService = {
     async getAll(): Promise<BlogPost[]> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('blog_posts')
             .select('*')
             .order('created_at', { ascending: false });
@@ -244,7 +244,7 @@ export const blogPostsService = {
     },
 
     async getById(id: string): Promise<BlogPost | null> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('blog_posts')
             .select('*')
             .eq('id', id)
@@ -254,9 +254,9 @@ export const blogPostsService = {
     },
 
     async create(post: BlogPostInsert): Promise<BlogPost> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('blog_posts')
-            .insert(post)
+            .insert(post as never)
             .select()
             .single();
         if (error) throw error;
@@ -264,9 +264,9 @@ export const blogPostsService = {
     },
 
     async update(id: string, post: BlogPostUpdate): Promise<BlogPost> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('blog_posts')
-            .update(post)
+            .update(post as never)
             .eq('id', id)
             .select()
             .single();
@@ -275,7 +275,7 @@ export const blogPostsService = {
     },
 
     async delete(id: string): Promise<void> {
-        const { error } = await supabase
+        const { error } = await getSupabase()
             .from('blog_posts')
             .delete()
             .eq('id', id);
@@ -283,7 +283,7 @@ export const blogPostsService = {
     },
 
     async checkSlugExists(slug: string, excludeId?: string): Promise<boolean> {
-        let query = supabase
+        let query = getSupabase()
             .from('blog_posts')
             .select('id')
             .eq('slug', slug);
@@ -298,7 +298,7 @@ export const blogPostsService = {
 // Hobbies Service
 export const hobbiesService = {
     async getAll(): Promise<Hobby[]> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('hobbies')
             .select('*')
             .order('created_at', { ascending: false });
@@ -307,7 +307,7 @@ export const hobbiesService = {
     },
 
     async getById(id: string): Promise<Hobby | null> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('hobbies')
             .select('*')
             .eq('id', id)
@@ -317,9 +317,9 @@ export const hobbiesService = {
     },
 
     async create(hobby: HobbyInsert): Promise<Hobby> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('hobbies')
-            .insert(hobby)
+            .insert(hobby as never)
             .select()
             .single();
         if (error) throw error;
@@ -327,9 +327,9 @@ export const hobbiesService = {
     },
 
     async update(id: string, hobby: HobbyUpdate): Promise<Hobby> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('hobbies')
-            .update(hobby)
+            .update(hobby as never)
             .eq('id', id)
             .select()
             .single();
@@ -338,7 +338,7 @@ export const hobbiesService = {
     },
 
     async delete(id: string): Promise<void> {
-        const { error } = await supabase
+        const { error } = await getSupabase()
             .from('hobbies')
             .delete()
             .eq('id', id);
@@ -346,7 +346,7 @@ export const hobbiesService = {
     },
 
     async checkSlugExists(slug: string, excludeId?: string): Promise<boolean> {
-        let query = supabase
+        let query = getSupabase()
             .from('hobbies')
             .select('id')
             .eq('slug', slug);
@@ -361,7 +361,7 @@ export const hobbiesService = {
 // Certs Service
 export const certsService = {
     async getAll(): Promise<Cert[]> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('certs')
             .select('*')
             .order('created_at', { ascending: false });
@@ -370,7 +370,7 @@ export const certsService = {
     },
 
     async getById(id: string): Promise<Cert | null> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('certs')
             .select('*')
             .eq('id', id)
@@ -380,9 +380,9 @@ export const certsService = {
     },
 
     async create(cert: CertInsert): Promise<Cert> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('certs')
-            .insert(cert)
+            .insert(cert as never)
             .select()
             .single();
         if (error) throw error;
@@ -390,9 +390,9 @@ export const certsService = {
     },
 
     async update(id: string, cert: CertUpdate): Promise<Cert> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('certs')
-            .update(cert)
+            .update(cert as never)
             .eq('id', id)
             .select()
             .single();
@@ -401,7 +401,7 @@ export const certsService = {
     },
 
     async delete(id: string): Promise<void> {
-        const { error } = await supabase
+        const { error } = await getSupabase()
             .from('certs')
             .delete()
             .eq('id', id);
@@ -412,7 +412,7 @@ export const certsService = {
 // Badges Service
 export const badgesService = {
     async getAll(): Promise<Badge[]> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('badges')
             .select('*')
             .order('created_at', { ascending: false });
@@ -421,7 +421,7 @@ export const badgesService = {
     },
 
     async getById(id: string): Promise<Badge | null> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('badges')
             .select('*')
             .eq('id', id)
@@ -431,9 +431,9 @@ export const badgesService = {
     },
 
     async create(badge: BadgeInsert): Promise<Badge> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('badges')
-            .insert(badge)
+            .insert(badge as never)
             .select()
             .single();
         if (error) throw error;
@@ -441,9 +441,9 @@ export const badgesService = {
     },
 
     async update(id: string, badge: BadgeUpdate): Promise<Badge> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('badges')
-            .update(badge)
+            .update(badge as never)
             .eq('id', id)
             .select()
             .single();
@@ -452,7 +452,7 @@ export const badgesService = {
     },
 
     async delete(id: string): Promise<void> {
-        const { error } = await supabase
+        const { error } = await getSupabase()
             .from('badges')
             .delete()
             .eq('id', id);
@@ -463,7 +463,7 @@ export const badgesService = {
 // Settings Service
 export const settingsService = {
     async get(): Promise<Settings | null> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('settings')
             .select('*')
             .single();
@@ -472,9 +472,9 @@ export const settingsService = {
     },
 
     async upsert(settings: SettingsUpdate): Promise<Settings> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('settings')
-            .upsert({ id: true, ...settings })
+            .upsert({ id: true, ...settings } as never)
             .select()
             .single();
         if (error) throw error;
@@ -485,7 +485,7 @@ export const settingsService = {
 // Contact Submissions Service (Read-only for admin)
 export const contactSubmissionsService = {
     async getAll(): Promise<ContactSubmission[]> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('contact_submissions')
             .select('*')
             .order('created_at', { ascending: false });
@@ -494,7 +494,7 @@ export const contactSubmissionsService = {
     },
 
     async getById(id: string): Promise<ContactSubmission | null> {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
             .from('contact_submissions')
             .select('*')
             .eq('id', id)
@@ -504,7 +504,7 @@ export const contactSubmissionsService = {
     },
 
     async delete(id: string): Promise<void> {
-        const { error } = await supabase
+        const { error } = await getSupabase()
             .from('contact_submissions')
             .delete()
             .eq('id', id);
@@ -534,14 +534,14 @@ export const dashboardService = {
             badges,
             contactSubmissions
         ] = await Promise.all([
-            supabase.from('projects').select('status'),
-            supabase.from('graphics').select('status'),
-            supabase.from('reels').select('status'),
-            supabase.from('blog_posts').select('status'),
-            supabase.from('hobbies').select('status'),
-            supabase.from('certs').select('status'),
-            supabase.from('badges').select('status'),
-            supabase.from('contact_submissions').select('id')
+            getSupabase().from('projects').select('status'),
+            getSupabase().from('graphics').select('status'),
+            getSupabase().from('reels').select('status'),
+            getSupabase().from('blog_posts').select('status'),
+            getSupabase().from('hobbies').select('status'),
+            getSupabase().from('certs').select('status'),
+            getSupabase().from('badges').select('status'),
+            getSupabase().from('contact_submissions').select('id')
         ]);
 
         const countStatuses = (data: { status: string }[] | null) => ({

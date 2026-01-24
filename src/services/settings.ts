@@ -1,5 +1,5 @@
 
-import { supabase } from "../lib/supabase";
+import { getSupabase } from "../lib/supabase";
 
 export interface SocialLinks {
     email?: string;
@@ -17,7 +17,7 @@ export interface Settings {
 }
 
 export const fetchSettings = async (): Promise<Settings | null> => {
-    const { data, error } = await supabase
+    const { data, error } = await getSupabase()
         .from("settings")
         .select("*")
         // The settings table is a singleton with id=true
