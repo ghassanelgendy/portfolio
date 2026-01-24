@@ -1,17 +1,11 @@
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ContactForm from "../components/ui/ContactForm";
 import TiltCard from "../components/ui/TiltCard";
-import Viewer3DErrorBoundary from "../components/ui/Viewer3DErrorBoundary";
-import ModelViewer from "../components/three/ModelViewer";
-import Scene3DLazy from "../components/three/Scene3DLazy";
-import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { fetchSettings } from "../services/settings";
 import type { Settings } from "../services/settings";
 
 const PortalHub = () => {
   const [settings, setSettings] = useState<Settings | null>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
-
   useEffect(() => {
     fetchSettings().then(setSettings);
   }, []);
@@ -112,34 +106,8 @@ const PortalHub = () => {
           </div>
         </div>
 
-        {/* 2. Meet me */}
+        {/* 2. Send a Message */}
         <div>
-          <h2 className="mb-4 text-xl font-bold text-white sm:mb-6 sm:text-2xl">Meet me</h2>
-          <div
-            className="relative h-64 min-h-[240px] overflow-hidden rounded-2xl border border-white/10 bg-white/5 sm:h-72 sm:min-h-[280px] md:h-80 md:min-h-[320px]"
-            aria-hidden
-          >
-            <Viewer3DErrorBoundary fallbackClassName="h-full min-h-[240px]">
-              <Suspense
-                fallback={
-                  <div className="h-full min-h-[240px] animate-pulse rounded-2xl bg-white/5" />
-                }
-              >
-                <Scene3DLazy>
-                  <ModelViewer
-                    src="/models/avatar.glb"
-                    animated={!prefersReducedMotion}
-                    scale={7.5}
-                    position={[0, -0.5, -7.5]}
-                  />
-                </Scene3DLazy>
-              </Suspense>
-            </Viewer3DErrorBoundary>
-          </div>
-        </div>
-
-        {/* 3. Send a Message (full width on row 2) */}
-        <div className="md:col-span-2">
           <h2 className="mb-4 text-xl font-bold text-white sm:mb-6 sm:text-2xl">Send a Message</h2>
           <ContactForm />
         </div>
