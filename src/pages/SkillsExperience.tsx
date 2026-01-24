@@ -469,7 +469,7 @@ const SkillsExperience = () => {
               {!loading && certs.length > 0 && (
                 <div 
                   ref={certGalleryRef}
-                  className="cert-gallery relative w-full h-[70vh] overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-slate-900/50 to-slate-950/80"
+                  className="cert-gallery relative w-full h-[50vh] overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-slate-900/50 to-slate-950/80"
                 >
                   {/* Background decoration */}
                   <div className="pointer-events-none absolute inset-0">
@@ -480,7 +480,7 @@ const SkillsExperience = () => {
                   {/* Cards container */}
                   <ul 
                     ref={cardsRef}
-                    className="cert-cards absolute w-56 h-72 top-[40%] left-1/2 -translate-x-1/2 -translate-y-1/2 list-none p-0 m-0"
+                    className="cert-cards absolute w-56 h-72 top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 list-none p-0 m-0"
                   >
                     {certItems.map((cert, index) => (
                       <li
@@ -531,17 +531,8 @@ const SkillsExperience = () => {
                       </li>
                     ))}
                   </ul>
-
-                  {/* Scroll hint */}
-                  <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-2 text-xs text-slate-500 pointer-events-none">
-                    <svg className="h-4 w-4 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
-                    </svg>
-                    <span>Scroll to navigate</span>
-                  </div>
-
                   {/* Navigation buttons */}
-                  <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-4">
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-4">
                     <button
                       onClick={handlePrev}
                       className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-sm text-white transition hover:bg-white/10 hover:border-white/20"

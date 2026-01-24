@@ -9,6 +9,7 @@ import SkillsExperience from "./pages/SkillsExperience";
 import FunZone from "./pages/FunZone";
 import PortalHub from "./pages/PortalHub";
 import Login from "./pages/Login";
+import ECard from "./pages/ECard";
 import PageTransition from "./components/PageTransition";
 
 // Admin Components
@@ -30,6 +31,7 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 function AppContent() {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
+  const isECardRoute = location.pathname === "/e-card";
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -52,6 +54,10 @@ function AppContent() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   // Admin routes have their own layout
   if (isAdminRoute) {
@@ -92,7 +98,7 @@ function AppContent() {
         </div>
 
         <div className="relative mx-auto max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
-          <Navbar />
+          {!isECardRoute && <Navbar />}
           <PageTransition>
             <main className="pt-6">
               <Routes>
@@ -103,12 +109,13 @@ function AppContent() {
                 <Route path="/fun" element={<FunZone />} />
                 <Route path="/contact" element={<PortalHub />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/e-card" element={<ECard />} />
               </Routes>
             </main>
           </PageTransition>
         </div>
 
-        <Footer />
+        {!isECardRoute && <Footer />}
       </div>
     </div>
   );

@@ -5,6 +5,7 @@ export interface SocialLinks {
     email?: string;
     github?: string;
     linkedin?: string;
+    whatsapp?: string;
     [key: string]: string | undefined;
 }
 

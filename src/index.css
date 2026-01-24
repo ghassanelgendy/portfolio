@@ -15,6 +15,9 @@
 }
 
 body {
+  --sb-track-color: #1f4252;
+  --sb-thumb-color: #2693e8;
+  --sb-size: 3px;
   margin: 0;
   min-height: 100vh;
   font-family: "Space Grotesk", "Manrope", system-ui, sans-serif;
@@ -22,6 +25,26 @@ body {
     radial-gradient(circle at calc(80% + var(--bg-x)) calc(5% + var(--bg-y)), rgba(56, 189, 248, 0.12), transparent 20%),
     linear-gradient(135deg, #050b16, #0b1224);
   color: #e2e8f0;
+}
+
+body::-webkit-scrollbar {
+  width: var(--sb-size);
+}
+
+body::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 16px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 16px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  body {
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+  }
 }
 
 #root {
