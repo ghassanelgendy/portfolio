@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { useFrame } from '@react-three/fiber';
 import { useGLTF, useAnimations } from '@react-three/drei';
 
 export interface ModelViewerProps {
@@ -16,20 +17,41 @@ export default function ModelViewer({
   ...rest
 }: ModelViewerProps) {
   const groupRef = useRef<THREE.Group>(null);
+  const [useFallbackSpin, setUseFallbackSpin] = useState(false);
   const { scene, animations } = useGLTF(src);
   const { actions } = useAnimations(animations, groupRef);
 
   useEffect(() => {
-    if (!animated || !animations?.length) return;
-    const name = animations[0]?.name;
-    const action = name ? actions[name] : undefined;
-    if (action) {
-      action.reset().fadeIn(0.2).setLoop(THREE.LoopRepeat, Infinity).play();
-      return () => {
-        action.fadeOut(0.2);
-      };
+    if (!animated) {
+      setUseFallbackSpin(false);
+      return;
     }
+
+    if (!animations?.length) {
+      setUseFallbackSpin(true);
+      return;
+    }
+
+    const clips = Object.values(actions).filter(Boolean) as THREE.AnimationAction[];
+    if (!clips.length) {
+      setUseFallbackSpin(true);
+      return;
+    }
+
+    setUseFallbackSpin(false);
+    clips.forEach((clip) => {
+      clip.reset().fadeIn(0.2).setLoop(THREE.LoopRepeat, Infinity).play();
+    });
+
+    return () => {
+      clips.forEach((clip) => clip.fadeOut(0.2));
+    };
   }, [animated, animations, actions]);
+
+  useFrame((_, delta) => {
+    if (!useFallbackSpin || !groupRef.current) return;
+    groupRef.current.rotation.y += delta * 0.35;
+  });
 
   // Clear useGLTF cache on unmount so the next mount gets a fresh load.
   // Reusing a cached scene whose textures were created in a disposed WebGL

@@ -14,6 +14,10 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   --sb-track-color: #1f4252;
   --sb-thumb-color: #2693e8;
@@ -21,6 +25,7 @@ body {
   --bg-x: 0px;
   --bg-y: 0px;
   margin: 0;
+  overflow-x: hidden;
   min-height: 100vh;
   font-family: "Space Grotesk", "Manrope", system-ui, sans-serif;
   background: radial-gradient(circle at calc(20% + var(--bg-x)) calc(20% + var(--bg-y)), rgba(14, 165, 233, 0.12), transparent 25%),

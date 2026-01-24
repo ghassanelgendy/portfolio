@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
 const links = [
@@ -9,6 +10,8 @@ const links = [
 ];
 
 const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <header className="sticky top-4 z-20 mb-6 rounded-2xl border border-white/10 bg-[#0b1224]/70 px-4 py-3 shadow-glow-sky backdrop-blur">
       <div className="flex items-center justify-between gap-4">
@@ -57,6 +60,62 @@ const Navbar = () => {
             <span className="block md:hidden">Contact</span>
             <span className="hidden md:block">Let&apos;s Collaborate</span>
           </Link>
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen((open) => !open)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100 transition hover:bg-white/10 md:hidden"
+          >
+            <span className="sr-only">Toggle navigation menu</span>
+            <span className="relative block h-4 w-5">
+              <span
+                className={[
+                  "absolute left-0 top-0 h-[2px] w-full rounded-full bg-current transition",
+                  isOpen ? "translate-y-[7px] rotate-45" : "",
+                ].join(" ")}
+              />
+              <span
+                className={[
+                  "absolute left-0 top-[7px] h-[2px] w-full rounded-full bg-current transition",
+                  isOpen ? "opacity-0" : "",
+                ].join(" ")}
+              />
+              <span
+                className={[
+                  "absolute left-0 bottom-0 h-[2px] w-full rounded-full bg-current transition",
+                  isOpen ? "-translate-y-[7px] -rotate-45" : "",
+                ].join(" ")}
+              />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        className={[
+          "mt-3 space-y-2 rounded-xl border border-white/10 bg-[#0a1222]/90 p-3 text-sm shadow-glow-sky backdrop-blur transition md:hidden",
+          isOpen ? "block" : "hidden",
+        ].join(" ")}
+      >
+        <div className="flex flex-col gap-2">
+          {links.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              onClick={() => setIsOpen(false)}
+              className={({ isActive }) =>
+                [
+                  "rounded-lg px-3 py-2 font-medium transition",
+                  isActive
+                    ? "bg-white/10 text-white shadow-inner"
+                    : "text-slate-300 hover:text-white hover:bg-white/5",
+                ].join(" ")
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
         </div>
       </div>
     </header>
