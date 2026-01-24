@@ -13,9 +13,9 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-4 z-20 mb-6 rounded-2xl border border-white/10 bg-[#0b1224]/70 px-4 py-3 shadow-glow-sky backdrop-blur">
+    <header className="sticky top-4 z-20 mb-6 rounded-2xl border border-white/10 bg-[#0b1224]/70 px-4 py-2 shadow-glow-sky backdrop-blur">
       <div className="flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/" className="flex min-h-[40px] items-center gap-2">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-sky-700 text-white">
             <img
               src="/android-chrome-192x192.png"
@@ -23,7 +23,7 @@ const Navbar = () => {
               className="h-9 w-9"
             />
           </div>
-          <div className="leading-tight">
+          <div className="flex flex-col justify-center leading-tight">
             <p className="text-xs uppercase tracking-[0.24em] text-slate-400">
               Portfolio
             </p>
@@ -55,7 +55,7 @@ const Navbar = () => {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="rounded-full border border-sky-500/60 bg-sky-500/10 px-3 py-2 text-sm font-semibold text-sky-100 transition hover:-translate-y-[1px] hover:border-sky-400 hover:bg-sky-500/20 text-center flex justify-center"
+            className="flex h-10 items-center justify-center rounded-full border border-sky-500/60 bg-sky-500/10 px-3 text-sm font-semibold text-sky-100 text-center transition hover:-translate-y-[1px] hover:border-sky-400 hover:bg-sky-500/20"
           >
             <span className="block md:hidden">Contact</span>
             <span className="hidden md:block">Let&apos;s Collaborate</span>
@@ -94,9 +94,9 @@ const Navbar = () => {
 
       <div
         className={[
-          "mt-3 overflow-hidden rounded-xl border border-white/10 bg-[#0a1222]/90 text-sm shadow-glow-sky backdrop-blur transition-all duration-200 ease-out will-change-transform md:hidden",
+          "overflow-hidden rounded-xl border border-white/10 bg-[#0a1222]/90 text-sm shadow-glow-sky backdrop-blur transition-all duration-200 ease-out will-change-transform md:hidden",
           isOpen
-            ? "max-h-80 translate-y-0 scale-100 opacity-100"
+            ? "mt-3 max-h-80 translate-y-0 scale-100 opacity-100"
             : "max-h-0 -translate-y-2 scale-95 opacity-0 pointer-events-none",
         ].join(" ")}
       >

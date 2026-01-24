@@ -133,7 +133,7 @@ export default function Home() {
             </TiltCard>
           </Link>
 
-          <Link to="/skills">
+          <Link to="/skills" className="sm:col-span-2 lg:col-span-1">
             <TiltCard className="group flex h-full min-h-[280px] flex-col justify-between p-8">
               <div>
                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
@@ -141,8 +141,8 @@ export default function Home() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-white transition-colors group-hover:text-emerald-300">Skills & Certs</h3>
-                <p className="mt-2 h-20 text-slate-400">Technical timeline, certifications (AWS), and digital badges.</p>
+                <h3 className="text-xl font-bold text-white transition-colors group-hover:text-emerald-300">Skills & Certifications</h3>
+                <p className="mt-2 h-20 text-slate-400">Technical timeline, certifications, and digital badges.</p>
               </div>
               <div className="mt-4 flex items-center text-sm font-medium text-emerald-500 opacity-60 transition-opacity group-hover:opacity-100">
                 Explore Timeline <span aria-hidden="true" className="ml-1">&rarr;</span>

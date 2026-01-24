@@ -52,6 +52,8 @@ export default function FunZone() {
     // Blog state
     const [blogModal, setBlogModal] = useState<{ post: BlogPost; closing: boolean } | null>(null);
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
+    const [tagQuery, setTagQuery] = useState("");
+    const [showAllTags, setShowAllTags] = useState(false);
     
     // Hobby state
     const [hobbyModal, setHobbyModal] = useState<{ hobby: Hobby; closing: boolean } | null>(null);
@@ -79,6 +81,11 @@ export default function FunZone() {
     useEffect(() => {
         loadData();
     }, []);
+
+    useEffect(() => {
+        setShowAllTags(false);
+        setTagQuery("");
+    }, [activeTab]);
 
     const loadData = async () => {
         try {
@@ -122,7 +129,6 @@ export default function FunZone() {
 
     const openBlogPost = (post: BlogPost) => {
         setBlogModal({ post, closing: false });
-        document.body.style.overflow = 'hidden';
     };
 
     const closeBlogPost = useCallback(() => {
@@ -131,13 +137,11 @@ export default function FunZone() {
 
     const handleBlogClosed = useCallback(() => {
         setBlogModal(null);
-        document.body.style.overflow = '';
     }, []);
 
     const openHobby = (hobby: Hobby) => {
         setHobbyModal({ hobby, closing: false });
         setCurrentMediaIndex(0);
-        document.body.style.overflow = 'hidden';
     };
 
     const closeHobby = useCallback(() => {
@@ -147,7 +151,6 @@ export default function FunZone() {
     const handleHobbyClosed = useCallback(() => {
         setHobbyModal(null);
         setCurrentMediaIndex(0);
-        document.body.style.overflow = '';
     }, []);
 
     const nextMedia = useCallback(() => {
@@ -185,6 +188,16 @@ export default function FunZone() {
 
     // Get current tags based on active tab
     const currentTags = activeTab === 'blog' ? blogTags : activeTab === 'hobbies' ? hobbyTags : allTags;
+    const normalizedTagQuery = tagQuery.trim().toLowerCase();
+    const filteredTags = normalizedTagQuery.length > 0
+        ? currentTags.filter((tag) => tag.toLowerCase().includes(normalizedTagQuery))
+        : currentTags;
+    const orderedTags = [
+        ...filteredTags.filter((tag) => selectedTags.includes(tag)),
+        ...filteredTags.filter((tag) => !selectedTags.includes(tag)),
+    ];
+    const visibleTags = showAllTags ? orderedTags : orderedTags.slice(0, 12);
+    const hiddenTagCount = Math.max(0, orderedTags.length - visibleTags.length);
 
     return (
         <div className="space-y-8 pb-16">
@@ -227,29 +240,63 @@ export default function FunZone() {
             {/* Tag Filters */}
             {currentTags.length > 0 && (
                 <section className="space-y-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                         <h2 className="text-sm font-medium text-slate-400">Filter by tags</h2>
-                        {selectedTags.length > 0 && (
-                            <button onClick={clearFilters} className="text-xs text-sky-400 hover:text-sky-300 transition-colors">
-                                Clear all
-                            </button>
-                        )}
+                        <div className="flex items-center gap-3">
+                            {hiddenTagCount > 0 && !showAllTags && (
+                                <button
+                                    onClick={() => setShowAllTags(true)}
+                                    className="text-xs text-slate-400 transition-colors hover:text-slate-200"
+                                >
+                                    Show all ({hiddenTagCount})
+                                </button>
+                            )}
+                            {showAllTags && hiddenTagCount > 0 && (
+                                <button
+                                    onClick={() => setShowAllTags(false)}
+                                    className="text-xs text-slate-400 transition-colors hover:text-slate-200"
+                                >
+                                    Show fewer
+                                </button>
+                            )}
+                            {selectedTags.length > 0 && (
+                                <button
+                                    onClick={clearFilters}
+                                    className="text-xs text-sky-400 hover:text-sky-300 transition-colors"
+                                >
+                                    Clear all
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                    <div className="w-full sm:max-w-xs">
+                        <input
+                            type="text"
+                            value={tagQuery}
+                            onChange={(e) => setTagQuery(e.target.value)}
+                            placeholder="Search tags"
+                            className="w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-xs text-white placeholder-slate-500 transition-colors focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+                        />
                     </div>
                     <div className="flex flex-wrap gap-2">
-                        {currentTags.map((tag) => (
-                            <button
-                                key={tag}
-                                onClick={() => toggleTag(tag)}
-                                className={cn(
-                                    'rounded-full px-3 py-1.5 text-xs font-medium transition-all',
-                                    selectedTags.includes(tag)
-                                        ? 'bg-sky-500 text-white shadow-glow-sky'
-                                        : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white border border-white/10'
-                                )}
-                            >
-                                {tag}
-                            </button>
-                        ))}
+                        {visibleTags.length === 0 ? (
+                            <span className="text-xs text-slate-500">No tags match your search.</span>
+                        ) : (
+                            visibleTags.map((tag) => (
+                                <button
+                                    key={tag}
+                                    onClick={() => toggleTag(tag)}
+                                    className={cn(
+                                        'rounded-full px-3 py-1.5 text-xs font-medium transition-all',
+                                        selectedTags.includes(tag)
+                                            ? 'bg-sky-500 text-white shadow-glow-sky'
+                                            : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white border border-white/10'
+                                    )}
+                                >
+                                    {tag}
+                                </button>
+                            ))
+                        )}
                     </div>
                 </section>
             )}

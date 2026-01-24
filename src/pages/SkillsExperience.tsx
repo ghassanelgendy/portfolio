@@ -595,7 +595,7 @@ const SkillsExperience = () => {
               <div>
                 <h2 className="text-xl font-semibold text-white">Badges</h2>
                 <p className="mt-1 text-sm text-slate-400">
-                  Credly-style badges floating as you scroll.
+                  Badges earned on credly!
                 </p>
               </div>
 
