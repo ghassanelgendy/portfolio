@@ -67,8 +67,26 @@ body::-webkit-scrollbar-thumb {
   border-radius: 16px;
 }
 
+.app-scroll::-webkit-scrollbar {
+  width: var(--sb-size);
+}
+
+.app-scroll::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 16px;
+}
+
+.app-scroll::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 16px;
+}
+
 @supports not selector(::-webkit-scrollbar) {
   body {
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+  }
+
+  .app-scroll {
     scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
   }
 }

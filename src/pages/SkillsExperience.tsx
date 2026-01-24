@@ -36,6 +36,7 @@ interface SkillGroup {
   items: string[];
   accent: string;
   moreCount?: number;
+  moreItems?: string[];
 }
 
 const PLACEHOLDER_BADGE =
@@ -46,27 +47,32 @@ const PLACEHOLDER_CERT =
 
 const skillGroups: SkillGroup[] = [
   {
-    title: 'Programming',
-    items: ['React.js', 'Node.js', 'Python'],
-    accent: 'emerald',
-    moreCount: 1,
+    title: 'Frontend',
+    items: ['React',  'Tailwind'],
+    accent: 'sky',
+    moreCount: 2,
+    moreItems: ['TypeScript','UI/UX'],
   },
   {
-    title: 'Design',
-    items: ['Illustrator', 'Figma', 'Photoshop'],
-    accent: 'purple',
-    moreCount: 1,
+    title: 'Cybersecurity',
+    items: ['Linux', 'OSINT'],
+    accent: 'emerald',
+    moreCount: 4,
+    moreItems: ['Scripting', 'Network', 'SysAdmin', 'OWASP'],
+  },
+  {
+    title: 'DevOps',
+    items: ['CI/CD',  'Docker'],
+    accent: 'amber',
+    moreCount: 4,
+    moreItems: ['Kubernetes','AWS', 'Terraform', 'Jenkins'],
   },
   {
     title: 'Tools',
-    items: ['Docker', 'Git', 'VS Code'],
-    accent: 'sky',
-  },
-  {
-    title: 'Cloud',
-    items: ['AWS', 'Terraform', 'Ansible'],
-    accent: 'amber',
-    moreCount: 1,
+    items: ['Git',  'Figma'],
+    accent: 'purple',
+    moreCount: 2,
+    moreItems: ['VS Code', 'Jira'],
   },
 ];
 
@@ -74,21 +80,21 @@ const experienceTimeline = [
   {
     role: 'Retention Specialist',
     company: 'noon',
-    period: '2022 — 2024',
+    period: '2022 - 2024',
     description:
       'Owned retention workflows, customer insights, and lifecycle optimizations across multi-channel campaigns.',
   },
   {
     role: 'SEO Specialist',
     company: 'Wisdek',
-    period: '2021 — 2022',
+    period: '2021 - 2022',
     description:
       'Improved search visibility with on-page optimizations, analytics reporting, and performance audits.',
   },
   {
     role: 'Cloud Intern',
     company: 'NTI',
-    period: '2020 — 2021',
+    period: '2020 - 2021',
     description:
       'Built cloud lab environments, assisted with automation scripts, and supported infrastructure hardening.',
   },
@@ -343,12 +349,10 @@ const SkillsExperience = () => {
             Skills & Experience
           </p>
           <h1 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
-            Cloud, DevOps, and creative stack
+            Cloud, frontend, and security stack
           </h1>
           <p className="mt-3 max-w-2xl text-slate-400">
-            A timeline view of roles, certifications, and hands-on tools that
-            power delivery. Badges float as you scroll and certs loop in a
-            parallax strip.
+            A view into the skills, values, roles, and certifications that shape how I build reliable experiences.
           </p>
         </div>
       </section>
@@ -391,11 +395,38 @@ const SkillsExperience = () => {
                         </span>
                       ))}
                       {group.moreCount && (
-                        <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">
-                          +{group.moreCount}
-                        </span>
+                        <div className="group relative inline-block">
+                          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">
+                            +{group.moreCount}
+                          </span>
+                          <div className="pointer-events-none absolute left-1/2 top-full z-10 mt-2 w-44 -translate-x-1/2 rounded-lg border border-white/10 bg-black/80 px-3 py-2 text-[11px] text-slate-200 opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
+                            {group.moreItems?.length ? group.moreItems.join(' • ') : 'More skills'}
+                          </div>
+                        </div>
                       )}
                     </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Values */}
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-xl font-semibold text-white">My values</h2>
+                <p className="mt-1 text-sm text-slate-400">
+                  Principles that guide how I learn, collaborate, and ship.
+                </p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {[
+                  { title: 'Curiosity', copy: 'Drives how I learn, explore problems, and ship solutions.' },
+                  { title: 'Diverse knowledge', copy: 'Connects technical, strategic, and creative thinking for better outcomes.' },
+                  { title: 'Growth mindset', copy: 'Iterating beyond comfort zones and inviting feedback on every build.' },
+                ].map((value) => (
+                  <div key={value.title} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <div className="text-sm font-semibold text-white">{value.title}</div>
+                    <p className="mt-2 text-sm text-slate-300">{value.copy}</p>
                   </div>
                 ))}
               </div>
@@ -424,7 +455,7 @@ const SkillsExperience = () => {
                         <h3 className="text-lg font-semibold text-white">
                           {item.role}
                         </h3>
-                        <span className="text-sm text-slate-400">• {item.company}</span>
+                        <span className="text-sm text-slate-400">- {item.company}</span>
                         <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-slate-400">
                           {item.period}
                         </span>
@@ -655,3 +686,4 @@ function formatDate(value: string) {
 }
 
 export default SkillsExperience;
+

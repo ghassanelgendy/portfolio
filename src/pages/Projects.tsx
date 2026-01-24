@@ -427,7 +427,7 @@ function ProjectModal({
     }, [project.id, hasImages]); // Re-run if project changes or images status changes
 
     return createPortal(
-        <div className="fixed inset-0 z-50 overflow-y-auto">
+        <div className="fixed inset-0 z-50 overflow-y-auto app-scroll">
             {/* Glassy Backdrop - Fixed to cover entire viewport */}
             <div
                 ref={backdropRef}
@@ -482,7 +482,7 @@ function ProjectModal({
                     </button>
 
                     {/* Scrollable Container */}
-                    <div ref={contentRef} className="flex flex-col max-h-[85vh] overflow-y-auto">
+                    <div ref={contentRef} className="flex flex-col max-h-[85vh] overflow-y-auto app-scroll">
                         {/* Image Carousel - Only show if images exist */}
                         {hasImages && currentImage && (
                             <div ref={imageContainerRef} className="relative bg-black/50 flex-shrink-0 origin-top transform-gpu">
@@ -541,7 +541,7 @@ function ProjectModal({
                         )}
 
                         {/* Content */}
-                        <div className="flex-1 overflow-y-auto p-6 sm:p-8">
+                        <div className="flex-1 overflow-y-auto p-6 sm:p-8 app-scroll">
                             <h2 className="text-2xl font-bold text-white sm:text-3xl">
                                 {project.title}
                             </h2>

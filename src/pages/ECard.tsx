@@ -56,7 +56,7 @@ export default function ECard() {
             </div>
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-slate-200">
-            Hey there, stargazer! Welcome to the shortest tour of my universe.
+            Thanks for stopping by—here is the fastest way to connect and collaborate.
           
           </div>
 

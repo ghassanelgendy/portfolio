@@ -20,10 +20,11 @@ export default function Home() {
                 Building resilient cloud experiences that feel as smooth as they deploy.
               </h1>
               <p className="mx-auto max-w-3xl text-lg text-slate-300 lg:mx-0">
-                Welcome to my world—every project starts with a vision and grows block by block into something extraordinary. I engineer
-                reliable platforms, orchestrate automation, and design interfaces that move with purpose.
+                Every project starts with a clear vision. I design reliable platforms, orchestrate automation, and craft interfaces that
+                move with purpose.
               </p>
             </div>
+           
             <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <Link
                 aria-label="View build gallery"
@@ -40,22 +41,55 @@ export default function Home() {
                 Let&apos;s talk about your project
               </Link>
             </div>
-            <div className="grid gap-4 sm:grid-cols-3">
-              <TiltCard className="p-4">
-                <div className="text-sm text-slate-400">Current Focus</div>
-                <p className="mt-2 text-base text-slate-100">AWS Solutions Architect Associate (SAA-C03) prep and hands-on labs.</p>
-              </TiltCard>
-              <TiltCard className="p-4">
-                <div className="text-sm text-slate-400">Specialty</div>
-                <p className="mt-2 text-base text-slate-100">Cloud Engineering with secure delivery, automation, and observability.</p>
-              </TiltCard>
-              <TiltCard className="p-4">
-                <div className="text-sm text-slate-400">Stack</div>
-                <p className="mt-2 text-base text-slate-100">React + Tailwind SPA | Supabase backend | AWS S3 assets | Vercel deploy.</p>
-              </TiltCard>
-            </div>
           </div>
         </div>
+      </section>
+
+      <section>
+        <div className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">About</p>
+          <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">My story & journey</h2>
+          <p className="mt-4 text-slate-300">
+            Curiosity and diverse knowledge shape how I work. From code to creative arts to people skills, I connect ideas across
+            disciplines to design practical, original solutions. Growth comes from stretching beyond comfort zones and building with
+            purpose.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {[
+              { title: "Curiosity", copy: "Drives how I learn, explore problems, and ship solutions." },
+              { title: "Diverse knowledge", copy: "Combines technical, strategic, and creative thinking to unlock better outcomes." },
+              { title: "Growth mindset", copy: "Iterating, improving, and inviting feedback on every build." },
+            ].map((value) => (
+              <TiltCard key={value.title} className="p-4">
+                <div className="text-sm font-semibold text-white">{value.title}</div>
+                <p className="mt-2 text-sm text-slate-300">{value.copy}</p>
+              </TiltCard>
+            ))}
+          </div>
+        </div>
+{/* 
+        <div className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">What I love</p>
+          <h3 className="mt-3 text-xl font-bold text-white sm:text-2xl">Craft, security, and delivery</h3>
+          <div className="mt-5 space-y-4">
+            {[
+              { title: "Frontend", items: ["React", "TypeScript", "Tailwind", "UI/UX"] },
+              { title: "Cybersecurity", items: ["Linux", "OSINT", "OWASP", "Scripting", "Network", "SysAdmin"] },
+              { title: "DevOps", items: ["CI/CD", "Kubernetes", "Docker", "AWS", "Terraform", "Jenkins"] },
+            ].map((group) => (
+              <div key={group.title} className="rounded-2xl border border-white/5 bg-black/20 p-4">
+                <div className="text-sm font-semibold text-white">{group.title}</div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span key={item} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div> */}
       </section>
 
       <section className="py-8">
@@ -77,24 +111,24 @@ export default function Home() {
                 <p className="mt-2 h-20 text-slate-400">Full-stack applications, cloud architectures, and open-source tools.</p>
               </div>
               <div className="mt-4 flex items-center text-sm font-medium text-sky-500 opacity-60 transition-opacity group-hover:opacity-100">
-                View Projects →
+                View Projects <span aria-hidden="true" className="ml-1">&rarr;</span>
               </div>
             </TiltCard>
           </Link>
 
-          <Link to="/studio">
+          <Link to="/fun">
             <TiltCard className="group flex h-full min-h-[280px] flex-col justify-between p-8">
               <div>
                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-purple-500/10 text-purple-400">
                   <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-white transition-colors group-hover:text-purple-300">Creative Studio</h3>
-                <p className="mt-2 h-20 text-slate-400">High-end motion graphics, reels, and visual design showcases.</p>
+                <h3 className="text-xl font-bold text-white transition-colors group-hover:text-purple-300">Blog</h3>
+                <p className="mt-2 h-20 text-slate-400">Thoughts, tutorials, and behind-the-scenes notes from recent builds.</p>
               </div>
               <div className="mt-4 flex items-center text-sm font-medium text-purple-500 opacity-60 transition-opacity group-hover:opacity-100">
-                Watch Reels →
+                Read Posts <span aria-hidden="true" className="ml-1">&rarr;</span>
               </div>
             </TiltCard>
           </Link>
@@ -111,7 +145,7 @@ export default function Home() {
                 <p className="mt-2 h-20 text-slate-400">Technical timeline, certifications (AWS), and digital badges.</p>
               </div>
               <div className="mt-4 flex items-center text-sm font-medium text-emerald-500 opacity-60 transition-opacity group-hover:opacity-100">
-                Explore Timeline →
+                Explore Timeline <span aria-hidden="true" className="ml-1">&rarr;</span>
               </div>
             </TiltCard>
           </Link>

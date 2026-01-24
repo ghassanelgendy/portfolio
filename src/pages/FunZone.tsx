@@ -541,7 +541,7 @@ function BlogModal({
     };
 
     return createPortal(
-        <div className="fixed inset-0 z-50 overflow-y-auto">
+        <div className="fixed inset-0 z-50 overflow-y-auto app-scroll">
             {/* Backdrop */}
             <div
                 ref={backdropRef}
@@ -604,7 +604,7 @@ function BlogModal({
                     )}
 
                     {/* Content */}
-                    <div className="max-h-[70vh] overflow-y-auto p-6 sm:p-8">
+                    <div className="max-h-[70vh] overflow-y-auto app-scroll p-6 sm:p-8">
                         {/* Meta */}
                         <div className="flex items-center gap-3 text-sm text-slate-500">
                             {post.published_at && (
@@ -718,7 +718,7 @@ function HobbyModal({
     const hasMultiple = hobby.media_urls && hobby.media_urls.length > 1;
 
     return createPortal(
-        <div className="fixed inset-0 z-50 overflow-y-auto">
+        <div className="fixed inset-0 z-50 overflow-y-auto app-scroll">
             {/* Backdrop */}
             <div
                 ref={backdropRef}

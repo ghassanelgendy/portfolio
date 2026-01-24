@@ -129,8 +129,8 @@ const PortalHub = () => {
                   <ModelViewer
                     src="/models/avatar.glb"
                     animated={!prefersReducedMotion}
-                    scale={9.2}
-                    position={[0, -0.45, -50.5]}
+                    scale={7.5}
+                    position={[0, -0.5, -7.5]}
                   />
                 </Scene3DLazy>
               </Suspense>
