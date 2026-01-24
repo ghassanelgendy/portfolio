@@ -10,6 +10,7 @@ import FunZone from "./pages/FunZone";
 import PortalHub from "./pages/PortalHub";
 import Login from "./pages/Login";
 import ECard from "./pages/ECard";
+import NotFound from "./pages/NotFound";
 import PageTransition from "./components/PageTransition";
 
 // Admin Components
@@ -82,6 +83,7 @@ function AppContent() {
             <Route path="badges" element={<BadgesManager />} />
             <Route path="settings" element={<SettingsManager />} />
             <Route path="messages" element={<MessagesManager />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </div>
@@ -110,6 +112,7 @@ function AppContent() {
                 <Route path="/contact" element={<PortalHub />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/e-card" element={<ECard />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
           </PageTransition>

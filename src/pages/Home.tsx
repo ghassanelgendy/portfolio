@@ -7,51 +7,53 @@ export default function Home() {
       <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-hero-grid p-6 shadow-2xl shadow-black/30 sm:p-10">
         <div className="pointer-events-none absolute -left-24 top-4 h-60 w-60 rounded-full bg-sky-500/30 blur-3xl" />
         <div className="pointer-events-none absolute right-10 top-10 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl" />
-        <div className="relative flex flex-col gap-6 text-center">
-          <div className="inline-flex w-fit items-center gap-2 self-center rounded-full border border-white/10 bg-black/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-200">
-            Cloud & DevOps Engineer
-            <span className="rounded-full bg-sky-500/20 px-2 py-1 text-[10px] font-semibold text-sky-100">
-              Available
-            </span>
-          </div>
-          <div className="space-y-4">
-            <h1 className="text-3xl font-bold leading-tight text-slate-50 sm:text-4xl lg:text-[44px]">
-              Building resilient cloud experiences that feel as smooth as they deploy.
-            </h1>
-            <p className="mx-auto max-w-3xl text-lg text-slate-300">
-              Welcome to my world—every project starts with a vision and grows block by block into something extraordinary. I engineer
-              reliable platforms, orchestrate automation, and design interfaces that move with purpose.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link
-              aria-label="View build gallery"
-              to="/projects"
-              className="rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-[#050b16] shadow-glow-sky transition hover:-translate-y-[1px]"
-            >
-              View Build Gallery
-            </Link>
-            <Link
-              aria-label="Start a project conversation"
-              to="/contact"
-              className="rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-sky-400/60 hover:bg-white/10"
-            >
-              Let&apos;s talk about your project
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <TiltCard className="p-4">
-              <div className="text-sm text-slate-400">Current Focus</div>
-              <p className="mt-2 text-base text-slate-100">AWS Solutions Architect Associate (SAA-C03) prep and hands-on labs.</p>
-            </TiltCard>
-            <TiltCard className="p-4">
-              <div className="text-sm text-slate-400">Specialty</div>
-              <p className="mt-2 text-base text-slate-100">Cloud Engineering with secure delivery, automation, and observability.</p>
-            </TiltCard>
-            <TiltCard className="p-4">
-              <div className="text-sm text-slate-400">Stack</div>
-              <p className="mt-2 text-base text-slate-100">React + Tailwind SPA | Supabase backend | AWS S3 assets | Vercel deploy.</p>
-            </TiltCard>
+        <div className="relative flex flex-col gap-8">
+          <div className="flex flex-col gap-6 text-center lg:text-left">
+            <div className="inline-flex w-fit items-center gap-2 self-center rounded-full border border-white/10 bg-black/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-200 lg:self-start">
+              Cloud & DevOps Engineer
+              <span className="rounded-full bg-sky-500/20 px-2 py-1 text-[10px] font-semibold text-sky-100">
+                Available
+              </span>
+            </div>
+            <div className="space-y-4">
+              <h1 className="text-3xl font-bold leading-tight text-slate-50 sm:text-4xl lg:text-[44px]">
+                Building resilient cloud experiences that feel as smooth as they deploy.
+              </h1>
+              <p className="mx-auto max-w-3xl text-lg text-slate-300 lg:mx-0">
+                Welcome to my world—every project starts with a vision and grows block by block into something extraordinary. I engineer
+                reliable platforms, orchestrate automation, and design interfaces that move with purpose.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <Link
+                aria-label="View build gallery"
+                to="/projects"
+                className="rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-[#050b16] shadow-glow-sky transition hover:-translate-y-[1px]"
+              >
+                View Build Gallery
+              </Link>
+              <Link
+                aria-label="Start a project conversation"
+                to="/contact"
+                className="rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-sky-400/60 hover:bg-white/10"
+              >
+                Let&apos;s talk about your project
+              </Link>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <TiltCard className="p-4">
+                <div className="text-sm text-slate-400">Current Focus</div>
+                <p className="mt-2 text-base text-slate-100">AWS Solutions Architect Associate (SAA-C03) prep and hands-on labs.</p>
+              </TiltCard>
+              <TiltCard className="p-4">
+                <div className="text-sm text-slate-400">Specialty</div>
+                <p className="mt-2 text-base text-slate-100">Cloud Engineering with secure delivery, automation, and observability.</p>
+              </TiltCard>
+              <TiltCard className="p-4">
+                <div className="text-sm text-slate-400">Stack</div>
+                <p className="mt-2 text-base text-slate-100">React + Tailwind SPA | Supabase backend | AWS S3 assets | Vercel deploy.</p>
+              </TiltCard>
+            </div>
           </div>
         </div>
       </section>

@@ -48,9 +48,10 @@ const Navbar = () => {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="rounded-full border border-sky-500/60 bg-sky-500/10 px-3 py-2 text-sm font-semibold text-sky-100 transition hover:-translate-y-[1px] hover:border-sky-400 hover:bg-sky-500/20"
+            className="rounded-full border border-sky-500/60 bg-sky-500/10 px-3 py-2 text-sm font-semibold text-sky-100 transition hover:-translate-y-[1px] hover:border-sky-400 hover:bg-sky-500/20 text-center flex justify-center"
           >
-            Let&apos;s Collaborate
+            <span className="block md:hidden">Contact</span>
+            <span className="hidden md:block">Let&apos;s Collaborate</span>
           </Link>
         </div>
       </div>
