@@ -7,6 +7,8 @@ export interface ModelViewerProps {
   src: string;
   animated?: boolean;
   scale?: number;
+  autoRotate?: boolean;
+  rotateSpeed?: number;
   [key: string]: unknown;
 }
 
@@ -14,6 +16,8 @@ export default function ModelViewer({
   src,
   animated = false,
   scale = 1,
+  autoRotate = false,
+  rotateSpeed = 0.35,
   ...rest
 }: ModelViewerProps) {
   const groupRef = useRef<THREE.Group>(null);
@@ -49,8 +53,14 @@ export default function ModelViewer({
   }, [animated, animations, actions]);
 
   useFrame((_, delta) => {
-    if (!useFallbackSpin || !groupRef.current) return;
-    groupRef.current.rotation.y += delta * 0.35;
+    if (!groupRef.current) return;
+    if (autoRotate) {
+      groupRef.current.rotation.y += delta * rotateSpeed;
+      return;
+    }
+    if (useFallbackSpin) {
+      groupRef.current.rotation.y += delta * 0.35;
+    }
   });
 
   // Clear useGLTF cache on unmount so the next mount gets a fresh load.
