@@ -356,7 +356,7 @@ const SkillsExperience = () => {
       <section>
         <div className="space-y-16">
             {/* Skills Grid */}
-            <div className="space-y-6 min-h-[60vh]">
+            <div className="space-y-6">
               <div>
                 <h2 className="text-xl font-semibold text-white">Skill groups</h2>
                 <p className="mt-1 text-sm text-slate-400">
@@ -402,7 +402,7 @@ const SkillsExperience = () => {
             </div>
 
             {/* Experience Timeline */}
-            <div className="space-y-6 min-h-[60vh]">
+            <div className="space-y-6">
               <div>
                 <h2 className="text-xl font-semibold text-white">Experience timeline</h2>
                 <p className="mt-1 text-sm text-slate-400">
@@ -532,7 +532,7 @@ const SkillsExperience = () => {
                     ))}
                   </ul>
                   {/* Navigation buttons */}
-                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-4">
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 hidden items-center gap-4 sm:flex">
                     <button
                       onClick={handlePrev}
                       className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-sm text-white transition hover:bg-white/10 hover:border-white/20"

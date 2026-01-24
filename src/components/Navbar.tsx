@@ -28,7 +28,7 @@ const Navbar = () => {
               Portfolio
             </p>
             <p className="text-base font-semibold text-slate-100">
-              Ghassan El Gendy
+              Ghassan <span className="hidden sm:inline">El Gendy</span>
             </p>
           </div>
         </Link>
@@ -94,11 +94,13 @@ const Navbar = () => {
 
       <div
         className={[
-          "mt-3 space-y-2 rounded-xl border border-white/10 bg-[#0a1222]/90 p-3 text-sm shadow-glow-sky backdrop-blur transition md:hidden",
-          isOpen ? "block" : "hidden",
+          "mt-3 overflow-hidden rounded-xl border border-white/10 bg-[#0a1222]/90 text-sm shadow-glow-sky backdrop-blur transition-all duration-200 ease-out will-change-transform md:hidden",
+          isOpen
+            ? "max-h-80 translate-y-0 scale-100 opacity-100"
+            : "max-h-0 -translate-y-2 scale-95 opacity-0 pointer-events-none",
         ].join(" ")}
       >
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 p-3">
           {links.map((link) => (
             <NavLink
               key={link.to}
