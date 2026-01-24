@@ -244,16 +244,18 @@ body::-webkit-scrollbar-thumb {
     position: relative !important;
     opacity: 1 !important;
     transform: none !important;
-    display: inline-block;
-    margin: 0.5rem;
+    display: inline-flex;
+    margin: 0;
+    flex: 0 0 auto;
   }
   
   .cert-cards {
     position: relative !important;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100% !important;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    justify-content: flex-start;
+    width: max-content !important;
     height: auto !important;
     transform: none !important;
     top: auto !important;
@@ -263,5 +265,9 @@ body::-webkit-scrollbar-thumb {
   .cert-gallery {
     height: auto !important;
     min-height: auto !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5rem 0.75rem 1rem;
+    -webkit-overflow-scrolling: touch;
   }
 }
