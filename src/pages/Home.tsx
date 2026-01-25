@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import ContactCta from "../components/ui/ContactCta";
 import TiltCard from "../components/ui/TiltCard";
 
 export default function Home() {
@@ -33,13 +34,9 @@ export default function Home() {
               >
                 View Build Gallery
               </Link>
-              <Link
-                aria-label="Start a project conversation"
-                to="/contact"
-                className="rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-sky-400/60 hover:bg-white/10"
-              >
+              <ContactCta className="w-full sm:w-auto">
                 Let&apos;s talk about your project
-              </Link>
+              </ContactCta>
             </div>
           </div>
         </div>

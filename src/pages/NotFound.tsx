@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import ContactCta from "../components/ui/ContactCta";
 
 export default function NotFound() {
   return (
@@ -26,12 +27,9 @@ export default function NotFound() {
             >
               Back to Home
             </Link>
-            <Link
-              to="/contact"
-              className="rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-sky-400/60 hover:bg-white/10"
-            >
+            <ContactCta className="w-full sm:w-auto">
               Let&apos;s Collaborate
-            </Link>
+            </ContactCta>
           </div>
         </div>
       </section>

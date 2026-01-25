@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import ContactCta from "./ui/ContactCta";
 
 const links = [
   { to: "/", label: "Home" },
@@ -53,13 +54,10 @@ const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            to="/contact"
-            className="flex h-10 items-center justify-center rounded-full border border-sky-500/60 bg-sky-500/10 px-3 text-sm font-semibold text-sky-100 text-center transition hover:-translate-y-[1px] hover:border-sky-400 hover:bg-sky-500/20"
-          >
+          <ContactCta className="text-sm">
             <span className="block md:hidden">Contact</span>
             <span className="hidden md:block">Let&apos;s Collaborate</span>
-          </Link>
+          </ContactCta>
           <button
             type="button"
             aria-label="Toggle navigation menu"
