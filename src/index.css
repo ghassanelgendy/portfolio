@@ -353,6 +353,31 @@ body::-webkit-scrollbar-thumb {
   .contact-cta {
     padding: 0.65rem 1rem;
     font-size: 0.9rem;
+    /* Disable animations on mobile */
+    transition: none;
+    transform: none !important;
+    background:
+      linear-gradient(140deg, rgba(14, 165, 233, 0.22), rgba(56, 189, 248, 0.12)),
+      rgba(7, 12, 24, 0.78);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+      0 8px 24px -16px rgba(14, 165, 233, 0.6);
+  }
+
+  .contact-cta:hover,
+  .contact-cta:focus-visible {
+    transform: none;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+      0 8px 24px -16px rgba(14, 165, 233, 0.6);
+  }
+
+  .contact-cta__halo {
+    display: none;
+  }
+
+  .contact-cta__shine {
+    display: none;
   }
 }
 
