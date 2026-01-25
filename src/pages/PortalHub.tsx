@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import ContactForm from "../components/ui/ContactForm";
 import TiltCard from "../components/ui/TiltCard";
 import { fetchSettings } from "../services/settings";
+import { useDocumentMeta, SEO_CONFIG } from "../hooks/useDocumentMeta";
 import type { Settings } from "../services/settings";
 
 const PortalHub = () => {
+  useDocumentMeta(SEO_CONFIG.contact);
   const [settings, setSettings] = useState<Settings | null>(null);
   useEffect(() => {
     fetchSettings().then(setSettings);

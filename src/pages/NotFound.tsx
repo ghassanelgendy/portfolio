@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import ContactCta from "../components/ui/ContactCta";
+import { useDocumentMeta, SEO_CONFIG } from "../hooks/useDocumentMeta";
 
 export default function NotFound() {
+  useDocumentMeta(SEO_CONFIG.notFound);
   return (
     <div className="flex min-h-[70vh] items-center justify-center">
       <section className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-white/10 bg-hero-grid p-6 text-center shadow-2xl shadow-black/30 sm:p-10">

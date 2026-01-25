@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { Draggable } from 'gsap/dist/Draggable';
 import { supabase } from '../lib/supabase';
 import { cn } from '../lib/utils';
+import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
 
 gsap.registerPlugin(Draggable);
 
@@ -101,6 +102,7 @@ const experienceTimeline = [
 ];
 
 const SkillsExperience = () => {
+  useDocumentMeta(SEO_CONFIG.skills);
   const [certs, setCerts] = useState<Cert[]>([]);
   const [badges, setBadges] = useState<Badge[]>([]);
   const [loading, setLoading] = useState(true);

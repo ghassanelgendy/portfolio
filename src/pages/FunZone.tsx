@@ -4,6 +4,7 @@ import { getSupabase } from '../lib/supabase';
 import TiltCard from '../components/ui/TiltCard';
 import { cn } from '../lib/utils';
 import { useModalAnimation } from '../hooks/useModalAnimation';
+import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
 import type { Database } from '../types/database.types';
 
 type HobbiesRow = Database['public']['Tables']['hobbies']['Row'];
@@ -43,6 +44,7 @@ const PLACEHOLDER_COVER = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000
 const PLACEHOLDER_MEDIA = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect fill="%230f172a" width="400" height="400"/><text x="50%" y="50%" fill="%23475569" font-size="16" text-anchor="middle" dy=".3em">No Media</text></svg>';
 
 export default function FunZone() {
+    useDocumentMeta(SEO_CONFIG.blog);
     const [activeTab, setActiveTab] = useState<TabType>('blog');
     const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
     const [hobbies, setHobbies] = useState<Hobby[]>([]);

@@ -4,6 +4,7 @@ import { getSupabase } from '../lib/supabase';
 import TiltCard from '../components/ui/TiltCard';
 import { cn } from '../lib/utils';
 import { useModalAnimation } from '../hooks/useModalAnimation';
+import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGsap } from '../hooks/useGsap';
@@ -33,6 +34,7 @@ interface Project {
 }
 
 export default function Projects() {
+    useDocumentMeta(SEO_CONFIG.projects);
     const [projects, setProjects] = useState<Project[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);

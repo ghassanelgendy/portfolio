@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import ContactCta from "../components/ui/ContactCta";
 import TiltCard from "../components/ui/TiltCard";
+import { useDocumentMeta, SEO_CONFIG } from "../hooks/useDocumentMeta";
 
 export default function Home() {
+  useDocumentMeta(SEO_CONFIG.home);
   return (
     <div className="space-y-16 pb-16">
       <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-hero-grid p-6 shadow-2xl shadow-black/30 sm:p-10">

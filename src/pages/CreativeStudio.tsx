@@ -4,6 +4,7 @@ import { getSupabase } from '../lib/supabase';
 import TiltCard from '../components/ui/TiltCard';
 import { cn } from '../lib/utils';
 import { useModalAnimation } from '../hooks/useModalAnimation';
+import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
 import type { Database } from '../types/database.types';
 
 type GraphicsRow = Database['public']['Tables']['graphics']['Row'];
@@ -43,6 +44,7 @@ type TabType = 'graphics' | 'reels';
 const PLACEHOLDER_PREVIEW = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect fill="%230f172a" width="400" height="400"/><text x="50%" y="50%" fill="%23475569" font-size="16" text-anchor="middle" dy=".3em">No Preview</text></svg>';
 
 export default function CreativeStudio() {
+    useDocumentMeta(SEO_CONFIG.studio);
     const [activeTab, setActiveTab] = useState<TabType>('graphics');
     const [graphics, setGraphics] = useState<Graphic[]>([]);
     const [reels, setReels] = useState<Reel[]>([]);
