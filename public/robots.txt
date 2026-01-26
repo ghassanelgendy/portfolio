@@ -1,4 +1,4 @@
-# robots.txt for ghassanelgendy.com
+# robots.txt for ghassan.online
 # https://www.robotstxt.org/
 
 # Allow all crawlers
@@ -14,7 +14,7 @@ Disallow: /login
 Disallow: /e-card
 
 # Sitemap location
-Sitemap: https://ghassanelgendy.com/sitemap.xml
+Sitemap: https://ghassan.online/sitemap.xml
 
 # Crawl-delay (optional, be nice to servers)
 Crawl-delay: 1

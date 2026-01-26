@@ -11,7 +11,7 @@ interface DocumentMeta {
   noIndex?: boolean;
 }
 
-const BASE_URL = 'https://ghassanelgendy.com';
+const BASE_URL = 'https://ghassan.online';
 const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`;
 const SITE_NAME = 'Ghassan Elgendy';
 
