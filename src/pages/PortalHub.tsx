@@ -41,8 +41,8 @@ const PortalHub = () => {
         {/* 1. Connect — Email, Resume, LinkedIn, GitHub (same width as Meet me) */}
         <div>
           <h2 className="mb-4 text-xl font-bold text-white sm:mb-6 sm:text-2xl">Connect</h2>
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-4">
-            <div className="grid grid-cols-2 gap-2 sm:gap-3">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 -m-1 p-1">
               <TiltCard className="flex w-full flex-col justify-center gap-2 p-2 sm:gap-3 sm:p-3">
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-500/10 text-sky-400 sm:h-10 sm:w-10">
                   <svg className="h-4 w-4 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -51,8 +51,8 @@ const PortalHub = () => {
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-base font-semibold text-white sm:text-lg">Email</h3>
-                  <a href={`mailto:${settings?.socials?.email || "hello@example.com"}`} className="block truncate text-sm text-slate-400 hover:text-sky-400 transition-colors sm:text-base">
-                    {settings?.socials?.email || "hello@example.com"}
+                  <a href={`mailto:${settings?.socials?.email || "ghassanelgendyy@gmail.com"}`} className="block truncate text-sm text-slate-400 hover:text-sky-400 transition-colors sm:text-base">
+                    {settings?.socials?.email || "ghassanelgendyy@gmail.com"}
                   </a>
                 </div>
               </TiltCard>

@@ -353,7 +353,7 @@ export default function FunZone() {
                             onClear={selectedTags.length > 0 ? clearFilters : undefined}
                         />
                     ) : (
-                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 -mx-2 px-2 py-2">
                             {filteredBlogPosts.map((post) => (
                                 <BlogCard key={post.id} post={post} onClick={() => openBlogPost(post)} />
                             ))}
@@ -383,7 +383,7 @@ export default function FunZone() {
                             />
                         )
                     ) : (
-                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 -mx-2 px-2 py-2">
                             {filteredHobbies.map((hobby) => (
                                 <HobbyCard key={hobby.id} hobby={hobby} onClick={() => openHobby(hobby)} />
                             ))}
@@ -447,14 +447,15 @@ function getReadingTime(content: string | null): string {
     return `${minutes} min read`;
 }
 
-// Blog Card Component - Clean, text-focused design
+// Blog Card Component - Clean, text-focused design with TiltCard
 function BlogCard({ post, onClick }: { post: BlogPost; onClick: () => void }) {
     const readingTime = getReadingTime(post.content_md);
     
     return (
-        <article 
-            className="group cursor-pointer rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-all duration-300 hover:border-amber-500/30 hover:bg-white/[0.04] hover:shadow-lg hover:shadow-amber-500/5"
+        <TiltCard 
+            className="group cursor-pointer p-6"
             onClick={onClick}
+            glowColor="amber"
         >
             {/* Top row: Date & Reading time */}
             <div className="flex items-center justify-between text-xs text-slate-500 mb-4">
@@ -499,8 +500,8 @@ function BlogCard({ post, onClick }: { post: BlogPost; onClick: () => void }) {
             {/* Footer: Author & Read more */}
             <div className="flex items-center justify-between pt-4 border-t border-white/5">
                 <div className="flex items-center gap-2">
-                    <div className="h-6 w-6 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-[10px] font-bold text-white">
-                        G
+                    <div className="h-6 w-6 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center p-0.5">
+                        <img src="/favicon-32x32.png" alt="" className="h-full w-full" />
                     </div>
                     <span className="text-xs text-slate-500">Ghassan Elgendy</span>
                 </div>
@@ -525,7 +526,7 @@ function BlogCard({ post, onClick }: { post: BlogPost; onClick: () => void }) {
                     )}
                 </div>
             )}
-        </article>
+        </TiltCard>
     );
 }
 
@@ -535,7 +536,7 @@ function HobbyCard({ hobby, onClick }: { hobby: Hobby; onClick: () => void }) {
     const isVideo = previewUrl.match(/\.(mp4|webm|mov)$/i);
 
     return (
-        <TiltCard className="group cursor-pointer overflow-hidden" onClick={onClick}>
+        <TiltCard className="group cursor-pointer" onClick={onClick} glowColor="purple">
             {/* Preview */}
             <div className="aspect-square overflow-hidden bg-ink-900 relative">
                 {isVideo ? (

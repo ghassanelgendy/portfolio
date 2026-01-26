@@ -12,7 +12,7 @@ interface DocumentMeta {
 }
 
 const BASE_URL = 'https://ghassan.online';
-const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`;
+const DEFAULT_IMAGE = `${BASE_URL}/og-image.jpg`;
 const SITE_NAME = 'Ghassan Elgendy';
 
 /**

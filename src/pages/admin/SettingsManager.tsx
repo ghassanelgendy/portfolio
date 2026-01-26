@@ -244,7 +244,7 @@ export default function SettingsManager() {
                                     ...prev,
                                     seo_defaults: { ...prev.seo_defaults, image: e.target.value }
                                 }))}
-                                placeholder="https://example.com/og-image.jpg"
+                                placeholder="https://ghassan.online/og-image.jpg"
                             />
                             <p className="mt-1 text-xs text-slate-500">
                                 Used when sharing links on social media (1200x630px recommended)

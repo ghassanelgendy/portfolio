@@ -5,7 +5,7 @@ import ContactCta from "./ui/ContactCta";
 const links = [
   { to: "/", label: "Home" },
   { to: "/projects", label: "Build Gallery" },
-  { to: "/studio", label: "Creative Studio" },
+  // { to: "/studio", label: "Creative Studio" }, // Hidden for now
   { to: "/skills", label: "Skills" },
   { to: "/blog", label: "Blog" },
 ];
@@ -26,7 +26,7 @@ const Navbar = () => {
           </div>
           <div className="flex flex-col justify-center leading-tight">
             <p className="text-xs uppercase tracking-[0.24em] text-slate-400">
-              Portfolio
+      
             </p>
             <p className="text-base font-semibold text-slate-100">
               Ghassan <span className="hidden sm:inline">El Gendy</span>

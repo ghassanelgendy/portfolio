@@ -53,7 +53,7 @@ export default function Home() {
             disciplines to design practical, original solutions. Growth comes from stretching beyond comfort zones and building with
             purpose.
           </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-3 -mx-2 px-2 py-2">
             {[
               { title: "Curiosity", copy: "Drives how I learn, explore problems, and ship solutions." },
               { title: "Diverse knowledge", copy: "Combines technical, strategic, and creative thinking to unlock better outcomes." },
@@ -97,7 +97,7 @@ export default function Home() {
           <p className="mt-2 text-slate-400">Dive into my latest work and experiments.</p>
         </div>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 -mx-2 px-2 py-2">
           <Link to="/projects">
             <TiltCard className="group flex h-full min-h-[280px] flex-col justify-between p-8">
               <div>

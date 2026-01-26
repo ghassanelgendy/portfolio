@@ -248,7 +248,7 @@ export default function Projects() {
 
             {/* Projects Grid */}
             {!loading && !error && filteredProjects.length > 0 && (
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 -mx-2 px-2 py-2">
                     {filteredProjects.map((project) => (
                         <ProjectCard
                             key={project.id}
@@ -276,90 +276,110 @@ export default function Projects() {
     );
 }
 
-// Project Card Component
+// Project Card Component - Compact design with hover preview tooltip
 function ProjectCard({ project, onClick }: { project: Project; onClick: () => void }) {
     const hasImages = project.images && project.images.length > 0;
     const coverImage = hasImages ? project.images[0].url : null;
-    const coverAlt = hasImages ? (project.images[0].alt || project.title) : project.title;
 
     return (
-        <TiltCard className="group cursor-pointer overflow-hidden" onClick={onClick}>
-            {/* Cover Image - only show if exists */}
-            {hasImages && coverImage && (
-                <div className="aspect-video overflow-hidden bg-ink-900">
-                    <img
-                        src={coverImage}
-                        alt={coverAlt}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                        onError={(e) => { 
-                            // Hide the image container if it fails to load
-                            e.currentTarget.parentElement?.classList.add('hidden');
-                        }}
-                    />
+        <div className="relative group/card">
+            <TiltCard className="cursor-pointer p-5" onClick={onClick}>
+                {/* Header: Title + Links indicator */}
+                <div className="flex items-start justify-between gap-3 mb-3">
+                    <h3 className="text-lg font-semibold text-white group-hover/card:text-sky-400 transition-colors line-clamp-2 flex-1">
+                        {project.title}
+                    </h3>
+                    {/* Quick links indicators */}
+                    <div className="flex items-center gap-1.5 shrink-0">
+                        {project.demo_url && (
+                            <span className="h-6 w-6 flex items-center justify-center rounded-md bg-sky-500/10 text-sky-400" title="Has demo">
+                                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                            </span>
+                        )}
+                        {project.code_url && (
+                            <span className="h-6 w-6 flex items-center justify-center rounded-md bg-white/5 text-slate-400" title="Has code">
+                                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                </svg>
+                            </span>
+                        )}
+                        {hasImages && (
+                            <span className="h-6 w-6 flex items-center justify-center rounded-md bg-purple-500/10 text-purple-400" title="Has images">
+                                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </span>
+                        )}
+                    </div>
                 </div>
-            )}
 
-            {/* Content */}
-            <div className="p-5">
-                <h3 className="text-lg font-semibold text-white group-hover:text-sky-400 transition-colors line-clamp-1">
-                    {project.title}
-                </h3>
-
+                {/* Summary */}
                 {project.summary && (
-                    <p className="mt-2 text-sm text-slate-400 line-clamp-2">
+                    <p className="text-sm text-slate-400 leading-relaxed line-clamp-2 mb-4">
                         {project.summary}
                     </p>
                 )}
 
                 {/* Tags */}
                 {project.tags && project.tags.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                        {project.tags.slice(0, 3).map((tag) => (
+                    <div className="flex flex-wrap gap-1.5 mb-3">
+                        {project.tags.slice(0, 4).map((tag) => (
                             <span
                                 key={tag}
-                                className="rounded-full bg-sky-500/10 px-2 py-0.5 text-xs text-sky-400"
+                                className="rounded-full bg-sky-500/10 px-2.5 py-0.5 text-xs text-sky-400"
                             >
                                 {tag}
                             </span>
                         ))}
-                        {project.tags.length > 3 && (
-                            <span className="text-xs text-slate-500">
-                                +{project.tags.length - 3}
+                        {project.tags.length > 4 && (
+                            <span className="text-xs text-slate-500 self-center">
+                                +{project.tags.length - 4}
                             </span>
                         )}
                     </div>
                 )}
 
-                {/* Action Links Preview */}
-                <div className="mt-4 flex items-center gap-4 text-xs text-slate-500">
-                    {project.demo_url && (
-                        <span className="flex items-center gap-1">
-                            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
-                            Demo
-                        </span>
-                    )}
-                    {project.code_url && (
-                        <span className="flex items-center gap-1">
-                            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                            </svg>
-                            Code
-                        </span>
-                    )}
-                    {hasImages && project.images.length > 1 && (
-                        <span className="flex items-center gap-1">
-                            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            {project.images.length} images
-                        </span>
-                    )}
+                {/* Footer: View details prompt */}
+                <div className="flex items-center justify-between pt-3 border-t border-white/5">
+                    <span className="text-xs text-slate-500">
+                        {project.status === 'published' ? 'Published' : 'Draft'}
+                    </span>
+                    <span className="text-xs font-medium text-sky-400 opacity-0 group-hover/card:opacity-100 transition-opacity flex items-center gap-1">
+                        View details
+                        <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                    </span>
                 </div>
-            </div>
-        </TiltCard>
+            </TiltCard>
+
+            {/* Hover Preview Tooltip - shows on hover if has image */}
+            {hasImages && coverImage && (
+                <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-3 z-50 opacity-0 scale-95 pointer-events-none group-hover/card:opacity-100 group-hover/card:scale-100 transition-all duration-200 ease-out">
+                    <div className="relative">
+                        <div className="w-64 rounded-xl overflow-hidden border border-white/10 bg-ink-900 shadow-2xl shadow-black/50">
+                            <img
+                                src={coverImage}
+                                alt={project.title}
+                                className="w-full h-36 object-cover"
+                                loading="lazy"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-transparent to-transparent" />
+                            <div className="absolute bottom-2 left-3 right-3">
+                                <p className="text-xs text-white/80 font-medium truncate">{project.title}</p>
+                                {project.images && project.images.length > 1 && (
+                                    <p className="text-[10px] text-slate-400">{project.images.length} images</p>
+                                )}
+                            </div>
+                        </div>
+                        {/* Arrow */}
+                        <div className="absolute left-1/2 -translate-x-1/2 -bottom-2 w-4 h-4 rotate-45 bg-ink-900 border-r border-b border-white/10" />
+                    </div>
+                </div>
+            )}
+        </div>
     );
 }
 

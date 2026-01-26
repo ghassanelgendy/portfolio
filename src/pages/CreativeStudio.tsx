@@ -274,7 +274,7 @@ export default function CreativeStudio() {
                             onClear={selectedTags.length > 0 ? clearFilters : undefined}
                         />
                     ) : (
-                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 -mx-2 px-2 py-2">
                             {filteredGraphics.map((graphic) => (
                                 <GraphicCard key={graphic.id} graphic={graphic} onClick={() => openGraphic(graphic)} />
                             ))}
@@ -336,7 +336,7 @@ function EmptyState({ title, description, onClear }: { title: string; descriptio
 // Graphic Card Component
 function GraphicCard({ graphic, onClick }: { graphic: Graphic; onClick: () => void }) {
     return (
-        <TiltCard className="group cursor-pointer overflow-hidden" onClick={onClick}>
+        <TiltCard className="group cursor-pointer" onClick={onClick} glowColor="purple">
             {/* Preview */}
             <div className="aspect-square overflow-hidden bg-ink-900">
                 <img

@@ -62,11 +62,15 @@ export default function PageTransition({ children }: PageTransitionProps) {
   }, [location.pathname]);
 
   return (
-    <div className="relative overflow-hidden">
-      <div
-        ref={overlayRef}
-        className="pointer-events-none absolute inset-0 z-10 scale-x-0 bg-gradient-to-r from-sky-500/30 via-white/5 to-purple-500/25 backdrop-blur-[18px] ring-1 ring-white/5"
-      />
+    <div className="relative">
+      {/* Overlay with its own clipping context */}
+      <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
+        <div
+          ref={overlayRef}
+          className="absolute inset-0 scale-x-0 bg-gradient-to-r from-sky-500/30 via-white/5 to-purple-500/25 backdrop-blur-[18px] ring-1 ring-white/5"
+          style={{ borderRadius: 'var(--page-radius, 28px)' }}
+        />
+      </div>
       <div ref={contentRef} className="relative">
         {children}
       </div>

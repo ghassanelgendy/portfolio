@@ -22,6 +22,7 @@ export default {
       },
       boxShadow: {
         "glow-sky": "0 10px 50px -20px rgba(14,165,233,0.6)",
+        "glow-amber": "0 10px 50px -20px rgba(245,158,11,0.5)",
       },
     },
   },
