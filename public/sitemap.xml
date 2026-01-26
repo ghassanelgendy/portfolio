@@ -32,12 +32,12 @@
     <priority>0.7</priority>
   </url>
   
-  <!-- Blog / Fun Zone Page -->
+  <!-- Blog Page -->
   <url>
-    <loc>https://ghassanelgendy.com/fun</loc>
-    <lastmod>2026-01-25</lastmod>
+    <loc>https://ghassanelgendy.com/blog</loc>
+    <lastmod>2026-01-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   
   <!-- Contact Page -->

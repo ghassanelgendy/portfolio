@@ -1,5 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useNavigate } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { getSupabase } from '../lib/supabase';
 import TiltCard from '../components/ui/TiltCard';
 import { cn } from '../lib/utils';
@@ -39,12 +42,12 @@ interface Hobby {
 
 type TabType = 'blog' | 'hobbies' | 'all';
 
-// Placeholder images
-const PLACEHOLDER_COVER = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400"><rect fill="%230f172a" width="800" height="400"/><text x="50%" y="50%" fill="%23475569" font-size="20" text-anchor="middle" dy=".3em">No Cover Image</text></svg>';
+// Placeholder image for hobbies
 const PLACEHOLDER_MEDIA = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect fill="%230f172a" width="400" height="400"/><text x="50%" y="50%" fill="%23475569" font-size="16" text-anchor="middle" dy=".3em">No Media</text></svg>';
 
 export default function FunZone() {
     useDocumentMeta(SEO_CONFIG.blog);
+    const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState<TabType>('blog');
     const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
     const [hobbies, setHobbies] = useState<Hobby[]>([]);
@@ -129,8 +132,13 @@ export default function FunZone() {
 
     const clearFilters = () => setSelectedTags([]);
 
-    const openBlogPost = (post: BlogPost) => {
-        setBlogModal({ post, closing: false });
+    const openBlogPost = (post: BlogPost, useModal = false) => {
+        if (useModal) {
+            setBlogModal({ post, closing: false });
+        } else {
+            // Navigate to dedicated blog post page for better sharing/SEO
+            navigate(`/blog/${post.slug}`);
+        }
     };
 
     const closeBlogPost = useCallback(() => {
@@ -430,63 +438,94 @@ function EmptyState({ title, description, onClear }: { title: string; descriptio
     );
 }
 
-// Blog Card Component
+// Estimate reading time from content
+function getReadingTime(content: string | null): string {
+    if (!content) return '1 min read';
+    const wordsPerMinute = 200;
+    const words = content.trim().split(/\s+/).length;
+    const minutes = Math.ceil(words / wordsPerMinute);
+    return `${minutes} min read`;
+}
+
+// Blog Card Component - Clean, text-focused design
 function BlogCard({ post, onClick }: { post: BlogPost; onClick: () => void }) {
+    const readingTime = getReadingTime(post.content_md);
+    
     return (
-        <TiltCard className="group cursor-pointer overflow-hidden" onClick={onClick}>
-            {/* Cover Image */}
-            <div className="aspect-video overflow-hidden bg-ink-900">
-                <img
-                    src={post.cover_url || PLACEHOLDER_COVER}
-                    alt={post.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    onError={(e) => { e.currentTarget.src = PLACEHOLDER_COVER; }}
-                />
+        <article 
+            className="group cursor-pointer rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-all duration-300 hover:border-amber-500/30 hover:bg-white/[0.04] hover:shadow-lg hover:shadow-amber-500/5"
+            onClick={onClick}
+        >
+            {/* Top row: Date & Reading time */}
+            <div className="flex items-center justify-between text-xs text-slate-500 mb-4">
+                {post.published_at && (
+                    <time dateTime={post.published_at} className="font-medium">
+                        {new Date(post.published_at).toLocaleDateString('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric'
+                        })}
+                    </time>
+                )}
+                <span className="flex items-center gap-1.5">
+                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {readingTime}
+                </span>
             </div>
 
-            {/* Content */}
-            <div className="p-5">
-                <h3 className="text-lg font-semibold text-white group-hover:text-amber-400 transition-colors line-clamp-2">
-                    {post.title}
-                </h3>
-                
-                {post.summary && (
-                    <p className="mt-2 text-sm text-slate-400 line-clamp-2">
-                        {post.summary}
-                    </p>
-                )}
-
-                {/* Meta */}
-                <div className="mt-4 flex items-center gap-3 text-xs text-slate-500">
-                    {post.published_at && (
-                        <span>
-                            {new Date(post.published_at).toLocaleDateString('en-US', {
-                                month: 'short',
-                                day: 'numeric',
-                                year: 'numeric'
-                            })}
-                        </span>
-                    )}
-                    <span>·</span>
-                    <span>Admin</span>
+            {/* Primary tag */}
+            {post.tags && post.tags.length > 0 && (
+                <div className="mb-3">
+                    <span className="inline-flex items-center rounded-md bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-400 ring-1 ring-inset ring-amber-500/20">
+                        {post.tags[0]}
+                    </span>
                 </div>
+            )}
 
-                {/* Tags */}
-                {post.tags && post.tags.length > 0 && (
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                        {post.tags.slice(0, 3).map((tag) => (
-                            <span key={tag} className="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs text-amber-400">
-                                {tag}
-                            </span>
-                        ))}
-                        {post.tags.length > 3 && (
-                            <span className="text-xs text-slate-500">+{post.tags.length - 3}</span>
-                        )}
+            {/* Title */}
+            <h3 className="text-xl font-bold text-white leading-snug group-hover:text-amber-400 transition-colors line-clamp-2 mb-3">
+                {post.title}
+            </h3>
+            
+            {/* Summary */}
+            {post.summary && (
+                <p className="text-sm text-slate-400 leading-relaxed line-clamp-3 mb-4">
+                    {post.summary}
+                </p>
+            )}
+
+            {/* Footer: Author & Read more */}
+            <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                <div className="flex items-center gap-2">
+                    <div className="h-6 w-6 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-[10px] font-bold text-white">
+                        G
                     </div>
-                )}
+                    <span className="text-xs text-slate-500">Ghassan Elgendy</span>
+                </div>
+                <span className="text-xs font-medium text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                    Read post
+                    <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                </span>
             </div>
-        </TiltCard>
+
+            {/* Additional tags (if more than 1) */}
+            {post.tags && post.tags.length > 1 && (
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                    {post.tags.slice(1, 4).map((tag) => (
+                        <span key={tag} className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] text-slate-500">
+                            {tag}
+                        </span>
+                    ))}
+                    {post.tags.length > 4 && (
+                        <span className="text-[10px] text-slate-600">+{post.tags.length - 4}</span>
+                    )}
+                </div>
+            )}
+        </article>
     );
 }
 
@@ -556,7 +595,7 @@ function HobbyCard({ hobby, onClick }: { hobby: Hobby; onClick: () => void }) {
     );
 }
 
-// Blog Modal Component
+// Blog Modal Component - Enhanced with scroll lock and markdown rendering
 function BlogModal({
     post,
     onClose,
@@ -583,20 +622,51 @@ function BlogModal({
         morphRef
     });
 
+    // Lock body scroll when modal is open
+    useEffect(() => {
+        const originalOverflow = document.body.style.overflow;
+        const originalPaddingRight = document.body.style.paddingRight;
+        
+        // Calculate scrollbar width to prevent layout shift
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        
+        document.body.style.overflow = 'hidden';
+        if (scrollbarWidth > 0) {
+            document.body.style.paddingRight = `${scrollbarWidth}px`;
+        }
+        
+        return () => {
+            document.body.style.overflow = originalOverflow;
+            document.body.style.paddingRight = originalPaddingRight;
+        };
+    }, []);
+
     const handleCopy = () => {
         onCopyLink(post.slug);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
 
+    const handleBackdropClick = (e: React.MouseEvent) => {
+        // Only close if clicking on the backdrop itself, not on the modal content
+        if (e.target === e.currentTarget) {
+            onClose();
+        }
+    };
+
     return createPortal(
-        <div className="fixed inset-0 z-50 overflow-y-auto app-scroll">
-            {/* Backdrop */}
+        <div 
+            className="fixed inset-0 z-50 flex items-start justify-center"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="blog-modal-title"
+        >
+            {/* Backdrop - fixed, no scroll */}
             <div
                 ref={backdropRef}
-                className="fixed inset-0 bg-ink-900/65 backdrop-blur-[28px] backdrop-saturate-150"
+                className="fixed inset-0 bg-ink-900/80 backdrop-blur-[32px] backdrop-saturate-150"
                 onClick={onClose}
-                style={{ WebkitBackdropFilter: 'blur(28px)' }}
+                style={{ WebkitBackdropFilter: 'blur(32px)' }}
             >
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
                     <div className="absolute -left-40 top-1/4 h-80 w-80 rounded-full bg-amber-500/15 blur-3xl animate-pulse" />
@@ -622,106 +692,227 @@ function BlogModal({
                 </svg>
             </div>
 
-            {/* Modal Container */}
-            <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
-                <div
-                    ref={panelRef}
-                    className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-ink-900/95 shadow-2xl backdrop-blur-sm"
-                >
-                    {/* Close Button */}
-                    <button
-                        onClick={onClose}
-                        className="absolute right-4 top-4 z-10 rounded-full bg-black/50 p-2 text-white/70 backdrop-blur-sm transition-colors hover:bg-black/70 hover:text-white"
+            {/* Scrollable container for modal positioning */}
+            <div 
+                className="relative w-full h-full overflow-y-auto overscroll-contain"
+                onClick={handleBackdropClick}
+            >
+                <div className="flex min-h-full items-start justify-center p-4 py-8 sm:p-6 sm:py-12">
+                    <div
+                        ref={panelRef}
+                        className="relative w-full max-w-3xl rounded-2xl border border-white/10 bg-ink-900/98 shadow-2xl backdrop-blur-sm"
+                        onClick={(e) => e.stopPropagation()}
                     >
-                        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
+                        {/* Close Button - Sticky */}
+                        <button
+                            onClick={onClose}
+                            className="absolute right-4 top-4 z-20 rounded-full bg-black/60 p-2.5 text-white/70 backdrop-blur-sm transition-colors hover:bg-black/80 hover:text-white"
+                            aria-label="Close modal"
+                        >
+                            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
 
-                    {/* Cover Image */}
-                    {post.cover_url && (
-                        <div className="relative bg-black/50 flex-shrink-0">
-                            <div className="flex items-center justify-center" style={{ maxHeight: '300px' }}>
+                        {/* Cover Image */}
+                        {post.cover_url && (
+                            <div className="relative bg-black/30 rounded-t-2xl overflow-hidden">
                                 <img
                                     src={post.cover_url}
                                     alt={post.title}
-                                    className="max-h-[300px] max-w-full object-contain"
+                                    className="w-full max-h-[280px] object-cover"
                                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                                 />
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Content */}
-                    <div className="max-h-[70vh] overflow-y-auto app-scroll p-6 sm:p-8">
-                        {/* Meta */}
-                        <div className="flex items-center gap-3 text-sm text-slate-500">
-                            {post.published_at && (
-                                <span>
-                                    {new Date(post.published_at).toLocaleDateString('en-US', {
-                                        month: 'long',
-                                        day: 'numeric',
-                                        year: 'numeric'
-                                    })}
-                                </span>
-                            )}
-                            <span>·</span>
-                            <span>By Admin</span>
-                        </div>
-
-                        <h2 className="mt-4 text-2xl font-bold text-white sm:text-3xl">
-                            {post.title}
-                        </h2>
-
-                        {/* Tags */}
-                        {post.tags && post.tags.length > 0 && (
-                            <div className="mt-4 flex flex-wrap gap-2">
-                                {post.tags.map((tag) => (
-                                    <span key={tag} className="rounded-full bg-amber-500/10 px-3 py-1 text-sm text-amber-400">
-                                        {tag}
-                                    </span>
-                                ))}
+                                <div className="absolute inset-0 bg-gradient-to-t from-ink-900/80 to-transparent" />
                             </div>
                         )}
 
-                        {/* Summary */}
-                        {post.summary && (
-                            <p className="mt-6 text-lg text-slate-300 leading-relaxed">
-                                {post.summary}
-                            </p>
-                        )}
-
-                        {/* Content (Markdown) */}
-                        {post.content_md && (
-                            <div className="mt-8 prose prose-invert prose-amber max-w-none">
-                                <div className="text-slate-300 leading-relaxed whitespace-pre-wrap">
-                                    {post.content_md}
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Share Button */}
-                        <div className="mt-8 pt-6 border-t border-white/10">
-                            <button
-                                onClick={handleCopy}
-                                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 transition-all hover:border-amber-500/50 hover:bg-white/10"
-                            >
-                                {copied ? (
-                                    <>
-                                        <svg className="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                        </svg>
-                                        Link Copied!
-                                    </>
-                                ) : (
-                                    <>
-                                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                                        </svg>
-                                        Share Post
-                                    </>
+                        {/* Content Area */}
+                        <div className="p-6 sm:p-8 lg:p-10">
+                            {/* Meta */}
+                            <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500 mb-4">
+                                {post.published_at && (
+                                    <time dateTime={post.published_at}>
+                                        {new Date(post.published_at).toLocaleDateString('en-US', {
+                                            month: 'long',
+                                            day: 'numeric',
+                                            year: 'numeric'
+                                        })}
+                                    </time>
                                 )}
-                            </button>
+                                <span>·</span>
+                                <span>By Ghassan Elgendy</span>
+                            </div>
+
+                            {/* Title */}
+                            <h2 
+                                id="blog-modal-title"
+                                className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight"
+                            >
+                                {post.title}
+                            </h2>
+
+                            {/* Tags */}
+                            {post.tags && post.tags.length > 0 && (
+                                <div className="mt-4 flex flex-wrap gap-2">
+                                    {post.tags.map((tag) => (
+                                        <span 
+                                            key={tag} 
+                                            className="rounded-full bg-amber-500/10 px-3 py-1 text-sm text-amber-400 border border-amber-500/20"
+                                        >
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
+                            )}
+
+                            {/* Summary */}
+                            {post.summary && (
+                                <p className="mt-6 text-lg text-slate-300 leading-relaxed border-l-4 border-amber-500/50 pl-4 bg-amber-500/5 py-3 pr-4 rounded-r-lg">
+                                    {post.summary}
+                                </p>
+                            )}
+
+                            {/* Content with Markdown Rendering */}
+                            {post.content_md && (
+                                <div className="mt-8 blog-content">
+                                    <ReactMarkdown
+                                        remarkPlugins={[remarkGfm]}
+                                        components={{
+                                            h1: ({ children }) => (
+                                                <h1 className="text-2xl font-bold text-white mt-10 mb-4 first:mt-0">{children}</h1>
+                                            ),
+                                            h2: ({ children }) => (
+                                                <h2 className="text-xl font-bold text-white mt-8 mb-3 pb-2 border-b border-white/10">{children}</h2>
+                                            ),
+                                            h3: ({ children }) => (
+                                                <h3 className="text-lg font-semibold text-white mt-6 mb-2">{children}</h3>
+                                            ),
+                                            h4: ({ children }) => (
+                                                <h4 className="text-base font-semibold text-slate-200 mt-5 mb-2">{children}</h4>
+                                            ),
+                                            p: ({ children }) => (
+                                                <p className="text-slate-300 leading-relaxed mb-4 text-[15px]">{children}</p>
+                                            ),
+                                            a: ({ href, children }) => (
+                                                <a
+                                                    href={href}
+                                                    target={href?.startsWith('http') ? '_blank' : undefined}
+                                                    rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                                    className="text-amber-400 hover:text-amber-300 underline underline-offset-2 decoration-amber-400/30 hover:decoration-amber-300/50 transition-colors"
+                                                >
+                                                    {children}
+                                                </a>
+                                            ),
+                                            ul: ({ children }) => (
+                                                <ul className="list-disc list-outside ml-6 mb-4 space-y-1.5 text-slate-300 text-[15px]">{children}</ul>
+                                            ),
+                                            ol: ({ children }) => (
+                                                <ol className="list-decimal list-outside ml-6 mb-4 space-y-1.5 text-slate-300 text-[15px]">{children}</ol>
+                                            ),
+                                            li: ({ children }) => (
+                                                <li className="pl-1">{children}</li>
+                                            ),
+                                            blockquote: ({ children }) => (
+                                                <blockquote className="border-l-4 border-amber-500/50 bg-amber-500/5 pl-4 pr-4 py-3 my-4 rounded-r-lg italic text-slate-300">
+                                                    {children}
+                                                </blockquote>
+                                            ),
+                                            code: ({ className, children }) => {
+                                                const isInline = !className;
+                                                if (isInline) {
+                                                    return (
+                                                        <code className="bg-white/10 text-amber-300 px-1.5 py-0.5 rounded text-sm font-mono">
+                                                            {children}
+                                                        </code>
+                                                    );
+                                                }
+                                                return (
+                                                    <code className={`${className} text-sm`}>{children}</code>
+                                                );
+                                            },
+                                            pre: ({ children }) => (
+                                                <pre className="bg-ink-900 border border-white/10 rounded-xl p-4 my-4 overflow-x-auto text-sm">
+                                                    {children}
+                                                </pre>
+                                            ),
+                                            img: ({ src, alt }) => (
+                                                <figure className="my-6">
+                                                    <img
+                                                        src={src}
+                                                        alt={alt || ''}
+                                                        className="rounded-xl border border-white/10 w-full"
+                                                        loading="lazy"
+                                                    />
+                                                    {alt && (
+                                                        <figcaption className="mt-2 text-center text-sm text-slate-500 italic">
+                                                            {alt}
+                                                        </figcaption>
+                                                    )}
+                                                </figure>
+                                            ),
+                                            hr: () => (
+                                                <hr className="my-8 border-t border-white/10" />
+                                            ),
+                                            table: ({ children }) => (
+                                                <div className="my-4 overflow-x-auto rounded-lg border border-white/10">
+                                                    <table className="w-full text-sm">{children}</table>
+                                                </div>
+                                            ),
+                                            thead: ({ children }) => (
+                                                <thead className="bg-white/5 border-b border-white/10">{children}</thead>
+                                            ),
+                                            th: ({ children }) => (
+                                                <th className="px-4 py-2 text-left font-semibold text-white">{children}</th>
+                                            ),
+                                            td: ({ children }) => (
+                                                <td className="px-4 py-2 text-slate-300 border-t border-white/5">{children}</td>
+                                            ),
+                                            strong: ({ children }) => (
+                                                <strong className="font-semibold text-white">{children}</strong>
+                                            ),
+                                            em: ({ children }) => (
+                                                <em className="italic text-slate-200">{children}</em>
+                                            ),
+                                        }}
+                                    >
+                                        {post.content_md}
+                                    </ReactMarkdown>
+                                </div>
+                            )}
+
+                            {/* Footer Actions */}
+                            <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                                <a
+                                    href={`/blog/${post.slug}`}
+                                    className="inline-flex items-center gap-2 text-sm text-sky-400 hover:text-sky-300 transition-colors"
+                                >
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                    </svg>
+                                    Open full post
+                                </a>
+                                <button
+                                    onClick={handleCopy}
+                                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 transition-all hover:border-amber-500/50 hover:bg-white/10"
+                                >
+                                    {copied ? (
+                                        <>
+                                            <svg className="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                            </svg>
+                                            Link Copied!
+                                        </>
+                                    ) : (
+                                        <>
+                                            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                            </svg>
+                                            Share Post
+                                        </>
+                                    )}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>

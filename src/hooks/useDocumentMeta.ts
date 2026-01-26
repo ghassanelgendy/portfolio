@@ -132,6 +132,7 @@ export const SEO_CONFIG = {
     title: 'Blog & Articles',
     description: 'Thoughts, tutorials, and behind-the-scenes notes from recent builds. Technical writing on cloud, DevOps, and software engineering.',
     keywords: 'Blog, Articles, Tutorials, Technical Writing, DevOps Blog, Cloud Computing Articles',
+    canonicalPath: '/blog',
   },
   contact: {
     title: 'Contact',

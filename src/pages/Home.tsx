@@ -115,7 +115,7 @@ export default function Home() {
             </TiltCard>
           </Link>
 
-          <Link to="/fun">
+          <Link to="/blog">
             <TiltCard className="group flex h-full min-h-[280px] flex-col justify-between p-8">
               <div>
                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-purple-500/10 text-purple-400">

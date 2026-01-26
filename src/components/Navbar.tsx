@@ -7,7 +7,7 @@ const links = [
   { to: "/projects", label: "Build Gallery" },
   { to: "/studio", label: "Creative Studio" },
   { to: "/skills", label: "Skills" },
-  { to: "/fun", label: "Blog" },
+  { to: "/blog", label: "Blog" },
 ];
 
 const Navbar = () => {

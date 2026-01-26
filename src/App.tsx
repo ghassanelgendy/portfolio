@@ -9,6 +9,7 @@ import Projects from "./pages/Projects";
 import CreativeStudio from "./pages/CreativeStudio";
 import SkillsExperience from "./pages/SkillsExperience";
 import FunZone from "./pages/FunZone";
+import BlogPost from "./pages/BlogPost";
 import PortalHub from "./pages/PortalHub";
 import Login from "./pages/Login";
 import ECard from "./pages/ECard";
@@ -110,7 +111,8 @@ function AppContent() {
                 <Route path="/projects" element={<Projects />} />
                 <Route path="/studio" element={<CreativeStudio />} />
                 <Route path="/skills" element={<SkillsExperience />} />
-                <Route path="/fun" element={<FunZone />} />
+                <Route path="/blog" element={<FunZone />} />
+                <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/contact" element={<PortalHub />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/e-card" element={<ECard />} />
