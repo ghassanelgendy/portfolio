@@ -1,36 +1,48 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Home from "./pages/Home";
-import Projects from "./pages/Projects";
-import CreativeStudio from "./pages/CreativeStudio";
-import SkillsExperience from "./pages/SkillsExperience";
-import FunZone from "./pages/FunZone";
-import BlogPost from "./pages/BlogPost";
-import PortalHub from "./pages/PortalHub";
-import Login from "./pages/Login";
-import ECard from "./pages/ECard";
-import NotFound from "./pages/NotFound";
 import PageTransition from "./components/PageTransition";
-
-// Admin Components
-import AdminLayout from "./components/admin/AdminLayout";
-import Dashboard from "./pages/admin/Dashboard";
-import ProjectsManager from "./pages/admin/ProjectsManager";
-import GraphicsManager from "./pages/admin/GraphicsManager";
-import ReelsManager from "./pages/admin/ReelsManager";
-import BlogManager from "./pages/admin/BlogManager";
-import HobbiesManager from "./pages/admin/HobbiesManager";
-import CertsManager from "./pages/admin/CertsManager";
-import BadgesManager from "./pages/admin/BadgesManager";
-import SettingsManager from "./pages/admin/SettingsManager";
-import MessagesManager from "./pages/admin/MessagesManager";
-
 import { AuthProvider } from "./context/AuthContext";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+
+// Eagerly load Home for fast LCP (it's the landing page)
+import Home from "./pages/Home";
+
+// Lazy load all other pages to reduce initial bundle
+const Projects = lazy(() => import("./pages/Projects"));
+const CreativeStudio = lazy(() => import("./pages/CreativeStudio"));
+const SkillsExperience = lazy(() => import("./pages/SkillsExperience"));
+const FunZone = lazy(() => import("./pages/FunZone"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const PortalHub = lazy(() => import("./pages/PortalHub"));
+const Login = lazy(() => import("./pages/Login"));
+const ECard = lazy(() => import("./pages/ECard"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+// Lazy load admin components (rarely accessed)
+const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
+const Dashboard = lazy(() => import("./pages/admin/Dashboard"));
+const ProjectsManager = lazy(() => import("./pages/admin/ProjectsManager"));
+const GraphicsManager = lazy(() => import("./pages/admin/GraphicsManager"));
+const ReelsManager = lazy(() => import("./pages/admin/ReelsManager"));
+const BlogManager = lazy(() => import("./pages/admin/BlogManager"));
+const HobbiesManager = lazy(() => import("./pages/admin/HobbiesManager"));
+const CertsManager = lazy(() => import("./pages/admin/CertsManager"));
+const BadgesManager = lazy(() => import("./pages/admin/BadgesManager"));
+const SettingsManager = lazy(() => import("./pages/admin/SettingsManager"));
+const MessagesManager = lazy(() => import("./pages/admin/MessagesManager"));
+
+// Loading fallback component
+function PageLoader() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-sky-500 border-t-transparent" />
+    </div>
+  );
+}
 
 function AppContent() {
   const location = useLocation();
@@ -67,28 +79,30 @@ function AppContent() {
   if (isAdminRoute) {
     return (
       <div className="min-h-screen text-slate-100">
-        <Routes>
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute>
-                <AdminLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route index element={<Dashboard />} />
-            <Route path="projects" element={<ProjectsManager />} />
-            <Route path="graphics" element={<GraphicsManager />} />
-            <Route path="reels" element={<ReelsManager />} />
-            <Route path="blog" element={<BlogManager />} />
-            <Route path="hobbies" element={<HobbiesManager />} />
-            <Route path="certs" element={<CertsManager />} />
-            <Route path="badges" element={<BadgesManager />} />
-            <Route path="settings" element={<SettingsManager />} />
-            <Route path="messages" element={<MessagesManager />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <AdminLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<Dashboard />} />
+              <Route path="projects" element={<ProjectsManager />} />
+              <Route path="graphics" element={<GraphicsManager />} />
+              <Route path="reels" element={<ReelsManager />} />
+              <Route path="blog" element={<BlogManager />} />
+              <Route path="hobbies" element={<HobbiesManager />} />
+              <Route path="certs" element={<CertsManager />} />
+              <Route path="badges" element={<BadgesManager />} />
+              <Route path="settings" element={<SettingsManager />} />
+              <Route path="messages" element={<MessagesManager />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </Suspense>
       </div>
     );
   }
@@ -106,18 +120,22 @@ function AppContent() {
           {!isECardRoute && <Navbar />}
           <PageTransition>
             <main className="pt-6">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/projects" element={<Projects />} />
-                <Route path="/studio" element={<CreativeStudio />} />
-                <Route path="/skills" element={<SkillsExperience />} />
-                <Route path="/blog" element={<FunZone />} />
-                <Route path="/blog/:slug" element={<BlogPost />} />
-                <Route path="/contact" element={<PortalHub />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/e-card" element={<ECard />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
+              <Suspense fallback={<PageLoader />}>
+                <Routes>
+                  {/* Home is eagerly loaded for fast LCP */}
+                  <Route path="/" element={<Home />} />
+                  {/* All other routes are lazy loaded */}
+                  <Route path="/projects" element={<Projects />} />
+                  <Route path="/studio" element={<CreativeStudio />} />
+                  <Route path="/skills" element={<SkillsExperience />} />
+                  <Route path="/blog" element={<FunZone />} />
+                  <Route path="/blog/:slug" element={<BlogPost />} />
+                  <Route path="/contact" element={<PortalHub />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/e-card" element={<ECard />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
             </main>
           </PageTransition>
         </div>

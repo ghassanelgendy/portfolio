@@ -4,15 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HCLFB5SJ68"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HCLFB5SJ68');
-    </script>
-    
     <!-- Primary Meta Tags -->
     <title>Ghassan Elgendy | Cloud & DevOps Engineer - AWS, Kubernetes</title>
     <meta name="title" content="Ghassan Elgendy | Cloud & DevOps Engineer - AWS, Kubernetes" />
@@ -124,5 +115,25 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Google Analytics - Deferred to not block rendering -->
+    <script>
+      // Load Google Analytics after page is interactive
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          var script = document.createElement('script');
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-HCLFB5SJ68';
+          script.async = true;
+          document.head.appendChild(script);
+          
+          script.onload = function() {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-HCLFB5SJ68');
+          };
+        }, 100);
+      });
+    </script>
   </body>
 </html>

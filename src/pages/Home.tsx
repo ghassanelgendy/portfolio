@@ -28,11 +28,11 @@ export default function Home() {
               </p>
             </div>
            
-            <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap lg:justify-start">
               <Link
                 aria-label="View build gallery"
                 to="/projects"
-                className="rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-[#050b16] shadow-glow-sky transition hover:-translate-y-[1px]"
+                className="w-full rounded-full bg-sky-500 px-5 py-3 text-center text-sm font-semibold text-[#050b16] shadow-glow-sky transition hover:-translate-y-[1px] sm:w-auto"
               >
                 View Build Gallery
               </Link>
