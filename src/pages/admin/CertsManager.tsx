@@ -23,6 +23,7 @@ const initialFormData: Omit<CertInsert, 'id'> = {
     verify_url: '',
     tags: [],
     status: 'published',
+    sort_order: null,
 };
 
 export default function CertsManager() {
@@ -73,6 +74,7 @@ export default function CertsManager() {
             verify_url: cert.verify_url || '',
             tags: cert.tags || [],
             status: cert.status,
+            sort_order: cert.sort_order || null,
         });
         setFormErrors({});
         setIsModalOpen(true);
@@ -179,6 +181,15 @@ export default function CertsManager() {
                     </span>
                 );
             },
+        },
+        {
+            key: 'sort_order',
+            header: 'Sort Order',
+            render: (cert) => (
+                <span className="text-slate-400">
+                    {cert.sort_order ?? '-'}
+                </span>
+            ),
         },
         {
             key: 'status',
@@ -296,6 +307,19 @@ export default function CertsManager() {
                             />
                         </FormField>
                     </div>
+
+                    <FormField label="Sort Order" htmlFor="sort_order">
+                        <Input
+                            id="sort_order"
+                            type="number"
+                            value={formData.sort_order ?? ''}
+                            onChange={(e) => setFormData((prev) => ({ ...prev, sort_order: e.target.value ? parseInt(e.target.value, 10) : null }))}
+                            placeholder="Leave empty for default ordering"
+                        />
+                        <p className="mt-1 text-xs text-slate-400">
+                            Lower numbers appear first. Leave empty to use default ordering.
+                        </p>
+                    </FormField>
 
                     <FormField label="Tags">
                         <TagInput

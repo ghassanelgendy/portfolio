@@ -364,6 +364,8 @@ export const certsService = {
         const { data, error } = await getSupabase()
             .from('certs')
             .select('*')
+            .order('sort_order', { ascending: true, nullsFirst: false })
+            .order('issue_date', { ascending: false, nullsFirst: false })
             .order('created_at', { ascending: false });
         if (error) throw error;
         return data || [];
@@ -415,6 +417,7 @@ export const badgesService = {
         const { data, error } = await getSupabase()
             .from('badges')
             .select('*')
+            .order('sort_order', { ascending: true, nullsFirst: false })
             .order('created_at', { ascending: false });
         if (error) throw error;
         return data || [];

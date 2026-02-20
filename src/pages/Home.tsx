@@ -49,9 +49,10 @@ export default function Home() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">About</p>
           <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">My story & journey</h2>
           <p className="mt-4 text-slate-300">
-            Curiosity and diverse knowledge shape how I work. From code to creative arts to people skills, I connect ideas across
-            disciplines to design practical, original solutions. Growth comes from stretching beyond comfort zones and building with
-            purpose.
+            I&apos;m a senior Computer Science student at Cairo University (Class of 2026), majoring in Decision Support and Operations
+            Research. I enjoy building scalable, secure systems across cloud infrastructure, automation, and network security—using tools
+            like AWS, Terraform, Kubernetes, Docker, and CI/CD pipelines. Recently I&apos;ve modeled and optimized queuing systems in MATLAB
+            and shipped projects from Django backends to C# desktop apps with clean, responsive architecture.
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-3 -mx-2 px-2 py-2">
             {[

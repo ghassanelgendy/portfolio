@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore - Windows path casing issue
@@ -6,6 +7,7 @@ import { Draggable } from 'gsap/dist/Draggable';
 import { supabase } from '../lib/supabase';
 import { cn } from '../lib/utils';
 import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
+import { useModalAnimation } from '../hooks/useModalAnimation';
 
 gsap.registerPlugin(Draggable);
 
@@ -19,6 +21,7 @@ interface Cert {
   verify_url: string | null;
   tags: string[];
   status: 'draft' | 'published';
+  sort_order: number | null;
   created_at: string;
 }
 
@@ -29,6 +32,7 @@ interface Badge {
   image_url: string | null;
   verify_url: string | null;
   status: 'draft' | 'published';
+  sort_order: number | null;
   created_at: string;
 }
 
@@ -77,27 +81,65 @@ const skillGroups: SkillGroup[] = [
   },
 ];
 
-const experienceTimeline = [
+  const experienceTimeline = [
+  {
+    role: 'K-12 Cybersecurity Course Instructor',
+    company: 'iSchool',
+    period: 'Feb 2026 – Apr 2026 · Cairo, Egypt',
+    description:
+      'Designed and taught K–12-friendly cybersecurity sessions, simplifying complex topics like digital safety, passwords, and basic threat awareness into interactive activities and guided labs.',
+  },
+  {
+    role: 'DECI Cybersecurity Course Instructor',
+    company: 'iSchool',
+    period: 'Aug 2025 – Jan 2026 · Cairo, Egypt',
+    description:
+      'Deliver interactive cybersecurity sessions for two student levels, covering online safety, network security, ethical hacking concepts, and hands-on Linux command-line practice.',
+  },
   {
     role: 'Retention Specialist',
     company: 'noon',
-    period: '2022 - 2024',
+    period: 'Jun 2024 – Jan 2025 · Egypt',
     description:
-      'Owned retention workflows, customer insights, and lifecycle optimizations across multi-channel campaigns.',
+      'Increased customer retention by tailoring solutions, proactively resolving pain points, and collaborating with product and billing teams on complex cases.',
   },
   {
-    role: 'SEO Specialist',
-    company: 'Wisdek',
-    period: '2021 - 2022',
+    role: 'Escalation Specialist',
+    company: 'noon',
+    period: 'Apr 2024 – Jun 2024 · Al Jizah, Egypt',
     description:
-      'Improved search visibility with on-page optimizations, analytics reporting, and performance audits.',
+      'Managed critical customer escalations end-to-end, improving processes to reduce average resolution time by 15% while maintaining high customer satisfaction.',
   },
   {
-    role: 'Cloud Intern',
-    company: 'NTI',
-    period: '2020 - 2021',
+    role: 'Chat Support Agent',
+    company: 'noon',
+    period: 'Feb 2024 – Apr 2024 · Al Jizah, Egypt',
     description:
-      'Built cloud lab environments, assisted with automation scripts, and supported infrastructure hardening.',
+      'Resolved 60+ live chat tickets per day with around 90% CSAT and contributed to the internal knowledge base to streamline future support.',
+  },
+];
+
+const educationTimeline = [
+  {
+    program: "Bachelor's degree, Computer Science",
+    school: 'Cairo University',
+    period: 'Jun 2022 – Jun 2026 · Cairo, Egypt',
+    description:
+      'Specialized in Decision Support and Operations Research. Activities: Google Developer Students Club. Focus on optimization techniques and strategic decision-making tools.',
+  },
+  {
+    program: 'Diploma of Education',
+    school: 'National Telecommunication Institute (NTI)',
+    period: 'Jul 2025 – Nov 2025',
+    description:
+      'Built secure, scalable AWS cloud infrastructure using Terraform (IaC). Collaborated on VPCs, load balancers, security groups, and infrastructure audits for compliance and cost optimization.',
+  },
+  {
+    program: 'Course, Sustainability Studies',
+    school: 'INCO Academy',
+    period: 'Jul 2025 – Oct 2025',
+    description:
+      'Green digital skills training. Worked on digital sustainability projects, studied internet energy use, completed workshops on green digital practices, and built a green DevOps-focused capstone.',
   },
 ];
 
@@ -107,6 +149,8 @@ const SkillsExperience = () => {
   const [badges, setBadges] = useState<Badge[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedCert, setSelectedCert] = useState<Cert | null>(null);
+  const [isCertModalClosing, setIsCertModalClosing] = useState(false);
 
   // Certification gallery refs
   const certGalleryRef = useRef<HTMLDivElement>(null);
@@ -298,6 +342,20 @@ const SkillsExperience = () => {
     }
   }, [scrollToOffset]);
 
+  const handleCertClick = useCallback((cert: Cert) => {
+    setSelectedCert(cert);
+    setIsCertModalClosing(false);
+  }, []);
+
+  const handleCloseCertModal = useCallback(() => {
+    setIsCertModalClosing(true);
+  }, []);
+
+  const handleCertModalClosed = useCallback(() => {
+    setSelectedCert(null);
+    setIsCertModalClosing(false);
+  }, []);
+
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -311,11 +369,13 @@ const SkillsExperience = () => {
             .from('certs')
             .select('*')
             .eq('status', 'published')
-            .order('issue_date', { ascending: false }),
+            .order('sort_order', { ascending: true, nullsFirst: false })
+            .order('issue_date', { ascending: false, nullsFirst: false }),
           supabase
             .from('badges')
             .select('*')
             .eq('status', 'published')
+            .order('sort_order', { ascending: true, nullsFirst: false })
             .order('created_at', { ascending: false }),
         ]);
 
@@ -469,6 +529,40 @@ const SkillsExperience = () => {
               </div>
             </div>
 
+            {/* Education Timeline */}
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-xl font-semibold text-white">Education</h2>
+                <p className="mt-1 text-sm text-slate-400">
+                  Formal studies that back up my work in cloud, security, and decision-making systems.
+                </p>
+              </div>
+
+              <div className="relative rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8">
+                <div className="absolute left-6 top-8 h-[calc(100%-4rem)] w-px bg-white/10 sm:left-8" />
+                <div className="space-y-8">
+                  {educationTimeline.map((item) => (
+                    <div
+                      key={`${item.school}-${item.program}`}
+                      className="relative pl-10 sm:pl-12"
+                    >
+                      <div className="absolute left-[18px] top-2 h-3 w-3 rounded-full bg-sky-400 shadow-glow-sky sm:left-[26px]" />
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h3 className="text-lg font-semibold text-white">
+                          {item.program}
+                        </h3>
+                        <span className="text-sm text-slate-400">- {item.school}</span>
+                        <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-slate-400">
+                          {item.period}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-sm text-slate-300">{item.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             {/* Certifications Card Gallery */}
             <div className="space-y-6">
               <div>
@@ -518,15 +612,11 @@ const SkillsExperience = () => {
                     {certItems.map((cert, index) => (
                       <li
                         key={`${cert.id}-${index}`}
-                        className="cert-card absolute top-0 left-0 w-56 rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-slate-800/90 to-slate-900/90 backdrop-blur-sm shadow-2xl"
+                        className="cert-card absolute top-0 left-0 w-56 rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-slate-800/90 to-slate-900/90 backdrop-blur-sm shadow-2xl cursor-pointer"
                         style={{ aspectRatio: '13/16' }}
+                        onClick={() => handleCertClick(cert)}
                       >
-                        <a
-                          href={cert.verify_url || undefined}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex flex-col h-full p-4 transition hover:bg-white/5"
-                        >
+                        <div className="group flex flex-col h-full p-4 transition hover:bg-white/5">
                           {/* Badge image */}
                           <div className="flex-1 flex items-center justify-center p-4">
                             <img
@@ -553,14 +643,8 @@ const SkillsExperience = () => {
                                 {formatDate(cert.issue_date)}
                               </p>
                             )}
-                            <span className="inline-flex items-center gap-1 text-xs text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity">
-                              Verify
-                              <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5h6m0 0v6m0-6L10 14" />
-                              </svg>
-                            </span>
                           </div>
-                        </a>
+                        </div>
                       </li>
                     ))}
                   </ul>
@@ -674,6 +758,16 @@ const SkillsExperience = () => {
             </div>
         </div>
       </section>
+
+      {/* Certification Modal */}
+      {selectedCert && (
+        <CertModal
+          cert={selectedCert}
+          onClose={handleCloseCertModal}
+          onClosed={handleCertModalClosed}
+          isClosing={isCertModalClosing}
+        />
+      )}
     </div>
   );
 };
@@ -685,6 +779,159 @@ function formatDate(value: string) {
     year: 'numeric',
     month: 'short',
   });
+}
+
+function CertModal({
+  cert,
+  onClose,
+  onClosed,
+  isClosing,
+}: {
+  cert: Cert;
+  onClose: () => void;
+  onClosed: () => void;
+  isClosing: boolean;
+}) {
+  const morphRef = useRef<SVGPathElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useModalAnimation({
+    isClosing,
+    onClosed,
+    overlayRef: backdropRef,
+    panelRef,
+    morphRef,
+  });
+
+  return createPortal(
+    <div className="fixed inset-0 z-50 overflow-y-auto app-scroll">
+      {/* Glassy Backdrop */}
+      <div
+        ref={backdropRef}
+        className="fixed inset-0 bg-ink-900/65 backdrop-blur-[28px] backdrop-saturate-150"
+        onClick={onClose}
+        style={{ WebkitBackdropFilter: 'blur(28px)' }}
+      >
+        {/* Animated light effects */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute -left-40 top-1/4 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl animate-pulse" />
+          <div className="absolute -right-40 top-1/3 h-96 w-96 rounded-full bg-sky-400/15 blur-3xl animate-pulse [animation-delay:500ms]" />
+        </div>
+        {/* Morphing reveal layer */}
+        <svg
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <linearGradient id="certMorphGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0.2" stopColor="rgba(16,185,129,0.25)" />
+              <stop offset="0.8" stopColor="rgba(14,165,233,0.2)" />
+            </linearGradient>
+          </defs>
+          <path
+            ref={morphRef}
+            d="M 0 100 L 100 100 L 100 100 L 0 100 Z"
+            fill="url(#certMorphGrad)"
+            style={{ transformOrigin: "50% 100%", transformBox: "fill-box" }}
+          />
+        </svg>
+        {/* Glass texture overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-white/[0.02] to-transparent pointer-events-none" />
+      </div>
+
+      {/* Modal Container - Centered */}
+      <div className="flex min-h-full items-center justify-center p-4 py-8 sm:p-6 sm:py-12">
+        <div
+          ref={panelRef}
+          className="relative w-full max-w-2xl rounded-2xl border border-white/10 bg-ink-900/98 shadow-2xl backdrop-blur-sm overflow-hidden"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Close Button */}
+          <button
+            onClick={onClose}
+            className="absolute right-4 top-4 z-20 rounded-full bg-black/60 p-2.5 text-white/70 backdrop-blur-sm transition-colors hover:bg-black/80 hover:text-white"
+            aria-label="Close modal"
+          >
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          {/* Certification Image */}
+          <div className="relative bg-black/30 p-8 sm:p-12">
+            <div className="flex items-center justify-center">
+              <img
+                src={cert.badge_url || PLACEHOLDER_CERT}
+                alt={cert.name}
+                className="max-h-[500px] max-w-full object-contain rounded-lg shadow-2xl"
+                onError={(e) => {
+                  e.currentTarget.src = PLACEHOLDER_CERT;
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Certification Details */}
+          <div className="p-6 sm:p-8 bg-gradient-to-b from-ink-900/98 to-ink-950/98">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">
+              {cert.name}
+            </h2>
+            {cert.issuer && (
+              <p className="text-lg text-slate-300 mb-4">
+                Issued by {cert.issuer}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-4 text-sm text-slate-400">
+              {cert.issue_date && (
+                <div>
+                  <span className="text-slate-500">Issued:</span>{' '}
+                  <span className="text-white">{formatDate(cert.issue_date)}</span>
+                </div>
+              )}
+              {cert.expires_at && (
+                <div>
+                  <span className="text-slate-500">Expires:</span>{' '}
+                  <span className={new Date(cert.expires_at) < new Date() ? 'text-red-400' : 'text-white'}>
+                    {formatDate(cert.expires_at)}
+                  </span>
+                </div>
+              )}
+            </div>
+            {cert.tags && cert.tags.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-2">
+                {cert.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+            {cert.verify_url && (
+              <div className="mt-6">
+                <a
+                  href={cert.verify_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300 transition-colors"
+                >
+                  Verify certification
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
 }
 
 export default SkillsExperience;

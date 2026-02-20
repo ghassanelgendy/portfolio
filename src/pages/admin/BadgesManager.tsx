@@ -20,6 +20,7 @@ const initialFormData: Omit<BadgeInsert, 'id'> = {
     image_url: '',
     verify_url: '',
     status: 'published',
+    sort_order: null,
 };
 
 export default function BadgesManager() {
@@ -67,6 +68,7 @@ export default function BadgesManager() {
             image_url: badge.image_url || '',
             verify_url: badge.verify_url || '',
             status: badge.status,
+            sort_order: badge.sort_order || null,
         });
         setFormErrors({});
         setIsModalOpen(true);
@@ -170,6 +172,15 @@ export default function BadgesManager() {
             ),
         },
         {
+            key: 'sort_order',
+            header: 'Sort Order',
+            render: (badge) => (
+                <span className="text-slate-400">
+                    {badge.sort_order ?? '-'}
+                </span>
+            ),
+        },
+        {
             key: 'status',
             header: 'Status',
             render: (badge) => <StatusBadge status={badge.status} />,
@@ -267,6 +278,19 @@ export default function BadgesManager() {
                             onChange={(e) => setFormData((prev) => ({ ...prev, verify_url: e.target.value }))}
                             placeholder="https://credly.com/..."
                         />
+                    </FormField>
+
+                    <FormField label="Sort Order" htmlFor="sort_order">
+                        <Input
+                            id="sort_order"
+                            type="number"
+                            value={formData.sort_order ?? ''}
+                            onChange={(e) => setFormData((prev) => ({ ...prev, sort_order: e.target.value ? parseInt(e.target.value, 10) : null }))}
+                            placeholder="Lower numbers appear first"
+                        />
+                        <p className="mt-1 text-xs text-slate-400">
+                            Lower numbers appear first. Leave empty to use default ordering.
+                        </p>
                     </FormField>
 
                     <FormField label="Status" htmlFor="status">

@@ -111,6 +111,7 @@ create table certs (
   verify_url text,
   tags text[] default '{}',
   status status_state not null default 'published',
+  sort_order integer,
   created_at timestamptz default now()
 );
 
@@ -122,6 +123,7 @@ create table badges (
   image_url text,
   verify_url text,
   status status_state not null default 'published',
+  sort_order integer,
   created_at timestamptz default now()
 );
 

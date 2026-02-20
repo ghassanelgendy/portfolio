@@ -248,6 +248,7 @@ export interface Database {
                     verify_url: string | null
                     tags: string[]
                     status: 'draft' | 'published'
+                    sort_order: number | null
                     created_at: string
                 }
                 Insert: {
@@ -260,6 +261,7 @@ export interface Database {
                     verify_url?: string | null
                     tags?: string[]
                     status?: 'draft' | 'published'
+                    sort_order?: number | null
                     created_at?: string
                 }
                 Update: {
@@ -272,6 +274,7 @@ export interface Database {
                     verify_url?: string | null
                     tags?: string[]
                     status?: 'draft' | 'published'
+                    sort_order?: number | null
                     created_at?: string
                 }
             }
@@ -283,6 +286,7 @@ export interface Database {
                     image_url: string | null
                     verify_url: string | null
                     status: 'draft' | 'published'
+                    sort_order: number | null
                     created_at: string
                 }
                 Insert: {
@@ -292,6 +296,7 @@ export interface Database {
                     image_url?: string | null
                     verify_url?: string | null
                     status?: 'draft' | 'published'
+                    sort_order?: number | null
                     created_at?: string
                 }
                 Update: {
@@ -301,6 +306,7 @@ export interface Database {
                     image_url?: string | null
                     verify_url?: string | null
                     status?: 'draft' | 'published'
+                    sort_order?: number | null
                     created_at?: string
                 }
             }
