@@ -17,7 +17,7 @@ const Footer = () => {
           </a>
           <a
             className="rounded-full border border-white/10 px-3 py-2 text-slate-200 transition hover:border-sky-500/60 hover:text-white"
-            href="https://github.com/"
+            href="https://github.com/ghassanelgendy"
             target="_blank"
             rel="noreferrer noopener"
           >
@@ -25,7 +25,7 @@ const Footer = () => {
           </a>
           <a
             className="rounded-full border border-white/10 px-3 py-2 text-slate-200 transition hover:border-sky-500/60 hover:text-white"
-            href="https://www.linkedin.com/"
+            href="https://www.linkedin.com/in/ghassanelgendy"
             target="_blank"
             rel="noreferrer noopener"
           >
