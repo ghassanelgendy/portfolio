@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/cisco",
+      "destination": "/cisco.html"
+    },
+    {
+      "source": "/cisco/",
+      "destination": "/cisco.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

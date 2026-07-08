@@ -1,9 +1,22 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'rewrite-cisco',
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          const url = new URL(req.url || '', 'http://localhost')
+          if (url.pathname === '/cisco' || url.pathname === '/cisco/') {
+            req.url = '/cisco.html' + url.search
+          }
+          next()
+        })
+      }
+    }
+  ],
   build: {
     // Increase chunk size warning limit (in kB)
     chunkSizeWarningLimit: 1000,
