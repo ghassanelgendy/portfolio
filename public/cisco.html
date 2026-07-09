@@ -534,6 +534,7 @@
       line-height: 1;
       margin-bottom: 16px;
     }
+
     .cta-h span {
       color: var(--blue);
     }
@@ -608,6 +609,145 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
+
+    /* ── CUSTOM PREMIUM TOOLTIP SYSTEM ── */
+    .custom-tooltip {
+      position: fixed;
+      background: rgba(7, 24, 45, 0.96);
+      color: var(--t1);
+      border: 1px solid var(--blue);
+      box-shadow: 0 12px 40px rgba(2, 200, 255, 0.3);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      z-index: 10000;
+      width: 320px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.95) translateY(5px);
+      transition: opacity 0.15s cubic-bezier(0.16, 1, 0.3, 1), transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(12px);
+    }
+
+    .custom-tooltip.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .tooltip-source {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .tooltip-desc {
+      color: var(--t2);
+      display: block;
+    }
+
+    .tooltip-instruction {
+      font-size: 9px;
+      color: var(--t3);
+      margin-top: 10px;
+      display: block;
+      text-align: right;
+      font-style: italic;
+    }
+
+    .fact-span {
+      cursor: help;
+      border-bottom: 1px dotted rgba(2, 200, 255, 0.5);
+      transition: border-bottom-color 0.2s;
+    }
+
+    .fact-span:hover {
+      border-bottom-color: var(--blue);
+    }
+
+    #m-num {
+      cursor: help;
+      transition: opacity 0.2s;
+    }
+
+    #m-num:hover {
+      opacity: 0.9;
+    }
+
+    .cta-metric-box {
+      cursor: help;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .cta-metric-box:hover {
+      border-color: var(--blue) !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+    }
+
+    /* ── PREMIUM TIMELINE ROADMAP ── */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px;
+      max-width: 500px;
+      margin: 10px auto 24px;
+      width: calc(100% - 48px);
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .timeline-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 26px;
+      bottom: -22px;
+      width: 2px;
+      background: rgba(2, 200, 255, 0.15);
+    }
+
+    .timeline-dot {
+      width: 26px;
+      height: 26px;
+      background: rgba(2, 200, 255, 0.12);
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(2, 200, 255, 0.2);
+    }
+
+    .timeline-content h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--t1);
+      margin-bottom: 2px;
+    }
+
+    .timeline-content p {
+      font-size: 11px;
+      color: var(--t2);
+      line-height: 1.4;
+    }
   </style>
 </head>
 
@@ -638,28 +778,32 @@
         <div class="main-card" style="--c:var(--red);" onclick="open_('security')">
           <div class="card-info">
             <div class="card-heading">Cybersecurity</div>
-            <div class="card-sub">Data breach · manual containment</div>
+            <div class="card-sub">Data breach · <span class="fact-span" data-ref-key="security_now"
+                onclick="event.stopPropagation()">manual containment</span></div>
           </div>
           <div class="card-arrow">›</div>
         </div>
         <div class="main-card" style="--c:var(--blue);" onclick="open_('network')">
           <div class="card-info">
             <div class="card-heading">Connectivity</div>
-            <div class="card-sub">Unreliable VPN · 88-hour resolution</div>
+            <div class="card-sub">Unreliable VPN · <span class="fact-span" data-ref-key="network_now"
+                onclick="event.stopPropagation()">resolution delays</span></div>
           </div>
           <div class="card-arrow">›</div>
         </div>
         <div class="main-card" style="--c:var(--green);" onclick="open_('maintenance')">
           <div class="card-info">
             <div class="card-heading">Equipment Uptime</div>
-            <div class="card-sub">£750k/hr outages · no analytics</div>
+            <div class="card-sub"><span class="fact-span" data-ref-key="maintenance_now"
+                onclick="event.stopPropagation()">unplanned outages</span> · no analytics</div>
           </div>
           <div class="card-arrow">›</div>
         </div>
         <div class="main-card" style="--c:var(--orange);" onclick="open_('collaboration')">
           <div class="card-info">
             <div class="card-heading">Collaboration & Safety</div>
-            <div class="card-sub">Email communication · 60-min response</div>
+            <div class="card-sub">Email communication · <span class="fact-span" data-ref-key="collaboration_now"
+                onclick="event.stopPropagation()">slow safety response</span></div>
           </div>
           <div class="card-arrow">›</div>
         </div>
@@ -668,341 +812,379 @@
   </div>
 
 
-        <!-- ============================================================
+  <!-- ============================================================
      DETAIL SCREEN
 ============================================================ -->
-        <div class="screen" id="detail">
-          <div class="nav-bar">
-            <button class="nav-back" onclick="goHome()">‹ Home</button>
-            <span class="nav-title" id="detail-title"></span>
-            <span style="width: 50px;"></span> <!-- spacer -->
+  <div class="screen" id="detail">
+    <div class="nav-bar">
+      <button class="nav-back" onclick="goHome()">‹ Home</button>
+      <span class="nav-title" id="detail-title"></span>
+      <span style="width: 50px;"></span> <!-- spacer -->
+    </div>
+
+    <div class="switch-container">
+      <div class="mode-switch">
+        <button class="switch-btn active-now" id="btn-now" onclick="setMode('now')">Today</button>
+        <button class="switch-btn" id="btn-cisco" onclick="setMode('cisco')">With Cisco</button>
+      </div>
+    </div>
+
+    <div class="sc" id="detail-sc">
+      <div class="metric-hero">
+        <div class="metric-status" id="m-status"></div>
+        <div class="metric-number" id="m-num"></div>
+        <div class="metric-caption" id="m-caption"></div>
+      </div>
+
+      <!-- DYNAMIC METRIC COMPARISON METER -->
+      <div class="comparison-meter">
+        <div class="meter-row">
+          <div class="meter-info">
+            <span>Current Impact Baseline</span>
+            <span id="meter-val-before">0%</span>
           </div>
-
-          <div class="switch-container">
-            <div class="mode-switch">
-              <button class="switch-btn active-now" id="btn-now" onclick="setMode('now')">Today</button>
-              <button class="switch-btn" id="btn-cisco" onclick="setMode('cisco')">With Cisco</button>
-            </div>
-          </div>
-
-          <div class="sc" id="detail-sc">
-            <div class="metric-hero">
-              <div class="metric-status" id="m-status"></div>
-              <div class="metric-number" id="m-num"></div>
-              <div class="metric-caption" id="m-caption"></div>
-            </div>
-
-            <!-- DYNAMIC METRIC COMPARISON METER -->
-            <div class="comparison-meter">
-              <div class="meter-row">
-                <div class="meter-info">
-                  <span>Current Impact Baseline</span>
-                  <span id="meter-val-before">0%</span>
-                </div>
-                <div class="meter-bg">
-                  <div class="meter-fill" id="fill-before" style="background-color: var(--red);"></div>
-                </div>
-              </div>
-              <div style="height: 14px;"></div>
-              <div class="meter-row">
-                <div class="meter-info">
-                  <span>Cisco Target Metrics</span>
-                  <span id="meter-val-after">0%</span>
-                </div>
-                <div class="meter-bg">
-                  <div class="meter-fill" id="fill-after" style="background-color: var(--blue);"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="feature-list" id="features"></div>
-
-            <button class="action-button" id="main-action" onclick="handleAction()"></button>
+          <div class="meter-bg">
+            <div class="meter-fill" id="fill-before" style="background-color: var(--red);"></div>
           </div>
         </div>
+        <div style="height: 14px;"></div>
+        <div class="meter-row">
+          <div class="meter-info">
+            <span>Cisco Target Metrics</span>
+            <span id="meter-val-after">0%</span>
+          </div>
+          <div class="meter-bg">
+            <div class="meter-fill" id="fill-after" style="background-color: var(--blue);"></div>
+          </div>
+        </div>
+      </div>
 
-        <!-- ============================================================
+      <div class="feature-list" id="features"></div>
+
+      <button class="action-button" id="main-action" onclick="handleAction()"></button>
+    </div>
+  </div>
+
+  <!-- ============================================================
      CTA SCREEN
 ============================================================ -->
-        <div class="screen" id="cta">
-          <img class="cta-logo" src="cisco_logo.png" alt="Cisco Logo"
-            style="height: 38px; object-fit: contain; margin-bottom: 32px;" />
-          <h2 class="cta-h">Build the<br><span>Connected Mine</span></h2>
-          <p class="cta-p">Unify your infrastructure. Protect your assets. Empower your workforce. Start with a
-            Discovery Workshop.</p>
-          <button class="cta-main-btn" onclick="alert('Discovery Workshop booking initiated.')">Book Discovery
-            Workshop</button>
-          <button class="cta-dismiss" onclick="goHomeFromCta()">← Review Proposals</button>
+  <div class="screen" id="cta">
+    <div class="sc"
+      style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; width: 100%;">
+      <img class="cta-logo" src="cisco_logo.png" alt="Cisco Logo"
+        style="height: 32px; object-fit: contain; margin-top: 40px; margin-bottom: 20px;" />
+      <h2 class="cta-h">Build the<br><span>Connected Mine</span></h2>
+      <p class="cta-p" style="max-width: 420px; margin: 0 auto 20px;">Our 4-phase rollout is structured for immediate
+        impact and long-term value. Cisco assessors can share feedback on this proposal below.</p>
 
-          <div class="cta-grid">
-            <div class="cta-metric-box">
-              <div class="cta-metric-num">95%</div>
-              <div class="cta-metric-label">Downtime Cut</div>
-            </div>
-            <div class="cta-metric-box">
-              <div class="cta-metric-num">70%</div>
-              <div class="cta-metric-label">SOC Noise Cut</div>
-            </div>
-            <div class="cta-metric-box">
-              <div class="cta-metric-num">$2.5M</div>
-              <div class="cta-metric-label">Energy Saved</div>
-            </div>
-            <div class="cta-metric-box">
-              <div class="cta-metric-num">15m</div>
-              <div class="cta-metric-label">Safety Response</div>
-            </div>
+      <!-- ── PREMIUM TIMELINE ROADMAP ── -->
+      <div class="timeline-container">
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-content">
+            <h4>Phase 1: Discovery & Security Mapping</h4>
+            <p>Weeks 1–2 · Audit R&D network topology & design Zero-Trust policies</p>
           </div>
         </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-content">
+            <h4>Phase 2: Proof of Value (PoV) Pilot</h4>
+            <p>Weeks 3–5 · Deploy Hybrid Mesh Firewall at a single R&D center</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-content">
+            <h4>Phase 3: Predictive Operations Pilot</h4>
+            <p>Weeks 6–8 · Integrate Splunk & Data Fabric at a primary mine site</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">4</div>
+          <div class="timeline-content">
+            <h4>Phase 4: Full Scale Deployment</h4>
+            <p>Weeks 9+ · Roll out AgenticOps, URWB, and Webex AI at all 45 mines</p>
+          </div>
+        </div>
+      </div>
 
-        <script>
-          const DATA = {
-            security: {
-              title: 'Security',
-              color: '#ff007f',
-              glowTopColor: 'radial-gradient(circle, rgba(255, 0, 127, 0.15) 0%, transparent 70%)',
-              now: {
-                statusText: 'Current Exposure',
-                statusColor: '#ff007f',
-                numStart: 1,
-                numEnd: 14,
-                prefix: '',
-                suffix: ' Days',
-                decimals: 0,
-                caption: 'Required to identify, trace, and manually contain a data leak after the breach occurs.',
-                meterBefore: 100,
-                meterAfter: 15,
-                features: [
-                  { icon: '🔓', heading: 'Outdated Security Software', desc: 'No automation or intelligence left the R&D center exposed to theft.' },
-                  { icon: '🚨', heading: 'No East-West Separation', desc: 'Once inside, threat actors can move freely from site to site.' },
-                  { icon: '☁️', heading: 'Fragmented Cloud Control', desc: 'Azure and on-premise mine servers run on separate security rule sets.' }
-                ],
-                btnLabel: 'Optimize Security ✦',
-                btnClass: 'btn-now'
-              },
-              cisco: {
-                statusText: 'Cisco Protection',
-                statusColor: '#02c8ff',
-                numStart: 14,
-                numEnd: 0.2,
-                prefix: '',
-                suffix: ' Seconds',
-                decimals: 1,
-                caption: 'For Cisco XDR to automatically contain a breach and protect your critical research data.',
-                meterBefore: 15,
-                meterAfter: 100,
-                features: [
-                  { icon: '🔒', heading: 'Cisco Hybrid Mesh Firewall', desc: 'Creates micro-segments across all Azure and mine networks.' },
-                  { icon: '🤖', heading: 'Cisco XDR with Agentic AI', desc: 'Reduces SOC noise by 70% and contains attacks in seconds.' },
-                  { icon: '🛡️', heading: 'Cisco Secure Access', desc: 'Safely connects remote workers and blocks shadow AI data leaks.' }
-                ],
-                btnLabel: 'Are you ready?  →',
-                btnClass: 'btn-cisco'
-              }
-            },
-            network: {
-              title: 'Connectivity',
-              color: '#02c8ff',
-              glowTopColor: 'radial-gradient(circle, rgba(2, 200, 255, 0.15) 0%, transparent 70%)',
-              now: {
-                statusText: 'Unplanned Down Time',
-                statusColor: '#ff007f',
-                numStart: 1,
-                numEnd: 88,
-                prefix: '',
-                suffix: ' Hours',
-                decimals: 0,
-                caption: 'Average resolution time (MTTR) for network outages that impact your cloud-based applications.',
-                meterBefore: 90,
-                meterAfter: 5,
-                features: [
-                  { icon: '📡', heading: 'Unreliable VPN Connections', desc: 'Dropouts disrupt telemetry and synchronization with Microsoft Azure.' },
-                  { icon: '🌪️', heading: 'No Cross-Domain Visibility', desc: '92% of network faults span multiple domains, causing diagnostic blind spots.' },
-                  { icon: '📦', heading: 'Fragmented Administration', desc: 'Mines and cloud resources managed through separate operational portals.' }
-                ],
-                btnLabel: 'Deploy AgenticOps ✦',
-                btnClass: 'btn-now'
-              },
-              cisco: {
-                statusText: 'Unified Infrastructure',
-                statusColor: '#02c8ff',
-                numStart: 88,
-                numEnd: 0.1,
-                prefix: '',
-                suffix: ' Seconds',
-                decimals: 1,
-                caption: 'For Cisco AgenticOps to locate, diagnose, and resolve network issues automatically.',
-                meterBefore: 5,
-                meterAfter: 95,
-                features: [
-                  { icon: '📶', heading: 'Cisco URWB Backhaul', desc: 'Replaces VPNs with high-speed, redundant wireless networks.' },
-                  { icon: '🤖', heading: 'Cisco AgenticOps Automation', desc: 'AI assistant resolves cross-domain issues without manual triage.' },
-                  { icon: '☁️', heading: 'Cisco Cloud Control', desc: 'One control plane manages all 45 mines and Azure cloud operations.' }
-                ],
-                btnLabel: 'Are you ready?  →',
-                btnClass: 'btn-cisco'
-              }
-            },
-            maintenance: {
-              title: 'Equipment Uptime',
-              color: '#6EBE4A',
-              glowTopColor: 'radial-gradient(circle, rgba(110, 190, 74, 0.15) 0%, transparent 70%)',
-              now: {
-                statusText: 'Outage Financial Risk',
-                statusColor: '#ff007f',
-                numStart: 1000,
-                numEnd: 750000,
-                prefix: '£',
-                suffix: ' / hr',
-                decimals: 0,
-                caption: 'Risk exposure whenever a critical extraction machine fails unexpectedly without alert warnings.',
-                meterBefore: 100,
-                meterAfter: 5,
-                features: [
-                  { icon: '⚡', heading: 'No Proactive Analytics', desc: 'IoT sensors gather telemetry, but lack predictive models to flag errors.' },
-                  { icon: '🔧', heading: 'Reactive Workcycles', desc: 'Maintenance crews only deploy after a complete asset breakdown.' },
-                  { icon: '📦', heading: 'Local Telemetry Silos', desc: 'Valuable operational data stays trapped on-site without remote access.' }
-                ],
-                btnLabel: 'Install Observability ✦',
-                btnClass: 'btn-now'
-              },
-              cisco: {
-                statusText: 'Predictive Operation',
-                statusColor: '#6EBE4A',
-                numStart: 750000,
-                numEnd: 0,
-                prefix: '£',
-                suffix: ' / hr',
-                decimals: 0,
-                caption: 'Outage cost risk with Splunk AI alerting your maintenance team 72 hours before failure occurs.',
-                meterBefore: 5,
-                meterAfter: 100,
-                features: [
-                  { icon: '💻', heading: 'Cisco UCS X-Series Edge', desc: 'Performs local compute tasks, lowering data transmission costs by 70%.' },
-                  { icon: '🕸️', heading: 'Cisco Data Fabric', desc: 'Gathers and aligns sensor telemetry from all 45 mines.' },
-                  { icon: '📊', heading: 'Splunk Observability AI', desc: 'Monitors wear and schedules low-impact repair work prior to failure.' }
-                ],
-                btnLabel: 'Are you ready?  →',
-                btnClass: 'btn-cisco'
-              }
-            },
-            collaboration: {
-              title: 'Safety & Collab',
-              color: '#FBAB18',
-              glowTopColor: 'radial-gradient(circle, rgba(251, 171, 24, 0.15) 0%, transparent 70%)',
-              now: {
-                statusText: 'Underground Safety Risk',
-                statusColor: '#ff007f',
-                numStart: 5,
-                numEnd: 60,
-                prefix: '',
-                suffix: ' Mins',
-                decimals: 0,
-                caption: 'Needed to pinpoint and reach underground workers during emergency operations.',
-                meterBefore: 85,
-                meterAfter: 20,
-                features: [
-                  { icon: '📧', heading: 'Email-Based Alert Routing', desc: 'Outages are flagged through static mail lists, causing hours of delay.' },
-                  { icon: '🔇', heading: 'Heavy Underground Noise', desc: 'Machinery noise overpowers communications and voice lines.' },
-                  { icon: '👤', heading: 'No Location Telemetry', desc: 'Rescue teams must search tunnels manually to locate personnel.' }
-                ],
-                btnLabel: 'Deploy Webex AI ✦',
-                btnClass: 'btn-now'
-              },
-              cisco: {
-                statusText: 'Connected Workforce',
-                statusColor: '#FBAB18',
-                numStart: 60,
-                numEnd: 15,
-                prefix: '',
-                suffix: ' Mins',
-                decimals: 0,
-                caption: 'Emergency tracking pinpointing response times (verified Goldcorp case study).',
-                meterBefore: 20,
-                meterAfter: 95,
-                features: [
-                  { icon: '🎙️', heading: 'Webex AI Noise Removal', desc: 'Isolates human voices and filters out high-decibel industrial machinery.' },
-                  { icon: '📝', heading: 'Auto-Incident Summaries', desc: 'Webex summarizes calls and assigns actions instantly, removing email.' },
-                  { icon: '📍', heading: 'IP Personnel Tracking', desc: 'Continuous coordinate tracking cut lost-time incidents by 50%.' }
-                ],
-                btnLabel: 'Are you ready?  →',
-                btnClass: 'btn-cisco'
-              }
-            }
-          };
+      <button class="cta-main-btn" onclick="location.href='feedback.html'">Provide Assessor Feedback</button>
+      <button class="cta-dismiss" onclick="goHomeFromCta()">← Review Proposals</button>
 
-          let activeKey = null;
-          let activeMode = 'now';
-          let activeAnimId = null;
+      <div class="cta-grid" style="margin-bottom: 40px;">
+        <div class="cta-metric-box" data-ref-key="cta_downtime">
+          <div class="cta-metric-num">MTTR</div>
+          <div class="cta-metric-label">Minimized</div>
+        </div>
+        <div class="cta-metric-box" data-ref-key="cta_noise">
+          <div class="cta-metric-num">70%</div>
+          <div class="cta-metric-label">SOC Noise Cut</div>
+        </div>
+        <div class="cta-metric-box" data-ref-key="cta_energy">
+          <div class="cta-metric-num">$2.5M</div>
+          <div class="cta-metric-label">Energy Saved</div>
+        </div>
+        <div class="cta-metric-box" data-ref-key="cta_safety">
+          <div class="cta-metric-num">50%</div>
+          <div class="cta-metric-label">Safety Incident Cut</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-          function open_(key) {
-            activeKey = key;
-            activeMode = 'now';
+  <script>
+    const DATA = {
+      security: {
+        title: 'Security',
+        color: '#ff007f',
+        glowTopColor: 'radial-gradient(circle, rgba(255, 0, 127, 0.15) 0%, transparent 70%)',
+        now: {
+          statusText: 'Baseline Alert Noise',
+          statusColor: '#ff007f',
+          numStart: 10,
+          numEnd: 100,
+          prefix: '',
+          suffix: ' %',
+          decimals: 0,
+          caption: 'Baseline security alert volume. Understaffed SOC teams are overwhelmed by false alarms, taking days to trace threats.',
+          meterBefore: 100,
+          meterAfter: 30,
+          features: [
+            { icon: '🔓', heading: 'Outdated Security Software', desc: 'No automation or intelligence left the R&D center exposed to theft.' },
+            { icon: '🚨', heading: 'No East-West Separation', desc: 'Once inside, threat actors can move freely from site to site.' },
+            { icon: '☁️', heading: 'Fragmented Cloud Control', desc: 'Azure and on-premise mine servers run on separate security rule sets.' }
+          ],
+          btnLabel: 'Optimize Security ✦',
+          btnClass: 'btn-now'
+        },
+        cisco: {
+          statusText: 'Cisco Filtered Volume',
+          statusColor: '#02c8ff',
+          numStart: 100,
+          numEnd: 30,
+          prefix: '',
+          suffix: ' %',
+          decimals: 0,
+          caption: 'Remaining security alert volume after Cisco XDR automatically filters out 70% of noise and contains threats in seconds.',
+          meterBefore: 30,
+          meterAfter: 100,
+          features: [
+            { icon: '🔒', heading: 'Cisco Hybrid Mesh Firewall', desc: 'Creates micro-segments across all Azure and mine networks.' },
+            { icon: '🤖', heading: 'Cisco XDR with Agentic AI', desc: 'Reduces SOC noise by 70% and contains attacks in seconds.' },
+            { icon: '🛡️', heading: 'Cisco Secure Access', desc: 'Safely connects remote workers and blocks shadow AI data leaks.' }
+          ],
+          btnLabel: 'Are you ready?  →',
+          btnClass: 'btn-cisco'
+        }
+      },
+      network: {
+        title: 'Connectivity',
+        color: '#02c8ff',
+        glowTopColor: 'radial-gradient(circle, rgba(2, 200, 255, 0.15) 0%, transparent 70%)',
+        now: {
+          statusText: 'Outage Resolution Delay',
+          statusColor: '#ff007f',
+          numStart: 0,
+          numEnd: 100,
+          prefix: '',
+          suffix: ' %',
+          decimals: 0,
+          caption: 'Baseline resolution delay rate for network outages, causing critical cloud applications to drop out.',
+          meterBefore: 90,
+          meterAfter: 5,
+          features: [
+            { icon: '📡', heading: 'Unreliable VPN Connections', desc: 'Dropouts disrupt telemetry and synchronization with Microsoft Azure.' },
+            { icon: '🌪️', heading: 'No Cross-Domain Visibility', desc: 'Network faults span multiple domains, causing diagnostic blind spots.' },
+            { icon: '📦', heading: 'Fragmented Administration', desc: 'Mines and cloud resources managed through separate operational portals.' }
+          ],
+          btnLabel: 'Deploy AgenticOps ✦',
+          btnClass: 'btn-now'
+        },
+        cisco: {
+          statusText: 'Outage Resolution Delay',
+          statusColor: '#02c8ff',
+          numStart: 100,
+          numEnd: 0,
+          prefix: '',
+          suffix: ' %',
+          decimals: 0,
+          caption: 'Downtime and delays minimized automatically via Cisco AgenticOps autonomous NetOps troubleshooting.',
+          meterBefore: 5,
+          meterAfter: 95,
+          features: [
+            { icon: '📶', heading: 'Cisco URWB Backhaul', desc: 'Replaces VPNs with high-speed, redundant wireless networks.' },
+            { icon: '🤖', heading: 'Cisco AgenticOps Automation', desc: 'AI assistant resolves cross-domain issues without manual triage.' },
+            { icon: '☁️', heading: 'Cisco Cloud Control', desc: 'One control plane manages all 45 mines and Azure cloud operations.' }
+          ],
+          btnLabel: 'Are you ready?  →',
+          btnClass: 'btn-cisco'
+        }
+      },
+      maintenance: {
+        title: 'Equipment Uptime',
+        color: '#6EBE4A',
+        glowTopColor: 'radial-gradient(circle, rgba(110, 190, 74, 0.15) 0%, transparent 70%)',
+        now: {
+          statusText: 'Active Telemetry',
+          statusColor: '#ff007f',
+          numStart: 100,
+          numEnd: 0,
+          prefix: '',
+          suffix: ' %',
+          decimals: 0,
+          caption: 'Baseline telemetry monitoring. IoT sensor data remains siloed on-site without remote access or predictive analytics.',
+          meterBefore: 100,
+          meterAfter: 5,
+          features: [
+            { icon: '⚡', heading: 'No Proactive Analytics', desc: 'IoT sensors gather telemetry, but lack predictive models to flag errors.' },
+            { icon: '🔧', heading: 'Reactive Workcycles', desc: 'Maintenance crews only deploy after a complete asset breakdown.' },
+            { icon: '📦', heading: 'Local Telemetry Silos', desc: 'Valuable operational data stays trapped on-site without remote access.' }
+          ],
+          btnLabel: 'Install Observability ✦',
+          btnClass: 'btn-now'
+        },
+        cisco: {
+          statusText: 'Active Telemetry',
+          statusColor: '#6EBE4A',
+          numStart: 0,
+          numEnd: 100,
+          prefix: '',
+          suffix: ' %',
+          decimals: 0,
+          caption: 'Active telemetry aggregated across all sites via Cisco Data Fabric, enabling Splunk to predict malfunctions in advance.',
+          meterBefore: 5,
+          meterAfter: 100,
+          features: [
+            { icon: '💻', heading: 'Cisco UCS X-Series Edge', desc: 'Performs local compute tasks at the edge to handle massive mine telemetry.' },
+            { icon: '🕸️', heading: 'Cisco Data Fabric', desc: 'Gathers and structures real-time telemetry from thousands of IoT sensors.' },
+            { icon: '📊', heading: 'Splunk Observability AI', desc: 'Monitors machine data and uses predictive AI to alert teams in advance.' }
+          ],
+          btnLabel: 'Are you ready?  →',
+          btnClass: 'btn-cisco'
+        }
+      },
+      collaboration: {
+        title: 'Safety & Collab',
+        color: '#FBAB18',
+        glowTopColor: 'radial-gradient(circle, rgba(251, 171, 24, 0.15) 0%, transparent 70%)',
+        now: {
+          statusText: 'Lost-Time Safety Incidents',
+          statusColor: '#ff007f',
+          numStart: 0,
+          numEnd: 100,
+          prefix: '',
+          suffix: ' % Baseline',
+          decimals: 0,
+          caption: 'Baseline lost-time safety incidents. Troubleshooting safety issues and emergency response are delayed by slow email.',
+          meterBefore: 85,
+          meterAfter: 20,
+          features: [
+            { icon: '📧', heading: 'Email-Based Alert Routing', desc: 'Malfunctions are flagged through slow mail, causing operational delays.' },
+            { icon: '🔇', heading: 'Heavy Underground Noise', desc: 'Machinery noise overpowers communications and voice lines.' },
+            { icon: '👤', heading: 'No Real-Time Tracking', desc: 'Disconnected R&D centers and mine sites delay safety updates.' }
+          ],
+          btnLabel: 'Deploy Webex AI ✦',
+          btnClass: 'btn-now'
+        },
+        cisco: {
+          statusText: 'Lost-Time Safety Incidents',
+          statusColor: '#FBAB18',
+          numStart: 100,
+          numEnd: 50,
+          prefix: '',
+          suffix: ' %',
+          decimals: 0,
+          caption: 'Lost-time safety incidents cut by 50% using real-time personnel tracking and Cisco wireless backhaul.',
+          meterBefore: 20,
+          meterAfter: 95,
+          features: [
+            { icon: '🎙️', heading: 'Webex AI Noise Removal', desc: 'Isolates human voices and filters out high-decibel industrial machinery.' },
+            { icon: '📝', heading: 'Auto-Incident Summaries', desc: 'Webex summarizes calls and assigns actions instantly, removing email.' },
+            { icon: '📍', heading: 'Real-Time Personnel Tracking', desc: 'Tracks worker locations underground to improve emergency safety response.' }
+          ],
+          btnLabel: 'Are you ready?  →',
+          btnClass: 'btn-cisco'
+        }
+      }
+    };
 
-            document.getElementById('detail-title').textContent = DATA[key].title;
-            document.getElementById('glow-top').style.background = DATA[key].glowTopColor;
+    let activeKey = null;
+    let activeMode = 'now';
+    let activeAnimId = null;
 
-            renderDetail();
+    function open_(key) {
+      activeKey = key;
+      activeMode = 'now';
 
-            // Navigate instantly using display toggles to eliminate GPU redraw lag
-            switchScreen('home', 'detail');
-          }
+      document.getElementById('detail-title').textContent = DATA[key].title;
+      document.getElementById('glow-top').style.background = DATA[key].glowTopColor;
 
-          function setMode(mode) {
-            if (activeMode === mode) return;
-            activeMode = mode;
-            renderDetail();
-          }
+      renderDetail();
 
-          function renderDetail() {
-            const d = DATA[activeKey];
-            const modeData = d[activeMode];
-            const isNow = activeMode === 'now';
+      // Navigate instantly using display toggles to eliminate GPU redraw lag
+      switchScreen('home', 'detail');
+    }
 
-            // Toggle buttons
-            const btnNow = document.getElementById('btn-now');
-            const btnCisco = document.getElementById('btn-cisco');
+    function setMode(mode) {
+      if (activeMode === mode) return;
+      activeMode = mode;
+      renderDetail();
+    }
 
-            if (isNow) {
-              btnNow.className = 'switch-btn active-now';
-              btnCisco.className = 'switch-btn';
-            } else {
-              btnNow.className = 'switch-btn';
-              btnCisco.className = 'switch-btn active-cisco';
-            }
+    function renderDetail() {
+      const d = DATA[activeKey];
+      const modeData = d[activeMode];
+      const isNow = activeMode === 'now';
 
-            // Set texts
-            const statusEl = document.getElementById('m-status');
-            statusEl.style.color = modeData.statusColor;
-            statusEl.textContent = modeData.statusText;
+      // Toggle buttons
+      const btnNow = document.getElementById('btn-now');
+      const btnCisco = document.getElementById('btn-cisco');
 
-            document.getElementById('m-caption').textContent = modeData.caption;
+      if (isNow) {
+        btnNow.className = 'switch-btn active-now';
+        btnCisco.className = 'switch-btn';
+      } else {
+        btnNow.className = 'switch-btn';
+        btnCisco.className = 'switch-btn active-cisco';
+      }
 
-            // Cancel any running animations to avoid overlap lag
-            if (activeAnimId) {
-              window.cancelAnimationFrame(activeAnimId);
-              activeAnimId = null;
-            }
+      // Set texts
+      const statusEl = document.getElementById('m-status');
+      statusEl.style.color = modeData.statusColor;
+      statusEl.textContent = modeData.statusText;
 
-            // Run counting animation
-            animateStat('m-num', modeData.numStart, modeData.numEnd, modeData.prefix, modeData.suffix, 500, modeData.decimals);
+      document.getElementById('m-caption').textContent = modeData.caption;
 
-            // Meter fills
-            const fillBefore = document.getElementById('fill-before');
-            const fillAfter = document.getElementById('fill-after');
+      // Set data-ref-key dynamically on the big metric number for tooltip
+      document.getElementById('m-num').setAttribute('data-ref-key', activeKey + '_' + activeMode);
 
-            fillBefore.style.width = modeData.meterBefore + '%';
-            fillAfter.style.width = modeData.meterAfter + '%';
+      // Cancel any running animations to avoid overlap lag
+      if (activeAnimId) {
+        window.cancelAnimationFrame(activeAnimId);
+        activeAnimId = null;
+      }
 
-            fillBefore.style.backgroundColor = isNow ? 'var(--red)' : '#1F294D';
-            fillAfter.style.backgroundColor = isNow ? '#1F294D' : 'var(--blue)';
+      // Run counting animation
+      animateStat('m-num', modeData.numStart, modeData.numEnd, modeData.prefix, modeData.suffix, 500, modeData.decimals);
 
-            document.getElementById('meter-val-before').textContent = modeData.meterBefore + '%';
-            document.getElementById('meter-val-after').textContent = modeData.meterAfter + '%';
+      // Meter fills
+      const fillBefore = document.getElementById('fill-before');
+      const fillAfter = document.getElementById('fill-after');
 
-            // Render points
-            const featuresBox = document.getElementById('features');
-            const activeColor = isNow ? 'var(--red)' : d.color;
-            featuresBox.innerHTML = modeData.features.map(f => `
+      fillBefore.style.width = modeData.meterBefore + '%';
+      fillAfter.style.width = modeData.meterAfter + '%';
+
+      fillBefore.style.backgroundColor = isNow ? 'var(--red)' : '#1F294D';
+      fillAfter.style.backgroundColor = isNow ? '#1F294D' : 'var(--blue)';
+
+      document.getElementById('meter-val-before').textContent = modeData.meterBefore + '%';
+      document.getElementById('meter-val-after').textContent = modeData.meterAfter + '%';
+
+      // Render points
+      const featuresBox = document.getElementById('features');
+      const activeColor = isNow ? 'var(--red)' : d.color;
+      featuresBox.innerHTML = modeData.features.map(f => `
               <div class="feature-item" style="--c: ${activeColor};">
                 <div class="feature-body">
                   <h4>${f.heading}</h4>
@@ -1011,63 +1193,193 @@
               </div>
             `).join('');
 
-            // Setup action button
-            const actBtn = document.getElementById('main-action');
-            actBtn.textContent = modeData.btnLabel;
+      // Setup action button
+      const actBtn = document.getElementById('main-action');
+      actBtn.textContent = modeData.btnLabel;
 
-            if (isNow) {
-              actBtn.className = 'action-button btn-now';
-              actBtn.style.backgroundColor = 'var(--blue)';
-              actBtn.style.color = '#000000';
-            } else {
-              actBtn.className = 'action-button btn-cisco';
-              actBtn.style.backgroundColor = 'var(--indigo)';
-              actBtn.style.color = '#FFFFFF';
-            }
-          }
+      if (isNow) {
+        actBtn.className = 'action-button btn-now';
+        actBtn.style.backgroundColor = 'var(--blue)';
+        actBtn.style.color = '#000000';
+      } else {
+        actBtn.className = 'action-button btn-cisco';
+        actBtn.style.backgroundColor = 'var(--indigo)';
+        actBtn.style.color = '#FFFFFF';
+      }
+    }
 
-          function handleAction() {
-            if (activeMode === 'now') {
-              setMode('cisco');
-            } else {
-              switchScreen('detail', 'cta');
-            }
-          }
+    function handleAction() {
+      if (activeMode === 'now') {
+        setMode('cisco');
+      } else {
+        switchScreen('detail', 'cta');
+      }
+    }
 
-          function goHome() {
-            document.getElementById('glow-top').style.background = 'radial-gradient(circle, rgba(0, 188, 235, 0.1) 0%, transparent 70%)';
-            switchScreen('detail', 'home');
-          }
+    function goHome() {
+      document.getElementById('glow-top').style.background = 'radial-gradient(circle, rgba(0, 188, 235, 0.1) 0%, transparent 70%)';
+      switchScreen('detail', 'home');
+    }
 
-          function goHomeFromCta() {
-            switchScreen('cta', 'home');
-          }
+    function goHomeFromCta() {
+      switchScreen('cta', 'home');
+    }
 
-          /* ── HIGH PERFORMANCE STAT DISPLAY ── */
-          function animateStat(elementId, startNum, endNum, prefix, suffix, duration, decimals = 0) {
-            const el = document.getElementById(elementId);
-            if (!el) return;
+    /* ── HIGH PERFORMANCE STAT DISPLAY ── */
+    function animateStat(elementId, startNum, endNum, prefix, suffix, duration, decimals = 0) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
 
-            const formatter = new Intl.NumberFormat(undefined, {
-              minimumFractionDigits: decimals,
-              maximumFractionDigits: decimals
-            });
+      const formatter = new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
 
-            el.textContent = prefix + formatter.format(endNum) + suffix;
-          }
+      el.textContent = prefix + formatter.format(endNum) + suffix;
+    }
 
-          /* ── LAG-FREE DISPLAY TOGGLE SWITCH ── */
-          function switchScreen(fromId, toId) {
-            const fromEl = document.getElementById(fromId);
-            const toEl = document.getElementById(toId);
+    /* ── LAG-FREE DISPLAY TOGGLE SWITCH ── */
+    function switchScreen(fromId, toId) {
+      const fromEl = document.getElementById(fromId);
+      const toEl = document.getElementById(toId);
 
-            fromEl.classList.remove('active');
-            toEl.classList.add('active');
+      fromEl.classList.remove('active');
+      toEl.classList.add('active');
 
-            const sc = toEl.querySelector('.sc');
-            if (sc) sc.scrollTop = 0;
-          }
-        </script>
+      const sc = toEl.querySelector('.sc');
+      if (sc) sc.scrollTop = 0;
+    }
+
+    /* ── PREMIUM FACT DOUBLE-CLICK TOOLTIP SYSTEM ── */
+    const TOOLTIP_REFS = {
+      security_now: {
+        source: 'Cisco Consultant Analysis',
+        desc: 'The R&D center breach exposed proprietary research due to outdated security software and a lack of automated threat detection.'
+      },
+      security_cisco: {
+        source: 'Cisco Security Cloud Specs',
+        desc: 'Cisco XDR with Agentic AI automatically correlates threat signals across devices, networks, and clouds, containing threats in seconds and simplifying SOC workload by 70%.'
+      },
+      network_now: {
+        source: 'Cisco Consultant Analysis',
+        desc: 'Unreliable VPN connections between 45 mines and Microsoft Azure lead to operational downtime and slow data transfer speeds.'
+      },
+      network_cisco: {
+        source: 'Cisco AgenticOps Specs / LKAB Case Study',
+        desc: 'Cisco AgenticOps powered by Cisco Cloud Control diagnoses root causes and executes automated NetOps troubleshooting across hybrid cloud/on-premise boundaries.'
+      },
+      maintenance_now: {
+        source: 'Cisco Consultant Analysis',
+        desc: 'Critical extraction equipment fails without warning due to a lack of predictive analytics, leading to costly unplanned downtime.'
+      },
+      maintenance_cisco: {
+        source: 'Splunk AI Observability Specs',
+        desc: 'Splunk Observability correlates machine and network telemetry, using AI to predict machinery malfunctions days in advance.'
+      },
+      collaboration_now: {
+        source: 'Cisco Consultant Analysis',
+        desc: 'R&D centers and mine sites are disconnected and rely on slow email, causing delays in safety updates and equipment troubleshooting.'
+      },
+      collaboration_cisco: {
+        source: 'Cisco Mining Success / Goldcorp Case Study',
+        desc: "Cisco's secure IP network enables real-time tracking of personnel underground to improve safety response velocity."
+      },
+      cta_downtime: {
+        source: 'Splunk AI Observability Specs',
+        desc: 'Splunk Observability correlates machine and network telemetry to predict malfunctions and avoid costly equipment failures.'
+      },
+      cta_noise: {
+        source: 'Cisco XDR with Agentic AI Specs',
+        desc: 'Cisco XDR automatically correlates telemetry across devices, network, and application layers to filter out 70% of alert noise for understaffed SOC teams.'
+      },
+      cta_energy: {
+        source: 'Goldcorp Connected Mine Case Study',
+        desc: "Cisco's underground IP network tracks real-time occupancy to run ventilation only where active, cutting ventilation energy costs by $1.5M - $2.5M annually."
+      },
+      cta_safety: {
+        source: 'Cisco Mining IP Tracking Specs',
+        desc: "Underground wireless tracking badges and wireless backhaul cut lost-time safety incidents by 50%."
+      }
+    };
+
+    // Create tooltip element on load
+    const tooltipEl = document.createElement('div');
+    tooltipEl.className = 'custom-tooltip';
+    document.body.appendChild(tooltipEl);
+
+    // Unified function to show tooltip
+    function showTooltip(x, y, refKey) {
+      const ref = TOOLTIP_REFS[refKey];
+      if (!ref) return;
+
+      // Set tooltip content
+      tooltipEl.innerHTML = `
+        <span class="tooltip-source">${ref.source}</span>
+        <span class="tooltip-desc">${ref.desc}</span>
+        <span class="tooltip-instruction">Click/tap anywhere to dismiss</span>
+      `;
+
+      const tooltipWidth = 320;
+      const tooltipHeight = 150;
+
+      let left = x + 10;
+      let top = y + 10;
+
+      if (left + tooltipWidth > window.innerWidth) {
+        left = x - tooltipWidth - 10;
+      }
+      if (top + tooltipHeight > window.innerHeight) {
+        top = y - tooltipHeight - 10;
+      }
+
+      tooltipEl.style.left = Math.max(10, left) + 'px';
+      tooltipEl.style.top = Math.max(10, top) + 'px';
+
+      // Show tooltip
+      tooltipEl.classList.add('active');
+    }
+
+    // Desktop Double-Click
+    document.addEventListener('dblclick', function (e) {
+      const target = e.target.closest('[data-ref-key]');
+      if (!target) return;
+
+      const refKey = target.getAttribute('data-ref-key');
+      showTooltip(e.clientX, e.clientY, refKey);
+      e.stopPropagation();
+    });
+
+    // Mobile Double-Tap
+    let lastTapTime = 0;
+    document.addEventListener('touchstart', function (e) {
+      const target = e.target.closest('[data-ref-key]');
+      if (!target) return;
+
+      const currentTime = new Date().getTime();
+      const tapDelay = currentTime - lastTapTime;
+
+      if (tapDelay < 350 && tapDelay > 0) {
+        // Double tap detected!
+        e.preventDefault(); // Stop native double tap zoom
+        const refKey = target.getAttribute('data-ref-key');
+        const touch = e.touches[0];
+        showTooltip(touch.clientX, touch.clientY, refKey);
+        e.stopPropagation();
+      }
+      lastTapTime = currentTime;
+    }, { passive: false });
+
+    // Dismiss tooltip on any click/tap
+    document.addEventListener('click', function () {
+      tooltipEl.classList.remove('active');
+    });
+    document.addEventListener('touchstart', function (e) {
+      // Dismiss tooltip if tapping outside the active target
+      if (!e.target.closest('[data-ref-key]')) {
+        tooltipEl.classList.remove('active');
+      }
+    });
+  </script>
 </body>
 
 </html>

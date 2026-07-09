@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Presentation Feedback - Cisco AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --blue: #02c8ff;
+      --indigo: #07182d;
+      --green: #6EBE4A;
+      --orange: #FBAB18;
+      --red: #ff007f;
+      --bg: #07182d;
+      --surface: rgba(255, 255, 255, 0.04);
+      --border: rgba(2, 200, 255, 0.15);
+      --border-light: rgba(255, 255, 255, 0.1);
+      --t1: #f0f4f8;
+      --t2: rgba(240, 244, 248, 0.85);
+      --t3: rgba(240, 244, 248, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: var(--bg) url("hmf-bg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      font-family: Inter, "Noto Sans", CiscoSans, CiscoSansTT, -apple-system, sans-serif;
+      color: var(--t1);
+      -webkit-font-smoothing: antialiased;
+      overflow-y: auto;
+    }
+
+    .bg-glow-top {
+      position: fixed;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 500px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(0, 188, 235, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-light);
+      border-radius: 100px;
+      padding: 8px 18px;
+    }
+
+    .cisco-logo {
+      height: 18px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    h1 {
+      font-size: clamp(24px, 6vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    h1 span {
+      color: var(--blue);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--t2);
+      max-width: 360px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Card styling */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--blue);
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 8px;
+    }
+
+    /* Sliders */
+    .slider-row {
+      margin-bottom: 8px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .slider-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--t1);
+    }
+
+    .slider-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .input-slider {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 3px;
+      outline: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border-light);
+    }
+
+    .input-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--blue);
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(2, 200, 255, 0.6);
+      transition: transform 0.1s ease;
+    }
+
+    .input-slider::-webkit-slider-thumb:active {
+      transform: scale(1.2);
+    }
+
+    /* Textarea */
+    .input-textarea {
+      width: 100%;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 12px;
+      color: var(--t1);
+      font-family: inherit;
+      font-size: 13px;
+      resize: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-textarea:focus {
+      border-color: var(--blue);
+    }
+
+    /* Form Group & Labels */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--t2);
+    }
+
+    /* Text Input */
+    .input-text {
+      width: 100%;
+      height: 42px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 0 12px;
+      color: var(--t1);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-text:focus {
+      border-color: var(--blue);
+    }
+
+    /* Buttons */
+    .btn-submit {
+      width: 100%;
+      padding: 18px;
+      background: var(--blue);
+      color: #000;
+      font-size: 16px;
+      font-weight: 800;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 10px;
+      transition: opacity 0.2s ease;
+      box-shadow: 0 4px 20px rgba(2, 200, 255, 0.2);
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    .btn-back {
+      width: 100%;
+      padding: 14px;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--t2);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.02);
+      border-color: var(--t3);
+    }
+
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 24, 45, 0.95);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .success-overlay.active {
+      display: flex;
+      animation: fade-in 0.2s ease-out;
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .success-icon {
+      font-size: 60px;
+      color: var(--green);
+      margin-bottom: 24px;
+      animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.5);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-glow-top"></div>
+
+  <div class="container" id="main-container">
+    <header>
+      <div class="brand-logo">
+        <img class="cisco-logo" src="cisco_logo.png" alt="Cisco Logo" />
+        <span class="brand-text">Cisco Presentation Feedback</span>
+      </div>
+      <h1>Assessor <span>Feedback</span></h1>
+      <p class="subtitle">Submit your evaluation for the Ryerson Consultant pitch.</p>
+    </header>
+
+    <!-- EVALUATION SLIDER CARD -->
+    <div class="card">
+      <div class="card-title">Presentation Score</div>
+      <div id="scores-container">
+        <div class="slider-row">
+          <div class="slider-header">
+            <span class="slider-label">Overall Presentation Rating</span>
+            <span class="slider-value" id="val-pitch_score">4.0</span>
+          </div>
+          <input type="range" class="input-slider" id="pitch_score" min="1.0" max="5.0" step="0.1" value="4.0"
+            oninput="updateSliderVal('pitch_score')" />
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERAL FEEDBACK CARD -->
+    <div class="card">
+      <div class="card-title">Written Review</div>
+      <div class="form-group">
+        <label for="review-comments">Feedback & recommendations:</label>
+        <textarea id="review-comments" class="input-textarea" placeholder="Add your notes here..."></textarea>
+      </div>
+    </div>
+
+    <!-- ASSESSOR INFO CARD -->
+    <div class="card">
+      <div class="card-title">Assessor Details (Optional)</div>
+      <div class="form-group">
+        <label for="assessor-name">Your Name</label>
+        <input type="text" id="assessor-name" class="input-text" placeholder="e.g. John Doe (defaults to Cisco Evaluator)" />
+      </div>
+      <div class="form-group">
+        <label for="assessor-email">Your Email</label>
+        <input type="email" id="assessor-email" class="input-text" placeholder="e.g. john@cisco.com (defaults to evaluator@cisco.com)" />
+      </div>
+    </div>
+
+    <button class="btn-submit" onclick="submitEvaluation()">Submit Feedback</button>
+    <button class="btn-back" onclick="location.href='cisco.html'">← Return to Proposal Pitch</button>
+  </div>
+
+  <!-- SUCCESS POPUP -->
+  <div class="success-overlay" id="success-popup">
+    <div>
+      <div class="success-icon">✓</div>
+      <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 12px;">Evaluation Saved</h2>
+      <p style="color: var(--t2); font-size: 15px; max-width: 300px; margin: 0 auto 30px; line-height: 1.5;"
+        id="success-message">Presentation evaluation successfully integrated into telemetry.</p>
+      <button class="btn-submit" style="width: 200px; display: inline-block; box-shadow: none;"
+        onclick="closeSuccess()">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    function updateSliderVal(key) {
+      const val = parseFloat(document.getElementById(key).value).toFixed(1);
+      document.getElementById('val-' + key).textContent = val;
+    }
+
+    // Initialize Supabase Client
+    const supabaseUrl = 'https://spfeusrkazwmgoxmwqrz.supabase.co';
+    const supabaseAnonKey = 'sb_publishable_7tPa3cGdazOPi2ngjj98VA_iiCYjWLA';
+    const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
+
+    async function submitEvaluation() {
+      const score = parseFloat(document.getElementById('pitch_score').value);
+      const comments = document.getElementById('review-comments').value.trim();
+      const nameInput = document.getElementById('assessor-name').value.trim();
+      const emailInput = document.getElementById('assessor-email').value.trim();
+
+      const name = nameInput || 'Cisco Evaluator';
+      const email = emailInput || 'evaluator@cisco.com';
+
+      const btnSubmit = document.querySelector('.btn-submit');
+      const originalBtnText = btnSubmit.textContent;
+
+      try {
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = 'Submitting...';
+        btnSubmit.style.opacity = '0.7';
+
+        // Prepare message content
+        const message = `Overall Rating: ${score.toFixed(1)}/5.0${comments ? `\n\nComments:\n${comments}` : ''}`;
+
+        // Insert submission into Supabase contact_submissions table
+        const { error } = await supabaseClient
+          .from('contact_submissions')
+          .insert([
+            {
+              name: name,
+              email: email,
+              message: message,
+              source_page: 'Cisco Proposal Pitch Feedback'
+            }
+          ]);
+
+        if (error) {
+          throw error;
+        }
+
+        // Keep local storage telemetry as fallback/history
+        let evaluations = JSON.parse(localStorage.getItem('cisco_pitch_evaluations') || '[]');
+        evaluations.push({
+          score: score,
+          comments: comments,
+          name: name,
+          email: email,
+          timestamp: new Date().toISOString()
+        });
+        localStorage.setItem('cisco_pitch_evaluations', JSON.stringify(evaluations));
+
+        // Show success overlay
+        document.getElementById('success-popup').classList.add('active');
+
+        // Reset comment and detail fields
+        document.getElementById('review-comments').value = '';
+        document.getElementById('assessor-name').value = '';
+        document.getElementById('assessor-email').value = '';
+      } catch (err) {
+        console.error('Failed to submit evaluation:', err);
+        alert('Failed to submit feedback: ' + (err.message || 'Unknown error'));
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = originalBtnText;
+        btnSubmit.style.opacity = '';
+      }
+    }
+
+    function closeSuccess() {
+      document.getElementById('success-popup').classList.remove('active');
+      // Reset slider to default
+      const slider = document.getElementById('pitch_score');
+      slider.value = 4.0;
+      updateSliderVal(slider.id);
+    }
+  </script>
+</body>
+
+</html>
