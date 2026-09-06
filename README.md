@@ -1,73 +1,38 @@
-# React + TypeScript + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio site for Ghassan Elgendy — Cloud & DevOps Engineer. A single-page
+React app covering projects, a creative studio (graphics/reels), skills & certifications,
+a blog, hobbies, and contact, backed by a small Supabase CMS with a single-admin dashboard.
 
-Currently, two official plugins are available:
+Live at [ghassan.online](https://ghassan.online).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## React Compiler
+- **Frontend:** React 19 + TypeScript, Vite, React Router, Tailwind CSS
+- **Motion:** GSAP (ScrollTrigger, Draggable) and anime.js
+- **3D:** Three.js via `@react-three/fiber` / `@react-three/drei`
+- **Backend:** Supabase (Postgres, Auth, Row Level Security)
+- **Storage:** AWS S3 for uploaded media
+- **Deployment:** Vercel
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Development
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev       # start the Vite dev server
+npm run build     # typecheck (tsc -b) and build for production
+npm run lint      # run eslint
+npm run preview   # preview a production build locally
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Copy `.env.example` to `.env` and fill in your own Supabase project credentials
+(`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) to run against real data.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Project structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `src/pages` — routed pages (Home, Projects, Creative Studio, Skills & Experience,
+  Fun Zone/Blog, Portal Hub/Contact, and the `admin/` CMS dashboard)
+- `src/components` — shared UI (nav, footer, cards, modals, the 3D viewer)
+- `src/services` — Supabase data access per content type
+- `src/hooks` — motion, SEO meta, and modal-animation hooks
+- `db/migrations` — Supabase schema migrations
