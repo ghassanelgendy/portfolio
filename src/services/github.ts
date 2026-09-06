@@ -47,7 +47,7 @@ function writeCache(items: GitHubActivityItem[]) {
 // The public events API only exposes push refs (head/before SHAs), not commit
 // messages, so each candidate push is resolved individually via the commits
 // endpoint to get the real message.
-export async function fetchRecentCommits(limit = 6): Promise<GitHubActivityItem[]> {
+export async function fetchRecentCommits(limit = 10): Promise<GitHubActivityItem[]> {
     const cached = readCache();
     if (cached) return cached;
 

@@ -6,6 +6,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import PageTransition from "./components/PageTransition";
 import CursorTrail from "./components/CursorTrail";
+import GitHubActivity from "./components/ui/GitHubActivity";
 import { AuthProvider } from "./context/AuthContext";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
@@ -143,6 +144,7 @@ function AppContent() {
 
         {!isECardRoute && <Footer />}
       </div>
+      {!isECardRoute && <GitHubActivity />}
     </div>
   );
 }
