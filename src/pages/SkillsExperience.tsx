@@ -40,7 +40,6 @@ interface SkillGroup {
   title: string;
   items: string[];
   accent: string;
-  moreCount?: number;
   moreItems?: string[];
 }
 
@@ -53,30 +52,26 @@ const PLACEHOLDER_CERT =
 const skillGroups: SkillGroup[] = [
   {
     title: 'Frontend',
-    items: ['React',  'Tailwind'],
+    items: ['React', 'Tailwind'],
     accent: 'sky',
-    moreCount: 2,
-    moreItems: ['TypeScript','UI/UX'],
+    moreItems: ['TypeScript', 'UI/UX'],
   },
   {
     title: 'Cybersecurity',
     items: ['Linux', 'OSINT'],
     accent: 'emerald',
-    moreCount: 4,
     moreItems: ['Scripting', 'Network', 'SysAdmin', 'OWASP'],
   },
   {
     title: 'DevOps',
-    items: ['CI/CD',  'Docker'],
+    items: ['CI/CD', 'Docker'],
     accent: 'amber',
-    moreCount: 4,
-    moreItems: ['Kubernetes','AWS', 'Terraform', 'Jenkins'],
+    moreItems: ['Kubernetes', 'AWS', 'Terraform', 'Jenkins'],
   },
   {
     title: 'Tools',
-    items: ['Git',  'Figma'],
+    items: ['Git', 'Figma'],
     accent: 'purple',
-    moreCount: 2,
     moreItems: ['VS Code', 'Jira'],
   },
 ];
@@ -456,10 +451,10 @@ const SkillsExperience = () => {
                           {item}
                         </span>
                       ))}
-                      {group.moreCount && (
+                      {group.moreItems && group.moreItems.length > 0 && (
                         <div className="group relative inline-block">
                           <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">
-                            +{group.moreCount}
+                            +{group.moreItems.length}
                           </span>
                           <div className="pointer-events-none absolute left-1/2 top-full z-10 mt-2 w-44 -translate-x-1/2 rounded-lg border border-white/10 bg-black/80 px-3 py-2 text-[11px] text-slate-200 opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
                             {group.moreItems?.length ? group.moreItems.join(' • ') : 'More skills'}
@@ -517,7 +512,7 @@ const SkillsExperience = () => {
                         <h3 className="text-lg font-semibold text-white">
                           {item.role}
                         </h3>
-                        <span className="text-sm text-slate-400">- {item.company}</span>
+                        <span className="text-sm text-slate-400">&middot; {item.company}</span>
                         <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-slate-400">
                           {item.period}
                         </span>
@@ -551,7 +546,7 @@ const SkillsExperience = () => {
                         <h3 className="text-lg font-semibold text-white">
                           {item.program}
                         </h3>
-                        <span className="text-sm text-slate-400">- {item.school}</span>
+                        <span className="text-sm text-slate-400">&middot; {item.school}</span>
                         <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-slate-400">
                           {item.period}
                         </span>
@@ -681,7 +676,7 @@ const SkillsExperience = () => {
               <div>
                 <h2 className="text-xl font-semibold text-white">Badges</h2>
                 <p className="mt-1 text-sm text-slate-400">
-                  Badges earned on credly!
+                  Digital badges earned and verified through Credly.
                 </p>
               </div>
 
