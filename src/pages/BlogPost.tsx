@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import { getSupabase } from '../lib/supabase';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import MarkdownContent from '../components/ui/MarkdownContent';
 
 interface BlogPost {
     id: string;
@@ -203,121 +202,7 @@ export default function BlogPostPage() {
 
             {/* Content */}
             {post.content_md && (
-                <div className="blog-content prose prose-invert prose-lg max-w-none">
-                    <ReactMarkdown
-                        remarkPlugins={[remarkGfm]}
-                        components={{
-                            // Custom heading styles
-                            h1: ({ children }) => (
-                                <h1 className="text-3xl font-bold text-white mt-12 mb-6 first:mt-0">{children}</h1>
-                            ),
-                            h2: ({ children }) => (
-                                <h2 className="text-2xl font-bold text-white mt-10 mb-4 pb-2 border-b border-white/10">{children}</h2>
-                            ),
-                            h3: ({ children }) => (
-                                <h3 className="text-xl font-semibold text-white mt-8 mb-3">{children}</h3>
-                            ),
-                            h4: ({ children }) => (
-                                <h4 className="text-lg font-semibold text-slate-200 mt-6 mb-2">{children}</h4>
-                            ),
-                            // Paragraphs
-                            p: ({ children }) => (
-                                <p className="text-slate-300 leading-relaxed mb-6">{children}</p>
-                            ),
-                            // Links
-                            a: ({ href, children }) => (
-                                <a
-                                    href={href}
-                                    target={href?.startsWith('http') ? '_blank' : undefined}
-                                    rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                    className="text-amber-400 hover:text-amber-300 underline underline-offset-2 decoration-amber-400/30 hover:decoration-amber-300/50 transition-colors"
-                                >
-                                    {children}
-                                </a>
-                            ),
-                            // Lists
-                            ul: ({ children }) => (
-                                <ul className="list-disc list-outside ml-6 mb-6 space-y-2 text-slate-300">{children}</ul>
-                            ),
-                            ol: ({ children }) => (
-                                <ol className="list-decimal list-outside ml-6 mb-6 space-y-2 text-slate-300">{children}</ol>
-                            ),
-                            li: ({ children }) => (
-                                <li className="pl-2">{children}</li>
-                            ),
-                            // Blockquote
-                            blockquote: ({ children }) => (
-                                <blockquote className="border-l-4 border-amber-500/50 bg-amber-500/5 pl-6 pr-4 py-4 my-6 rounded-r-lg italic text-slate-300">
-                                    {children}
-                                </blockquote>
-                            ),
-                            // Code blocks
-                            code: ({ className, children }) => {
-                                const isInline = !className;
-                                if (isInline) {
-                                    return (
-                                        <code className="bg-white/10 text-amber-300 px-1.5 py-0.5 rounded text-sm font-mono">
-                                            {children}
-                                        </code>
-                                    );
-                                }
-                                return (
-                                    <code className={`${className} text-sm`}>{children}</code>
-                                );
-                            },
-                            pre: ({ children }) => (
-                                <pre className="bg-ink-900 border border-white/10 rounded-xl p-4 my-6 overflow-x-auto text-sm">
-                                    {children}
-                                </pre>
-                            ),
-                            // Images
-                            img: ({ src, alt }) => (
-                                <figure className="my-8">
-                                    <img
-                                        src={src}
-                                        alt={alt || ''}
-                                        className="rounded-xl border border-white/10 w-full"
-                                        loading="lazy"
-                                    />
-                                    {alt && (
-                                        <figcaption className="mt-3 text-center text-sm text-slate-500 italic">
-                                            {alt}
-                                        </figcaption>
-                                    )}
-                                </figure>
-                            ),
-                            // Horizontal rule
-                            hr: () => (
-                                <hr className="my-10 border-t border-white/10" />
-                            ),
-                            // Tables
-                            table: ({ children }) => (
-                                <div className="my-6 overflow-x-auto rounded-lg border border-white/10">
-                                    <table className="w-full text-sm">{children}</table>
-                                </div>
-                            ),
-                            thead: ({ children }) => (
-                                <thead className="bg-white/5 border-b border-white/10">{children}</thead>
-                            ),
-                            th: ({ children }) => (
-                                <th className="px-4 py-3 text-left font-semibold text-white">{children}</th>
-                            ),
-                            td: ({ children }) => (
-                                <td className="px-4 py-3 text-slate-300 border-t border-white/5">{children}</td>
-                            ),
-                            // Strong/Bold
-                            strong: ({ children }) => (
-                                <strong className="font-semibold text-white">{children}</strong>
-                            ),
-                            // Emphasis/Italic
-                            em: ({ children }) => (
-                                <em className="italic text-slate-200">{children}</em>
-                            ),
-                        }}
-                    >
-                        {post.content_md}
-                    </ReactMarkdown>
-                </div>
+                <MarkdownContent content={post.content_md} accent="amber" className="blog-content" />
             )}
 
             {/* Footer / Share */}

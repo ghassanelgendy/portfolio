@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { getSupabase } from '../lib/supabase';
 import TiltCard from '../components/ui/TiltCard';
+import MarkdownContent from '../components/ui/MarkdownContent';
 import { cn } from '../lib/utils';
 import { useModalAnimation } from '../hooks/useModalAnimation';
 import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
@@ -344,7 +345,9 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
                 {/* Footer: View details prompt */}
                 <div className="flex items-center justify-between pt-3 border-t border-white/5">
                     <span className="text-xs text-slate-500">
-                        {project.status === 'published' ? 'Published' : 'Draft'}
+                        {project.published_at
+                            ? new Date(project.published_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short' })
+                            : ''}
                     </span>
                     <span className="text-xs font-medium text-sky-400 opacity-0 group-hover/card:opacity-100 transition-opacity flex items-center gap-1">
                         View details
@@ -591,11 +594,7 @@ function ProjectModal({
 
                             {/* Description (Markdown) */}
                             {project.description_md && (
-                                <div className="mt-6 prose prose-invert prose-sky max-w-none">
-                                    <div className="rounded-xl bg-white/5 p-4 text-sm text-slate-300 whitespace-pre-wrap">
-                                        {project.description_md}
-                                    </div>
-                                </div>
+                                <MarkdownContent content={project.description_md} accent="sky" className="mt-6" />
                             )}
 
                             {/* Action Buttons */}
