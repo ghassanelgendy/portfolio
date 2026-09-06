@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ContactCta from "../components/ui/ContactCta";
 import TiltCard from "../components/ui/TiltCard";
+import GitHubActivity from "../components/ui/GitHubActivity";
 import { useDocumentMeta, SEO_CONFIG } from "../hooks/useDocumentMeta";
 import { fetchSettings, type Settings } from "../services/settings";
 import { getSupabase } from "../lib/supabase";
@@ -236,6 +237,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <GitHubActivity />
     </div>
   );
 }
