@@ -1,6 +1,7 @@
 const GITHUB_USERNAME = "ghassanelgendy";
 const CACHE_KEY = "gh-activity-cache-v1";
 const CACHE_TTL_MS = 10 * 60 * 1000;
+const MAX_REPOS = 6;
 
 export interface GitHubActivityItem {
     id: string;
@@ -12,14 +13,12 @@ export interface GitHubActivityItem {
 }
 
 interface GitHubPushEvent {
-    id: string;
     type: string;
     repo: { name: string };
-    created_at: string;
-    payload: { head?: string };
 }
 
 interface GitHubCommitDetail {
+    sha: string;
     commit: { message: string; author: { date: string } | null };
     html_url: string;
 }
@@ -44,11 +43,12 @@ function writeCache(items: GitHubActivityItem[]) {
     }
 }
 
-// The public events API only exposes push refs (head/before SHAs), not commit
-// messages, so each candidate push is resolved individually via the commits
-// endpoint to get the real message. per_page=30 is the max the events
-// endpoint allows in one page, which is effectively "all recent activity"
-// for a personal account.
+// The public events API only exposes push refs, not commit messages, and
+// resolving each one individually via the commit-detail endpoint burns
+// through the unauthenticated 60 req/hour limit almost immediately (one
+// call per commit shown). Instead: use events just to discover which repos
+// were recently pushed to (one call), then pull each repo's commit list in
+// a single call per repo -- far fewer requests for the same or more data.
 export async function fetchRecentCommits(limit = 30): Promise<GitHubActivityItem[]> {
     const cached = readCache();
     if (cached) return cached;
@@ -59,36 +59,44 @@ export async function fetchRecentCommits(limit = 30): Promise<GitHubActivityItem
     if (!eventsRes.ok) throw new Error(`GitHub API responded with ${eventsRes.status}`);
 
     const events = (await eventsRes.json()) as GitHubPushEvent[];
-    const candidates: { repo: string; sha: string; fallbackDate: string }[] = [];
-
+    const repos: string[] = [];
     for (const event of events) {
-        if (event.type !== "PushEvent" || !event.payload.head) continue;
-        candidates.push({ repo: event.repo.name, sha: event.payload.head, fallbackDate: event.created_at });
-        if (candidates.length >= limit) break;
+        if (event.type !== "PushEvent") continue;
+        if (repos.includes(event.repo.name)) continue;
+        repos.push(event.repo.name);
+        if (repos.length >= MAX_REPOS) break;
     }
 
-    const details = await Promise.all(
-        candidates.map(async (candidate) => {
+    const perRepoCommits = await Promise.all(
+        repos.map(async (repo) => {
             try {
-                const res = await fetch(`https://api.github.com/repos/${candidate.repo}/commits/${candidate.sha}`);
-                if (!res.ok) return null;
-                const detail = (await res.json()) as GitHubCommitDetail;
-                const repoName = candidate.repo.split("/")[1] ?? candidate.repo;
-                return {
-                    id: candidate.sha,
-                    repo: repoName,
-                    repoUrl: `https://github.com/${candidate.repo}`,
-                    message: detail.commit.message.split("\n")[0],
-                    url: detail.html_url,
-                    date: detail.commit.author?.date ?? candidate.fallbackDate,
-                } satisfies GitHubActivityItem;
+                const res = await fetch(
+                    `https://api.github.com/repos/${repo}/commits?author=${GITHUB_USERNAME}&per_page=10`
+                );
+                if (!res.ok) return [];
+                const commits = (await res.json()) as GitHubCommitDetail[];
+                const repoName = repo.split("/")[1] ?? repo;
+                return commits.map(
+                    (c): GitHubActivityItem => ({
+                        id: c.sha,
+                        repo: repoName,
+                        repoUrl: `https://github.com/${repo}`,
+                        message: c.commit.message.split("\n")[0],
+                        url: c.html_url,
+                        date: c.commit.author?.date ?? new Date(0).toISOString(),
+                    })
+                );
             } catch {
-                return null;
+                return [];
             }
         })
     );
 
-    const items = details.filter((item): item is GitHubActivityItem => item !== null);
+    const items = perRepoCommits
+        .flat()
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+        .slice(0, limit);
+
     writeCache(items);
     return items;
 }

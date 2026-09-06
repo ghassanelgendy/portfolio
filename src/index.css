@@ -53,17 +53,17 @@ body {
   animation: background-drift 24s ease-in-out infinite;
 }
 
-@keyframes gh-marquee {
+@keyframes gh-marquee-y {
   from {
-    transform: translateX(0);
+    transform: translateY(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateY(-50%);
   }
 }
 
 .gh-ticker-track {
-  animation: gh-marquee var(--gh-duration, 40s) linear infinite;
+  animation: gh-marquee-y var(--gh-duration, 70s) linear infinite;
 }
 
 .gh-ticker-track:hover {
