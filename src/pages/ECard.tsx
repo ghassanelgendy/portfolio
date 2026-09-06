@@ -39,7 +39,7 @@ export default function ECard() {
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-sky-700 text-white">
               <img
                 src="/android-chrome-192x192.png"
-                alt="Ghassan El Gendy"
+                alt="Ghassan Elgendy"
                 className="h-12 w-12"
               />
             </div>
@@ -48,7 +48,7 @@ export default function ECard() {
                 Digital Card
               </p>
               <h1 className="text-xl font-semibold text-slate-100">
-                Ghassan El Gendy
+                Ghassan Elgendy
               </h1>
               <p className="text-sm text-slate-300">
                 Cloud & DevOps Engineer

@@ -20,7 +20,7 @@ const Navbar = () => {
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-sky-700 text-white">
             <img
               src="/android-chrome-192x192.png"
-              alt="Ghassan El Gendy"
+              alt="Ghassan Elgendy"
               className="h-9 w-9"
             />
           </div>
@@ -29,7 +29,7 @@ const Navbar = () => {
       
             </p>
             <p className="text-base font-semibold text-slate-100">
-              Ghassan <span className="hidden sm:inline">El Gendy</span>
+              Ghassan <span className="hidden sm:inline">Elgendy</span>
             </p>
           </div>
         </Link>
