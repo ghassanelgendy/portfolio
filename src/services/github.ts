@@ -46,8 +46,10 @@ function writeCache(items: GitHubActivityItem[]) {
 
 // The public events API only exposes push refs (head/before SHAs), not commit
 // messages, so each candidate push is resolved individually via the commits
-// endpoint to get the real message.
-export async function fetchRecentCommits(limit = 10): Promise<GitHubActivityItem[]> {
+// endpoint to get the real message. per_page=30 is the max the events
+// endpoint allows in one page, which is effectively "all recent activity"
+// for a personal account.
+export async function fetchRecentCommits(limit = 30): Promise<GitHubActivityItem[]> {
     const cached = readCache();
     if (cached) return cached;
 
@@ -57,14 +59,10 @@ export async function fetchRecentCommits(limit = 10): Promise<GitHubActivityItem
     if (!eventsRes.ok) throw new Error(`GitHub API responded with ${eventsRes.status}`);
 
     const events = (await eventsRes.json()) as GitHubPushEvent[];
-    const seenRepos = new Set<string>();
     const candidates: { repo: string; sha: string; fallbackDate: string }[] = [];
 
     for (const event of events) {
         if (event.type !== "PushEvent" || !event.payload.head) continue;
-        // One commit per repo keeps the slideshow varied instead of one repo dominating.
-        if (seenRepos.has(event.repo.name)) continue;
-        seenRepos.add(event.repo.name);
         candidates.push({ repo: event.repo.name, sha: event.payload.head, fallbackDate: event.created_at });
         if (candidates.length >= limit) break;
     }

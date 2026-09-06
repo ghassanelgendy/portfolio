@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ContactCta from "../components/ui/ContactCta";
 import TiltCard from "../components/ui/TiltCard";
+import GitHubActivity from "../components/ui/GitHubActivity";
 import { useDocumentMeta, SEO_CONFIG } from "../hooks/useDocumentMeta";
 import { fetchSettings, type Settings } from "../services/settings";
 import { getSupabase } from "../lib/supabase";
@@ -90,19 +91,6 @@ export default function Home() {
               <ContactCta className="w-full sm:w-auto">
                 Let&apos;s connect
               </ContactCta>
-              {settings?.cv_url && (
-                <a
-                  href={settings.cv_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-center text-sm font-semibold text-slate-100 transition hover:-translate-y-[1px] hover:border-sky-400/50 hover:text-white sm:w-auto"
-                >
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  Download CV
-                </a>
-              )}
             </div>
 
             <div className="flex items-center justify-center gap-6 border-t border-white/5 pt-6 text-center lg:justify-start lg:text-left">
@@ -124,6 +112,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <GitHubActivity />
 
       <section>
         <div className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-10">
