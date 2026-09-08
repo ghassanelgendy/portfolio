@@ -47,26 +47,6 @@ const KIND_STYLES: Record<
     },
 };
 
-function formatTimeAgo(dateStr: string): string {
-    try {
-        const time = new Date(dateStr).getTime();
-        if (isNaN(time)) return "";
-        const diffSecs = Math.max(0, Math.floor((Date.now() - time) / 1000));
-        if (diffSecs < 60) return "just now";
-        const diffMins = Math.floor(diffSecs / 60);
-        if (diffMins < 60) return `${diffMins}m ago`;
-        const diffHours = Math.floor(diffMins / 60);
-        if (diffHours < 24) return `${diffHours}h ago`;
-        const diffDays = Math.floor(diffHours / 24);
-        if (diffDays < 30) return `${diffDays}d ago`;
-        const diffMonths = Math.floor(diffDays / 30);
-        if (diffMonths < 12) return `${diffMonths}mo ago`;
-        return `${Math.floor(diffDays / 365)}y ago`;
-    } catch {
-        return "";
-    }
-}
-
 function ActivityIcon({ kind }: { kind: ActivityKind }) {
     const style = KIND_STYLES[kind];
     if (style.stroke) {
@@ -85,31 +65,23 @@ function ActivityIcon({ kind }: { kind: ActivityKind }) {
 
 function ActivityRow({ item }: { item: ActivityItem }) {
     const style = KIND_STYLES[item.kind];
-    const timeAgo = formatTimeAgo(item.date);
 
     return (
         <a
             href={item.url}
             target={item.url.startsWith("http") ? "_blank" : undefined}
             rel={item.url.startsWith("http") ? "noopener noreferrer" : undefined}
-            className={`group my-0.5 flex items-center justify-between gap-2.5 rounded-lg border border-transparent px-2.5 py-1.5 transition-all duration-200 hover:bg-white/[0.04] ${style.glow}`}
+            className={`group my-0.5 flex items-center gap-2 rounded-lg border border-transparent px-2.5 py-1 transition-all duration-200 hover:bg-white/[0.04] ${style.glow}`}
         >
-            <div className="flex min-w-0 items-center gap-2">
-                <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide ${style.bg} ${style.border} ${style.text}`}
-                >
-                    <ActivityIcon kind={item.kind} />
-                    <span className="font-semibold">{item.label}</span>
-                </span>
-                <span className="truncate text-xs sm:text-sm text-slate-300 transition-colors group-hover:text-white">
-                    {item.message}
-                </span>
-            </div>
-            {timeAgo && (
-                <span className="shrink-0 text-[11px] font-mono text-slate-500 transition-colors group-hover:text-slate-400">
-                    {timeAgo}
-                </span>
-            )}
+            <span
+                className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide ${style.bg} ${style.border} ${style.text}`}
+            >
+                <ActivityIcon kind={item.kind} />
+                <span className="font-semibold">{item.label}</span>
+            </span>
+            <span className="truncate text-xs sm:text-sm text-slate-300 transition-colors group-hover:text-white">
+                {item.message}
+            </span>
         </a>
     );
 }
@@ -137,23 +109,18 @@ export default function ActivityFeed() {
 
     return (
         <div className="border-t border-white/10 pt-4">
-            <div className="mb-2 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                    <span className="relative flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                    </span>
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
-                        Live Highlights & Activity
-                    </p>
-                </div>
-                <span className="text-[11px] text-slate-500">
-                    Auto-scrolling stream
+            <div className="mb-2 flex items-center gap-2">
+                <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                    Live Highlights & Activity
+                </p>
             </div>
 
             <div
-                className="relative h-28 overflow-hidden rounded-xl border border-white/5 bg-black/20 backdrop-blur-sm px-1 py-1"
+                className="relative h-20 overflow-hidden rounded-xl border border-white/5 bg-black/20 backdrop-blur-sm px-1 py-0.5"
                 style={{ maskImage: FADE_MASK, WebkitMaskImage: FADE_MASK } as CSSProperties}
             >
                 <div
