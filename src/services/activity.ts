@@ -17,72 +17,69 @@ export interface ActivityItem {
     date: string;
 }
 
-async function fetchLatestBlogPosts(limit = 5): Promise<ActivityItem[]> {
+async function fetchLatestBlogPosts(limit = 10): Promise<ActivityItem[]> {
     try {
         const { data, error } = await getSupabase()
             .from("blog_posts")
             .select("*")
             .eq("status", "published")
-            .order("published_at", { ascending: false })
+            .order("created_at", { ascending: false })
             .limit(limit);
         if (error || !data) return [];
         return (data as BlogPostRow[])
-            .filter((post) => post.published_at)
             .map((post) => ({
                 id: `blog-${post.id}`,
                 kind: "blog" as const,
                 label: "Blog",
                 message: post.title,
                 url: `/blog/${post.slug}`,
-                date: post.published_at as string,
+                date: (post.published_at || post.created_at) as string,
             }));
     } catch {
         return [];
     }
 }
 
-async function fetchLatestCerts(limit = 5): Promise<ActivityItem[]> {
+async function fetchLatestCerts(limit = 10): Promise<ActivityItem[]> {
     try {
         const { data, error } = await getSupabase()
             .from("certs")
             .select("*")
             .eq("status", "published")
-            .order("issue_date", { ascending: false })
+            .order("created_at", { ascending: false })
             .limit(limit);
         if (error || !data) return [];
         return (data as CertRow[])
-            .filter((cert) => cert.issue_date)
             .map((cert) => ({
                 id: `cert-${cert.id}`,
                 kind: "cert" as const,
                 label: "Certification",
                 message: cert.issuer ? `${cert.name} · ${cert.issuer}` : cert.name,
                 url: cert.verify_url || "/skills",
-                date: cert.issue_date as string,
+                date: (cert.issue_date || cert.created_at) as string,
             }));
     } catch {
         return [];
     }
 }
 
-async function fetchLatestProjects(limit = 5): Promise<ActivityItem[]> {
+async function fetchLatestProjects(limit = 10): Promise<ActivityItem[]> {
     try {
         const { data, error } = await getSupabase()
             .from("projects")
             .select("*")
             .eq("status", "published")
-            .order("published_at", { ascending: false })
+            .order("created_at", { ascending: false })
             .limit(limit);
         if (error || !data) return [];
         return (data as ProjectRow[])
-            .filter((project) => project.published_at)
             .map((project) => ({
                 id: `project-${project.id}`,
                 kind: "project" as const,
                 label: "Project",
                 message: project.title,
                 url: `/projects`,
-                date: project.published_at as string,
+                date: (project.published_at || project.created_at) as string,
             }));
     } catch {
         return [];
@@ -105,15 +102,37 @@ async function fetchLatestCommitsAsActivity(): Promise<ActivityItem[]> {
     }
 }
 
+/**
+ * Interleaves multiple categories in round-robin fashion so the feed
+ * doesn't get completely dominated by commits or sorted exclusively by date.
+ */
+function interleaveActivities(pools: ActivityItem[][], maxTotal = 25): ActivityItem[] {
+    const result: ActivityItem[] = [];
+    // Deep clone array queues
+    const queues = pools.map((pool) => [...pool]);
+    let added = true;
+
+    while (added && result.length < maxTotal) {
+        added = false;
+        for (const queue of queues) {
+            if (queue.length > 0 && result.length < maxTotal) {
+                result.push(queue.shift()!);
+                added = true;
+            }
+        }
+    }
+
+    return result;
+}
+
 export async function fetchActivityFeed(limit = 25): Promise<ActivityItem[]> {
-    const [commits, blogPosts, certs, projects] = await Promise.all([
+    const [commits, certs, blogPosts, projects] = await Promise.all([
         fetchLatestCommitsAsActivity(),
-        fetchLatestBlogPosts(),
         fetchLatestCerts(),
+        fetchLatestBlogPosts(),
         fetchLatestProjects(),
     ]);
 
-    return [...commits, ...blogPosts, ...certs, ...projects]
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-        .slice(0, limit);
+    // Round-robin blend across git commits, certifications, blog posts, and projects
+    return interleaveActivities([commits, certs, blogPosts, projects], limit);
 }

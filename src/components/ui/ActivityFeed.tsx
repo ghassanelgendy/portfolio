@@ -9,12 +9,63 @@ const ICON_PATHS: Record<ActivityKind, string> = {
     cert: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
 };
 
-const KIND_STYLES: Record<ActivityKind, { text: string; stroke: boolean }> = {
-    commit: { text: "text-sky-400", stroke: false },
-    project: { text: "text-sky-400", stroke: true },
-    blog: { text: "text-purple-400", stroke: true },
-    cert: { text: "text-emerald-400", stroke: true },
+const KIND_STYLES: Record<
+    ActivityKind,
+    { text: string; bg: string; border: string; glow: string; stroke: boolean; defaultBadge: string }
+> = {
+    commit: {
+        text: "text-sky-400",
+        bg: "bg-sky-500/10",
+        border: "border-sky-500/25",
+        glow: "hover:border-sky-500/50 hover:bg-sky-500/15",
+        stroke: false,
+        defaultBadge: "Git",
+    },
+    project: {
+        text: "text-blue-400",
+        bg: "bg-blue-500/10",
+        border: "border-blue-500/25",
+        glow: "hover:border-blue-500/50 hover:bg-blue-500/15",
+        stroke: true,
+        defaultBadge: "Project",
+    },
+    blog: {
+        text: "text-purple-400",
+        bg: "bg-purple-500/10",
+        border: "border-purple-500/25",
+        glow: "hover:border-purple-500/50 hover:bg-purple-500/15",
+        stroke: true,
+        defaultBadge: "Article",
+    },
+    cert: {
+        text: "text-emerald-400",
+        bg: "bg-emerald-500/10",
+        border: "border-emerald-500/25",
+        glow: "hover:border-emerald-500/50 hover:bg-emerald-500/15",
+        stroke: true,
+        defaultBadge: "Cert",
+    },
 };
+
+function formatTimeAgo(dateStr: string): string {
+    try {
+        const time = new Date(dateStr).getTime();
+        if (isNaN(time)) return "";
+        const diffSecs = Math.max(0, Math.floor((Date.now() - time) / 1000));
+        if (diffSecs < 60) return "just now";
+        const diffMins = Math.floor(diffSecs / 60);
+        if (diffMins < 60) return `${diffMins}m ago`;
+        const diffHours = Math.floor(diffMins / 60);
+        if (diffHours < 24) return `${diffHours}h ago`;
+        const diffDays = Math.floor(diffHours / 24);
+        if (diffDays < 30) return `${diffDays}d ago`;
+        const diffMonths = Math.floor(diffDays / 30);
+        if (diffMonths < 12) return `${diffMonths}mo ago`;
+        return `${Math.floor(diffDays / 365)}y ago`;
+    } catch {
+        return "";
+    }
+}
 
 function ActivityIcon({ kind }: { kind: ActivityKind }) {
     const style = KIND_STYLES[kind];
@@ -33,30 +84,45 @@ function ActivityIcon({ kind }: { kind: ActivityKind }) {
 }
 
 function ActivityRow({ item }: { item: ActivityItem }) {
+    const style = KIND_STYLES[item.kind];
+    const timeAgo = formatTimeAgo(item.date);
+
     return (
         <a
             href={item.url}
             target={item.url.startsWith("http") ? "_blank" : undefined}
             rel={item.url.startsWith("http") ? "noopener noreferrer" : undefined}
-            className="flex items-center gap-2 truncate py-1 text-sm text-slate-400 transition-colors hover:text-white"
+            className={`group my-0.5 flex items-center justify-between gap-2.5 rounded-lg border border-transparent px-2.5 py-1.5 transition-all duration-200 hover:bg-white/[0.04] ${style.glow}`}
         >
-            <ActivityIcon kind={item.kind} />
-            <span className={`shrink-0 font-semibold ${KIND_STYLES[item.kind].text}`}>{item.label}</span>
-            <span className="shrink-0 text-slate-600">&middot;</span>
-            <span className="truncate">{item.message}</span>
+            <div className="flex min-w-0 items-center gap-2">
+                <span
+                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide ${style.bg} ${style.border} ${style.text}`}
+                >
+                    <ActivityIcon kind={item.kind} />
+                    <span className="font-semibold">{item.label}</span>
+                </span>
+                <span className="truncate text-xs sm:text-sm text-slate-300 transition-colors group-hover:text-white">
+                    {item.message}
+                </span>
+            </div>
+            {timeAgo && (
+                <span className="shrink-0 text-[11px] font-mono text-slate-500 transition-colors group-hover:text-slate-400">
+                    {timeAgo}
+                </span>
+            )}
         </a>
     );
 }
 
 const FADE_MASK =
-    "linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)";
+    "linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)";
 
 export default function ActivityFeed() {
     const [items, setItems] = useState<ActivityItem[]>([]);
     const [status, setStatus] = useState<"loading" | "ready" | "empty" | "error">("loading");
 
     useEffect(() => {
-        fetchActivityFeed()
+        fetchActivityFeed(30)
             .then((data) => {
                 setItems(data);
                 setStatus(data.length > 0 ? "ready" : "empty");
@@ -66,17 +132,28 @@ export default function ActivityFeed() {
 
     if (status === "loading" || status === "empty" || status === "error") return null;
 
-    // Slow, ambient drift regardless of list length.
-    const duration = Math.max(90, items.length * 6);
+    // Fluid ambient drift regardless of list length
+    const duration = Math.max(75, items.length * 4.5);
 
     return (
-        <div className="border-t border-white/5 pt-4">
-            <div className="mb-1.5 flex items-center gap-2">
-                <p className="text-xs uppercase tracking-[0.15em] text-slate-500">Latest activity</p>
+        <div className="border-t border-white/10 pt-4">
+            <div className="mb-2 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                    <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                    </span>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                        Live Highlights & Activity
+                    </p>
+                </div>
+                <span className="text-[11px] text-slate-500">
+                    Auto-scrolling stream
+                </span>
             </div>
 
             <div
-                className="relative h-24 overflow-hidden"
+                className="relative h-28 overflow-hidden rounded-xl border border-white/5 bg-black/20 backdrop-blur-sm px-1 py-1"
                 style={{ maskImage: FADE_MASK, WebkitMaskImage: FADE_MASK } as CSSProperties}
             >
                 <div
