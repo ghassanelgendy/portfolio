@@ -174,7 +174,7 @@ export default function SettingsManager() {
                                     ...prev,
                                     socials: { ...prev.socials, email: e.target.value }
                                 }))}
-                                placeholder="contact@example.com"
+                                placeholder="info@ghassan.online"
                             />
                         </FormField>
 

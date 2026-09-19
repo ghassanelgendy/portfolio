@@ -25,10 +25,25 @@ export const fetchSettings = async (): Promise<Settings | null> => {
         .eq("id", true)
         .single();
 
-    if (error) {
-        console.error("Error fetching settings:", error);
+    if (error || !data) {
+        if (error) {
+            console.error("Error fetching settings:", error);
+        }
         return null;
     }
 
-    return data;
+    const settings = data as unknown as Settings;
+
+    if (settings.socials) {
+        if (!settings.socials.email || settings.socials.email === "ghassanelgendyy@gmail.com") {
+            settings.socials = {
+                ...settings.socials,
+                email: "info@ghassan.online",
+            };
+        }
+    } else {
+        settings.socials = { email: "info@ghassan.online" };
+    }
+
+    return settings;
 };

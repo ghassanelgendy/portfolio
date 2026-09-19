@@ -10,10 +10,13 @@ const Footer = () => {
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <a
-            className="rounded-full border border-white/10 px-3 py-2 text-slate-200 transition hover:border-sky-500/60 hover:text-white"
-            href="mailto:ghassanelgendyy@gmail.com"
+            className="flex items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-slate-200 transition hover:border-sky-500/60 hover:text-white"
+            href="mailto:info@ghassan.online"
           >
-            Email
+            <svg className="h-4 w-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            info@ghassan.online
           </a>
           <a
             className="rounded-full border border-white/10 px-3 py-2 text-slate-200 transition hover:border-sky-500/60 hover:text-white"

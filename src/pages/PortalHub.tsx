@@ -51,8 +51,8 @@ const PortalHub = () => {
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-base font-semibold text-white sm:text-lg">Email</h3>
-                  <a href={`mailto:${settings?.socials?.email || "ghassanelgendyy@gmail.com"}`} className="block truncate text-sm text-slate-400 hover:text-sky-400 transition-colors sm:text-base">
-                    {settings?.socials?.email || "ghassanelgendyy@gmail.com"}
+                  <a href={`mailto:${settings?.socials?.email || "info@ghassan.online"}`} className="block truncate text-sm text-slate-400 hover:text-sky-400 transition-colors sm:text-base">
+                    {settings?.socials?.email || "info@ghassan.online"}
                   </a>
                 </div>
               </TiltCard>

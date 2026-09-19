@@ -1,0 +1,68 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Trigger at 06:00 UTC every 5 days (1st, 6th, 11th, 16th, 21st, 26th, 31st)
+    # Supabase free projects pause after 7 days of inactivity; every 5 days ensures it stays active.
+    - cron: '0 6 */5 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    name: Ping Database & Services
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send keep-alive requests to Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.VITE_SUPABASE_URL || 'https://spfeusrkazwmgoxmwqrz.supabase.co' }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY || 'sb_publishable_7tPa3cGdazOPi2ngjj98VA_iiCYjWLA' }}
+        run: |
+          echo "========================================================"
+          echo "Running Supabase Database Keepalive"
+          echo "Timestamp: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          echo "Target Host: $SUPABASE_URL"
+          echo "========================================================"
+
+          # Strip any trailing slash from SUPABASE_URL
+          BASE_URL="${SUPABASE_URL%/}"
+
+          # 1. Ping the Postgres database through PostgREST (queries settings table)
+          echo -n "1. Querying PostgREST 'settings' table... "
+          STATUS_SETTINGS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            "$BASE_URL/rest/v1/settings?select=id")
+
+          echo "HTTP $STATUS_SETTINGS"
+          if [ "$STATUS_SETTINGS" -ne 200 ]; then
+            echo "::warning::Settings query returned status $STATUS_SETTINGS"
+          fi
+
+          # 2. Ping PostgREST 'projects' table (light limit=1 query)
+          echo -n "2. Querying PostgREST 'projects' table... "
+          STATUS_PROJECTS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            "$BASE_URL/rest/v1/projects?select=id&limit=1")
+
+          echo "HTTP $STATUS_PROJECTS"
+          if [ "$STATUS_PROJECTS" -ne 200 ]; then
+            echo "::warning::Projects query returned status $STATUS_PROJECTS"
+          fi
+
+          # 3. Ping Auth Health endpoint
+          echo -n "3. Querying Auth Health endpoint... "
+          STATUS_AUTH=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            "$BASE_URL/auth/v1/health")
+
+          echo "HTTP $STATUS_AUTH"
+
+          echo "========================================================"
+          # Verify at least one database query succeeded
+          if [ "$STATUS_SETTINGS" -eq 200 ] || [ "$STATUS_PROJECTS" -eq 200 ]; then
+            echo "✅ Supabase database successfully touched and kept active!"
+          else
+            echo "❌ Keepalive failed to reach Supabase database."
+            exit 1
+          fi
