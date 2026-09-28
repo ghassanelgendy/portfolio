@@ -103,11 +103,6 @@ export default function Home() {
                 <p className="text-2xl font-bold text-white">{stats.certs > 0 ? stats.certs : "—"}</p>
                 <p className="text-xs uppercase tracking-[0.15em] text-slate-400">Certifications</p>
               </div>
-              <div className="h-8 w-px bg-white/10" />
-              <div>
-                <p className="text-2xl font-bold text-white">2026</p>
-                <p className="text-xs uppercase tracking-[0.15em] text-slate-400">CS Grad, Cairo Uni</p>
-              </div>
             </div>
 
             <ActivityFeed />
