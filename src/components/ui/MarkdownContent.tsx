@@ -107,10 +107,14 @@ export default function MarkdownContent({
                         </pre>
                     ),
                     img: ({ src, alt }) => (
-                        <figure className="my-6">
-                            <img src={src} alt={alt || ""} className="w-full rounded-xl border border-white/10" loading="lazy" />
-                            {alt && <figcaption className="mt-2 text-center text-sm italic text-slate-500">{alt}</figcaption>}
-                        </figure>
+                        <div className="my-6 flex justify-center">
+                            <img
+                                src={src}
+                                alt={alt || ""}
+                                className="max-h-[460px] w-auto max-w-full rounded-xl border border-white/10 object-contain shadow-lg"
+                                loading="lazy"
+                            />
+                        </div>
                     ),
                     hr: () => <hr className="my-8 border-t border-white/10" />,
                     table: ({ children }) => (
