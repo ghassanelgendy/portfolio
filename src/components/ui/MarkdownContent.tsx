@@ -50,22 +50,23 @@ export default function MarkdownContent({
     className?: string;
 }) {
     const accentClasses = ACCENT_CLASSES[accent];
+    let imageCounter = 0;
 
     return (
-        <div className={className}>
+        <div className={`${className || ""} after:content-[''] after:table after:clear-both`}>
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
                     h1: ({ children }) => (
-                        <h1 className="mb-6 mt-10 text-2xl font-bold text-white first:mt-0 sm:text-3xl">{children}</h1>
+                        <h1 className="mb-6 mt-10 clear-both text-2xl font-bold text-white first:mt-0 sm:text-3xl">{children}</h1>
                     ),
                     h2: ({ children }) => (
-                        <h2 className="mb-4 mt-8 border-b border-white/10 pb-2 text-xl font-bold text-white sm:text-2xl">
+                        <h2 className="mb-4 mt-8 clear-both border-b border-white/10 pb-2 text-xl font-bold text-white sm:text-2xl">
                             {children}
                         </h2>
                     ),
                     h3: ({ children }) => (
-                        <h3 className="mb-3 mt-6 text-lg font-semibold text-white">{children}</h3>
+                        <h3 className="mb-3 mt-6 clear-both text-lg font-semibold text-white">{children}</h3>
                     ),
                     p: ({ children }) => <p className="mb-4 leading-relaxed text-slate-300">{children}</p>,
                     a: ({ href, children }) => (
@@ -102,21 +103,49 @@ export default function MarkdownContent({
                         return <code className={`${codeClassName} text-sm`}>{children}</code>;
                     },
                     pre: ({ children }) => (
-                        <pre className="my-4 overflow-x-auto rounded-xl border border-white/10 bg-ink-900 p-4 text-sm">
+                        <pre className="my-4 clear-both overflow-x-auto rounded-xl border border-white/10 bg-ink-900 p-4 text-sm">
                             {children}
                         </pre>
                     ),
-                    img: ({ src, alt }) => (
-                        <div className="my-6 flex justify-center">
-                            <img
-                                src={src}
-                                alt={alt || ""}
-                                className="max-h-[460px] w-auto max-w-full rounded-xl border border-white/10 object-contain shadow-lg"
-                                loading="lazy"
-                            />
-                        </div>
-                    ),
-                    hr: () => <hr className="my-8 border-t border-white/10" />,
+                    img: ({ src, alt }) => {
+                        const idx = imageCounter++;
+                        const altText = (alt || "").toLowerCase();
+
+                        let align: "left" | "right" | "center" = idx % 2 === 0 ? "right" : "left";
+                        if (altText.includes("left")) align = "left";
+                        else if (altText.includes("right")) align = "right";
+                        else if (altText.includes("center") || altText.includes("full")) align = "center";
+
+                        if (align === "center") {
+                            return (
+                                <div className="my-6 clear-both flex justify-center">
+                                    <img
+                                        src={src}
+                                        alt={alt || ""}
+                                        className="max-h-[460px] w-auto max-w-full rounded-xl border border-white/10 object-contain shadow-lg"
+                                        loading="lazy"
+                                    />
+                                </div>
+                            );
+                        }
+
+                        const floatClass =
+                            align === "right"
+                                ? "sm:float-right sm:ml-6 sm:mb-4"
+                                : "sm:float-left sm:mr-6 sm:mb-4";
+
+                        return (
+                            <div className={`my-4 sm:my-2 ${floatClass} w-full sm:w-[300px] md:w-[340px] max-w-full`}>
+                                <img
+                                    src={src}
+                                    alt={alt || ""}
+                                    className="w-full max-h-[360px] rounded-xl border border-white/10 object-cover shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
+                                    loading="lazy"
+                                />
+                            </div>
+                        );
+                    },
+                    hr: () => <hr className="my-8 clear-both border-t border-white/10" />,
                     table: ({ children }) => (
                         <div className="my-4 overflow-x-auto rounded-lg border border-white/10">
                             <table className="w-full text-sm">{children}</table>
