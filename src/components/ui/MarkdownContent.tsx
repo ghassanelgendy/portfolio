@@ -16,6 +16,30 @@ const ACCENT_CLASSES: Record<Accent, { link: string; quote: string; code: string
     },
 };
 
+function normalizeMarkdown(raw: string): string {
+    if (!raw) return "";
+    // Fix multi-line or wrapped image URLs: ![alt](https://... \n ... )
+    const cleaned = raw.replace(/!\[([\s\S]*?)\]\((https?:\/\/[^)]+)\)/g, (_, alt, u) => {
+        return `\n\n![${alt.trim()}](${u.replace(/\s+/g, "")})\n\n`;
+    });
+
+    // Un-indent accidentally indented lines that trigger code blocks (unless in fenced block)
+    const lines = cleaned.split("\n");
+    let inFence = false;
+    const fixedLines = lines.map((line) => {
+        if (line.trim().startsWith("```")) {
+            inFence = !inFence;
+            return line;
+        }
+        if (!inFence) {
+            return line.replace(/^[ ]{2,4}(?!\*|\-|\d+\.)/, "");
+        }
+        return line;
+    });
+
+    return fixedLines.join("\n");
+}
+
 export default function MarkdownContent({
     content,
     accent = "sky",
@@ -101,7 +125,7 @@ export default function MarkdownContent({
                     em: ({ children }) => <em className="italic text-slate-200">{children}</em>,
                 }}
             >
-                {content}
+                {normalizeMarkdown(content)}
             </ReactMarkdown>
         </div>
     );

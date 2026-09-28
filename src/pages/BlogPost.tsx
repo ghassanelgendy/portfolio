@@ -32,7 +32,7 @@ export default function BlogPostPage() {
         title: post?.title || 'Blog Post',
         description: post?.summary || 'Read this blog post on Ghassan Elgendy\'s portfolio.',
         ogType: 'article',
-        ogImage: post?.og_image_url || post?.cover_url || undefined,
+        ogImage: post?.og_image_url?.trim() || post?.cover_url?.trim() || undefined,
         canonicalPath: `/blog/${slug}`,
     });
 
@@ -151,7 +151,7 @@ export default function BlogPostPage() {
                 {post.cover_url && (
                     <div className="mb-8 overflow-hidden rounded-2xl border border-white/10 bg-black/30">
                         <img
-                            src={post.cover_url}
+                            src={post.cover_url.trim()}
                             alt={post.title}
                             className="w-full max-h-[400px] object-cover"
                         />
