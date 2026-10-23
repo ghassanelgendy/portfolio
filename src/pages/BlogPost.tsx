@@ -84,11 +84,8 @@ export default function BlogPostPage() {
     // Loading state
     if (loading) {
         return (
-            <div className="min-h-[60vh] flex items-center justify-center">
-                <div className="flex flex-col items-center gap-4">
-                    <div className="h-8 w-8 animate-spin rounded-full border-2 border-sky-500 border-t-transparent" />
-                    <p className="text-slate-400">Loading post...</p>
-                </div>
+            <div className="flex min-h-[60vh] items-center justify-center">
+                <p className="label animate-pulse">Loading post…</p>
             </div>
         );
     }
@@ -96,168 +93,80 @@ export default function BlogPostPage() {
     // Error state
     if (error || !post) {
         return (
-            <div className="min-h-[60vh] flex items-center justify-center">
-                <div className="text-center max-w-md mx-auto px-4">
-                    <div className="mb-6">
-                        <svg className="mx-auto h-16 w-16 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                    </div>
-                    <h1 className="text-2xl font-bold text-white mb-3">
-                        {error === 'Post not found' ? 'Post Not Found' : 'Something went wrong'}
-                    </h1>
-                    <p className="text-slate-400 mb-6">
-                        {error === 'Post not found'
-                            ? "The blog post you're looking for doesn't exist or has been removed."
-                            : error || 'An unexpected error occurred while loading the post.'}
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                        <button
-                            onClick={() => navigate(-1)}
-                            className="rounded-full border border-white/10 bg-white/5 px-5 py-2 text-sm font-medium text-slate-300 transition-all hover:bg-white/10"
-                        >
-                            Go Back
-                        </button>
-                        <Link
-                            to="/blog"
-                            className="rounded-full bg-sky-500 px-5 py-2 text-sm font-medium text-white transition-all hover:bg-sky-400"
-                        >
-                            View All Posts
-                        </Link>
-                    </div>
+            <div className="min-h-[60vh] max-w-xl py-10">
+                <p className="label">
+                    <span className="text-signal">{error === 'Post not found' ? '404' : 'Error'}</span> / Blog
+                </p>
+                <h1 className="font-display mt-5 text-4xl font-bold tracking-tight text-fg">
+                    {error === 'Post not found' ? 'That post doesn’t exist.' : 'Something went wrong.'}
+                </h1>
+                <p className="mt-4 text-dim">
+                    {error === 'Post not found'
+                        ? 'It may have been renamed or unpublished.'
+                        : error || 'An unexpected error occurred while loading the post.'}
+                </p>
+                <div className="mt-8 flex gap-6 text-sm">
+                    <Link to="/blog" className="link text-fg">All posts</Link>
+                    <button onClick={() => navigate(-1)} className="link text-dim">Go back</button>
                 </div>
             </div>
         );
     }
 
+    const tweetUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}`;
+
     return (
-        <article className="pb-16">
-            {/* Back navigation */}
-            <nav className="mb-8">
-                <Link
-                    to="/blog"
-                    className="inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white"
-                >
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                    </svg>
-                    Back to Blog
-                </Link>
-            </nav>
+        <article className="pb-8">
+            <Link to="/blog" className="label transition-colors hover:text-fg">
+                ← Blog
+            </Link>
 
-            {/* Hero Section */}
-            <header className="mb-10">
-                {/* Cover Image */}
-                {post.cover_url && (
-                    <div className="mb-8 overflow-hidden rounded-2xl border border-white/10 bg-black/30">
-                        <img
-                            src={post.cover_url.trim()}
-                            alt={post.title}
-                            className="w-full max-h-[400px] object-cover"
-                        />
-                    </div>
-                )}
-
-                {/* Meta info */}
-                <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500 mb-4">
-                    {post.published_at && (
-                        <time dateTime={post.published_at}>
-                            {new Date(post.published_at).toLocaleDateString('en-US', {
-                                month: 'long',
+            <header className="mx-auto mt-10 max-w-3xl">
+                <p className="font-mono text-xs text-dim">
+                    {(post.published_at || post.created_at) && (
+                        <time dateTime={post.published_at || post.created_at}>
+                            {new Date(post.published_at || post.created_at).toLocaleDateString('en-GB', {
                                 day: 'numeric',
+                                month: 'long',
                                 year: 'numeric'
                             })}
                         </time>
                     )}
-                    <span>·</span>
-                    <span>By Ghassan Elgendy</span>
-                </div>
+                    {post.tags && post.tags.length > 0 && <span className="text-faint"> · {post.tags.join(' · ')}</span>}
+                </p>
 
-                {/* Title */}
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-6">
+                <h1 className="font-display mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl">
                     {post.title}
                 </h1>
 
-                {/* Tags */}
-                {post.tags && post.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mb-6">
-                        {post.tags.map((tag) => (
-                            <span
-                                key={tag}
-                                className="rounded-full bg-amber-500/10 px-3 py-1 text-sm text-amber-400 border border-amber-500/20"
-                            >
-                                {tag}
-                            </span>
-                        ))}
-                    </div>
-                )}
-
-                {/* Summary */}
                 {post.summary && (
-                    <p className="text-lg sm:text-xl text-slate-300 leading-relaxed border-l-4 border-amber-500/50 pl-4">
-                        {post.summary}
-                    </p>
+                    <p className="mt-6 text-xl leading-relaxed text-dim">{post.summary}</p>
                 )}
             </header>
 
-            {/* Content */}
-            {post.content_md && (
-                <MarkdownContent content={post.content_md} accent="amber" className="blog-content" />
+            {post.cover_url && (
+                <div className="mx-auto mt-10 max-w-4xl border border-line">
+                    <img
+                        src={post.cover_url.trim()}
+                        alt=""
+                        className="max-h-[440px] w-full object-cover"
+                    />
+                </div>
             )}
 
-            {/* Footer / Share */}
-            <footer className="mt-12 pt-8 border-t border-white/10">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div>
-                        <p className="text-sm text-slate-500">Enjoyed this post?</p>
-                        <p className="text-slate-300">Share it with others who might find it useful.</p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                        <button
-                            onClick={handleCopyLink}
-                            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 transition-all hover:border-amber-500/50 hover:bg-white/10"
-                        >
-                            {copied ? (
-                                <>
-                                    <svg className="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                    </svg>
-                                    Copied!
-                                </>
-                            ) : (
-                                <>
-                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                                    </svg>
-                                    Copy Link
-                                </>
-                            )}
-                        </button>
-                        <a
-                            href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 transition-all hover:border-sky-500/50 hover:bg-white/10"
-                        >
-                            <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                            </svg>
-                            Share
-                        </a>
-                    </div>
-                </div>
+            {post.content_md && (
+                <MarkdownContent content={post.content_md} className="blog-content mx-auto mt-12 max-w-3xl" />
+            )}
 
-                {/* Back to blog */}
-                <div className="mt-8">
-                    <Link
-                        to="/blog"
-                        className="inline-flex items-center gap-2 rounded-full bg-sky-500/10 px-5 py-2.5 text-sm font-medium text-sky-400 transition-all hover:bg-sky-500/20"
-                    >
-                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                        </svg>
-                        View All Posts
-                    </Link>
+            <footer className="mx-auto mt-16 flex max-w-3xl flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm">
+                <p className="text-dim">Written by Ghassan Elgendy</p>
+                <div className="flex items-center gap-6">
+                    <button onClick={handleCopyLink} className="link text-fg">
+                        {copied ? 'Link copied' : 'Copy link'}
+                    </button>
+                    <a href={tweetUrl} target="_blank" rel="noopener noreferrer" className="link text-fg">
+                        Share on X
+                    </a>
                 </div>
             </footer>
         </article>

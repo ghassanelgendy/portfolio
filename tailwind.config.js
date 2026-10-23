@@ -9,22 +9,31 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Space Grotesk", "Manrope", "Inter", "system-ui", "sans-serif"],
+        sans: ["Archivo", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
+        // Public site palette: warm near-black, bone text, one signal accent
+        canvas: "#11110f",
+        raised: "#181815",
+        line: "#2b2a26",
+        fg: "#ecebe4",
+        dim: "#a3a094",
+        faint: "#7d7a70",
+        signal: "#ff6b2c",
+        // Activity kinds in the hero feed
+        "tone-blue": "#5cc8ff",
+        "tone-yellow": "#ffc53d",
+        "tone-green": "#3ddc97",
+        // Legacy tokens still used by the admin area
         "ink-900": "#050b16",
         "ink-800": "#0b1224",
         "sky-500": "#0ea5e9",
         "sky-600": "#0284c7",
         "ice-400": "#7dd3fc",
       },
-      backgroundImage: {
-        "hero-grid":
-          "radial-gradient(circle at 20% 20%, #0ea5e933, transparent 25%), radial-gradient(circle at 80% 0%, #38bdf833, transparent 20%), linear-gradient(135deg, #050b16, #0b1224)",
-      },
       boxShadow: {
         "glow-sky": "0 10px 50px -20px rgba(14,165,233,0.6)",
-        "glow-amber": "0 10px 50px -20px rgba(245,158,11,0.5)",
       },
     },
   },

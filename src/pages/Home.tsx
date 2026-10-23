@@ -1,40 +1,28 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import ContactCta from "../components/ui/ContactCta";
-import TiltCard from "../components/ui/TiltCard";
-import ActivityFeed from "../components/ui/ActivityFeed";
+import PowerFeed from "../components/ui/PowerFeed";
+import Section from "../components/ui/Section";
 import { useDocumentMeta, SEO_CONFIG } from "../hooks/useDocumentMeta";
 import { fetchSettings, type Settings } from "../services/settings";
 import { getSupabase } from "../lib/supabase";
 
-const FOCUS_AREAS = [
-  {
-    title: "Frontend",
-    accent: "sky" as const,
-    items: ["React", "TypeScript", "Tailwind", "UI/UX"],
-  },
-  {
-    title: "Cybersecurity",
-    accent: "amber" as const,
-    items: ["Linux", "OSINT", "OWASP", "Network Security"],
-  },
-  {
-    title: "DevOps",
-    accent: "emerald" as const,
-    items: ["CI/CD", "Kubernetes", "Docker", "AWS", "Terraform"],
-  },
+const TOOLBOX = [
+  { area: "DevOps & cloud", items: ["AWS", "Terraform", "Kubernetes", "Docker", "CI/CD"] },
+  { area: "AI & MLOps", items: ["Agentic AI", "LLM tooling", "MLOps pipelines", "Model deployment"] },
+  { area: "Security", items: ["Linux", "Network security", "OWASP", "OSINT"] },
+  { area: "Frontend", items: ["React", "TypeScript", "Tailwind", "UI/UX"] },
 ];
 
-const ACCENT_STYLES = {
-  sky: { chip: "border-sky-500/20 bg-sky-500/10 text-sky-200", dot: "bg-sky-400" },
-  amber: { chip: "border-amber-500/20 bg-amber-500/10 text-amber-200", dot: "bg-amber-400" },
-  emerald: { chip: "border-emerald-500/20 bg-emerald-500/10 text-emerald-200", dot: "bg-emerald-400" },
-};
+const INDEX = [
+  { to: "/projects", title: "Projects", note: "Apps, tools and coursework, with source" },
+  { to: "/skills", title: "Experience", note: "Roles, education, certifications, badges" },
+  { to: "/blog", title: "Blog", note: "Write-ups and notes from recent builds" },
+];
 
 export default function Home() {
   useDocumentMeta(SEO_CONFIG.home);
   const [settings, setSettings] = useState<Settings | null>(null);
-  const [stats, setStats] = useState({ projects: 0, certs: 0 });
+  const [stats, setStats] = useState<{ projects: number; certs: number } | null>(null);
 
   useEffect(() => {
     fetchSettings().then(setSettings);
@@ -54,173 +42,146 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="space-y-16 pb-16">
-      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-hero-grid p-6 shadow-2xl shadow-black/30 sm:p-10">
-        <div className="pointer-events-none absolute -left-24 top-4 h-60 w-60 rounded-full bg-sky-500/30 blur-3xl" />
-        <div className="pointer-events-none absolute right-10 top-10 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl" />
-        <div className="relative flex flex-col gap-8">
-          <div className="flex flex-col gap-6 text-center lg:text-left">
-            <div className="inline-flex w-fit items-center gap-2 self-center rounded-full border border-white/10 bg-black/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-200 lg:self-start">
-              Cloud & DevOps Engineer
-              <span className="flex items-center gap-1.5 rounded-full bg-sky-500/20 px-2 py-1 text-[10px] font-semibold text-sky-100">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-300 opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-sky-200" />
+    <div className="space-y-20 pb-8 sm:space-y-28">
+      <section className="space-y-14">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-7">
+            <div data-reveal className="flex items-center gap-4">
+              <img
+                src="/android-chrome-512x512.png"
+                alt="Ghassan's memoji"
+                width={96}
+                height={96}
+                className="h-20 w-20 shrink-0 object-contain transition-transform duration-300 hover:-rotate-6 hover:scale-110 sm:h-24 sm:w-24"
+              />
+              <p className="label leading-relaxed">
+                Cairo, Egypt
+                <br />
+                <span className="inline-flex items-center gap-2 text-tone-green">
+                  <span aria-hidden className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping bg-tone-green opacity-60" />
+                    <span className="relative inline-flex h-2 w-2 bg-tone-green" />
+                  </span>
+                  {settings?.availability_status ?? "Available"}
                 </span>
-                {settings?.availability_status ?? "Available"}
-              </span>
-            </div>
-            <div className="space-y-4">
-              <h1 className="text-3xl font-bold leading-tight text-slate-50 sm:text-4xl lg:text-[44px]">
-                Building resilient cloud experiences that feel as smooth as they deploy.
-              </h1>
-              <p className="mx-auto max-w-3xl text-lg text-slate-300 lg:mx-0">
-                Every project starts with a clear vision. I design reliable platforms, orchestrate automation, and craft interfaces that
-                move with purpose.
               </p>
             </div>
-           
-            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap lg:justify-start">
+
+            <h1 className="font-display mt-8 text-[2.75rem] font-extrabold leading-[0.95] tracking-tight text-fg sm:text-7xl lg:text-[5.25rem]">
+              <span className="mask-line" data-reveal="mask">
+                <span>Ghassan</span>
+              </span>
+              <span className="mask-line" data-reveal="mask">
+                <span>
+                  Elgendy<span className="text-signal">.</span>
+                </span>
+              </span>
+            </h1>
+
+            <p data-reveal className="mt-8 max-w-xl text-lg leading-relaxed text-dim sm:text-xl">
+              <span className="text-signal">Cloud &amp; DevOps engineer.</span> I write infrastructure as code on AWS,
+              wire up the pipelines that ship it, and I&apos;m increasingly building with{" "}
+              <span className="text-fg">agentic AI and MLOps</span>.
+            </p>
+
+            <div data-reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link
-                aria-label="View build gallery"
                 to="/projects"
-                className="w-full rounded-full bg-sky-500 px-5 py-3 text-center text-sm font-semibold text-[#050b16] shadow-glow-sky transition hover:-translate-y-[1px] sm:w-auto"
+                className="group inline-flex items-center gap-3 bg-signal px-5 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-fg"
               >
-                View Build Gallery
+                See projects <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
               </Link>
-              <ContactCta className="w-full sm:w-auto">
-                Let&apos;s connect
-              </ContactCta>
+              <Link to="/contact" className="link text-sm font-medium text-fg">
+                Get in touch
+              </Link>
             </div>
+          </div>
 
-            <div className="flex items-center justify-center gap-6 border-t border-white/5 pt-6 text-center lg:justify-start lg:text-left">
-              <div>
-                <p className="text-2xl font-bold text-white">{stats.projects > 0 ? `${stats.projects}+` : "—"}</p>
-                <p className="text-xs uppercase tracking-[0.15em] text-slate-400">Projects shipped</p>
-              </div>
-              <div className="h-8 w-px bg-white/10" />
-              <div>
-                <p className="text-2xl font-bold text-white">{stats.certs > 0 ? stats.certs : "—"}</p>
-                <p className="text-xs uppercase tracking-[0.15em] text-slate-400">Certifications</p>
-              </div>
+          <div data-reveal className="min-w-0 lg:col-span-5">
+            <PowerFeed />
+          </div>
+        </div>
+
+        <dl data-reveal className="grid grid-cols-2 border-l border-t border-line lg:grid-cols-4">
+          <div className="border-b border-r border-line p-4 sm:p-5">
+            <dt className="label">Shipped</dt>
+            <dd className="mt-2">
+              <Link to="/projects" className="group flex items-baseline gap-2">
+                <span className="font-display text-4xl font-extrabold text-signal">{stats ? stats.projects : "—"}</span>
+                <span className="text-sm text-dim group-hover:text-fg">projects</span>
+              </Link>
+            </dd>
+          </div>
+          <div className="border-b border-r border-line p-4 sm:p-5">
+            <dt className="label">Certified</dt>
+            <dd className="mt-2">
+              <Link to="/skills" className="group flex items-baseline gap-2">
+                <span className="font-display text-4xl font-extrabold text-tone-green">{stats ? stats.certs : "—"}</span>
+                <span className="text-sm text-dim group-hover:text-fg">certifications</span>
+              </Link>
+            </dd>
+          </div>
+          <div className="border-b border-r border-line p-4 sm:p-5">
+            <dt className="label">Focus</dt>
+            <dd className="mt-2 text-sm text-fg">Cloud, DevOps, agentic AI &amp; MLOps</dd>
+          </div>
+          <div className="border-b border-r border-line p-4 sm:p-5">
+            <dt className="label">Education</dt>
+            <dd className="mt-2 text-sm text-fg">B.Sc. Computer Science, Cairo University</dd>
+          </div>
+        </dl>
+      </section>
+
+      <Section index="01" label="About">
+        <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-dim">
+          <p data-reveal>
+            I graduated from <span className="text-fg">Cairo University</span> with a B.Sc. in Computer Science, majoring in
+            Decision Support and Operations Research.
+          </p>
+          <p data-reveal>
+            I build systems across cloud infrastructure, automation, and network security with AWS, Terraform,
+            Kubernetes, Docker, and CI/CD pipelines. Recently I&apos;ve modeled and optimized queuing systems in MATLAB and
+            shipped projects ranging from Django backends to C# desktop apps.
+          </p>
+          <p data-reveal>
+            Lately I&apos;m into <span className="text-fg">AI and agentic AI</span>, and the{" "}
+            <span className="text-fg">MLOps</span> work of deploying, monitoring, and running models and LLM-powered
+            services reliably in production.
+          </p>
+        </div>
+      </Section>
+
+      <Section index="02" label="Toolbox">
+        <dl className="border-t border-line">
+          {TOOLBOX.map((group) => (
+            <div key={group.area} data-reveal className="grid gap-1 border-b border-line py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
+              <dt className="font-medium text-fg">{group.area}</dt>
+              <dd className="text-dim">{group.items.join(", ")}</dd>
             </div>
+          ))}
+        </dl>
+      </Section>
 
-            <ActivityFeed />
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">About</p>
-          <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">My story & journey</h2>
-          <p className="mt-4 text-slate-300">
-            I&apos;m a senior Computer Science student at Cairo University (Class of 2026), majoring in Decision Support and Operations
-            Research, currently focused on the AWS Solutions Architect Associate path.
-          </p>
-          <p className="mt-3 text-slate-300">
-            I build scalable, secure systems across cloud infrastructure, automation, and network security—using tools like AWS, Terraform,
-            Kubernetes, Docker, and CI/CD pipelines. Recently I&apos;ve modeled and optimized queuing systems in MATLAB and shipped projects
-            from Django backends to C# desktop apps with clean, responsive architecture.
-          </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3 -mx-2 px-2 py-2">
-            {[
-              { title: "Curiosity", copy: "Drives how I learn, explore problems, and ship solutions." },
-              { title: "Diverse knowledge", copy: "Combines technical, strategic, and creative thinking to unlock better outcomes." },
-              { title: "Growth mindset", copy: "Iterating, improving, and inviting feedback on every build." },
-            ].map((value) => (
-              <TiltCard key={value.title} className="p-4">
-                <div className="text-sm font-semibold text-white">{value.title}</div>
-                <p className="mt-2 text-sm text-slate-300">{value.copy}</p>
-              </TiltCard>
-            ))}
-          </div>
-        </div>
-        <div className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">What I love</p>
-          <h3 className="mt-3 text-xl font-bold text-white sm:text-2xl">Craft, security, and delivery</h3>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3 -mx-2 px-2 py-2">
-            {FOCUS_AREAS.map((group) => (
-              <TiltCard key={group.title} glowColor={group.accent} className="p-4">
-                <div className="flex items-center gap-2">
-                  <span className={`h-1.5 w-1.5 rounded-full ${ACCENT_STYLES[group.accent].dot}`} />
-                  <div className="text-sm font-semibold text-white">{group.title}</div>
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className={`rounded-full border px-3 py-1 text-xs ${ACCENT_STYLES[group.accent].chip}`}
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </TiltCard>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-8">
-        <div className="mb-12 text-center">
-          <h2 className="text-2xl font-bold text-white sm:text-3xl">Explore the Studio</h2>
-          <p className="mt-2 text-slate-400">Dive into my latest work and experiments.</p>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 -mx-2 px-2 py-2">
-          <Link to="/projects">
-            <TiltCard className="group flex h-full min-h-[280px] flex-col justify-between p-8">
-              <div>
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-sky-500/10 text-sky-400">
-                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold text-white transition-colors group-hover:text-sky-300">Build Gallery</h3>
-                <p className="mt-2 h-20 text-slate-400">Full-stack applications, cloud architectures, and open-source tools.</p>
-              </div>
-              <div className="mt-4 flex items-center text-sm font-medium text-sky-500 opacity-60 transition-opacity group-hover:opacity-100">
-                View Projects <span aria-hidden="true" className="ml-1">&rarr;</span>
-              </div>
-            </TiltCard>
-          </Link>
-
-          <Link to="/blog">
-            <TiltCard className="group flex h-full min-h-[280px] flex-col justify-between p-8">
-              <div>
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-purple-500/10 text-purple-400">
-                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold text-white transition-colors group-hover:text-purple-300">Blog</h3>
-                <p className="mt-2 h-20 text-slate-400">Thoughts, tutorials, and behind-the-scenes notes from recent builds.</p>
-              </div>
-              <div className="mt-4 flex items-center text-sm font-medium text-purple-500 opacity-60 transition-opacity group-hover:opacity-100">
-                Read Posts <span aria-hidden="true" className="ml-1">&rarr;</span>
-              </div>
-            </TiltCard>
-          </Link>
-
-          <Link to="/skills" className="sm:col-span-2 lg:col-span-1">
-            <TiltCard className="group flex h-full min-h-[280px] flex-col justify-between p-8">
-              <div>
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
-                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold text-white transition-colors group-hover:text-emerald-300">Skills & Certifications</h3>
-                <p className="mt-2 h-20 text-slate-400">Technical timeline, certifications, and digital badges.</p>
-              </div>
-              <div className="mt-4 flex items-center text-sm font-medium text-emerald-500 opacity-60 transition-opacity group-hover:opacity-100">
-                Explore Timeline <span aria-hidden="true" className="ml-1">&rarr;</span>
-              </div>
-            </TiltCard>
-          </Link>
-        </div>
-      </section>
+      <Section index="03" label="Index">
+        <nav className="border-t border-line">
+          {INDEX.map((item) => (
+            <div key={item.to} data-reveal className="border-b border-line">
+              <Link
+                to={item.to}
+                className="sweep group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-6 py-6 pr-2 sm:grid-cols-[18rem_minmax(0,1fr)_auto]"
+              >
+                <span className="font-display text-2xl font-bold tracking-tight text-fg transition-[color,padding] duration-300 group-hover:pl-3 group-hover:text-signal sm:text-4xl">
+                  {item.title}
+                </span>
+                <span className="hidden text-sm text-dim sm:block">{item.note}</span>
+                <span aria-hidden className="text-xl text-faint transition-transform group-hover:translate-x-1 group-hover:text-signal">
+                  →
+                </span>
+              </Link>
+            </div>
+          ))}
+        </nav>
+      </Section>
     </div>
   );
 }

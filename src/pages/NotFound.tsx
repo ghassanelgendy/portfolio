@@ -1,40 +1,29 @@
 import { Link } from "react-router-dom";
-import ContactCta from "../components/ui/ContactCta";
 import { useDocumentMeta, SEO_CONFIG } from "../hooks/useDocumentMeta";
 
 export default function NotFound() {
   useDocumentMeta(SEO_CONFIG.notFound);
   return (
-    <div className="flex min-h-[70vh] items-center justify-center">
-      <section className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-white/10 bg-hero-grid p-6 text-center shadow-2xl shadow-black/30 sm:p-10">
-        <div className="pointer-events-none absolute -left-24 top-6 h-48 w-48 rounded-full bg-sky-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute right-6 top-8 h-56 w-56 rounded-full bg-purple-500/20 blur-3xl" />
-
-        <div className="relative space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-200">
-            404
-          </div>
-          <div className="space-y-3">
-            <h1 className="text-3xl font-bold text-slate-50 sm:text-4xl">
-              Hmm... I guess you&apos;re lost
-            </h1>
-            <p className="text-base text-slate-300">
-              This route ghosted us. Let&apos;s get you back on track.
-            </p>
-          </div>
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link
-              to="/"
-              className="rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-[#050b16] shadow-glow-sky transition hover:-translate-y-[1px]"
-            >
-              Back to Home
-            </Link>
-            <ContactCta className="w-full sm:w-auto">
-              Let&apos;s Collaborate
-            </ContactCta>
-          </div>
-        </div>
-      </section>
+    <div className="min-h-[60vh] py-10">
+      <p className="label">
+        <span className="text-signal">404</span> / Not found
+      </p>
+      <h1 className="font-display mt-5 max-w-3xl text-5xl font-bold leading-[1.02] tracking-tight text-fg sm:text-7xl">
+        Nothing is deployed at this address.
+      </h1>
+      <p className="mt-6 max-w-xl text-lg text-dim">
+        The link may be old or mistyped. Try one of these instead.
+      </p>
+      <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-3 bg-signal px-5 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-fg"
+        >
+          Back home <span aria-hidden>→</span>
+        </Link>
+        <Link to="/projects" className="link text-sm text-fg">Projects</Link>
+        <Link to="/blog" className="link text-sm text-fg">Blog</Link>
+      </div>
     </div>
   );
 }

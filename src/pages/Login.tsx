@@ -36,12 +36,12 @@ export default function Login() {
 
     return (
         <div className="flex min-h-[80vh] items-center justify-center px-4">
-            <div className="w-full max-w-md space-y-8 rounded-2xl border border-white/5 bg-ink-800/50 p-8 shadow-2xl backdrop-blur-xl">
-                <div className="text-center">
-                    <h2 className="bg-gradient-to-r from-sky-400 to-ice-400 bg-clip-text text-3xl font-bold tracking-tight text-transparent">
+            <div className="w-full max-w-md space-y-8 border border-line bg-raised p-8">
+                <div>
+                    <h2 className="font-display text-3xl font-bold tracking-tight text-fg">
                         Admin Access
                     </h2>
-                    <p className="mt-2 text-sm text-slate-400">
+                    <p className="mt-2 text-sm text-dim">
                         Sign in to manage your portfolio
                     </p>
                 </div>
@@ -58,7 +58,7 @@ export default function Login() {
                                 type="email"
                                 autoComplete="email"
                                 required
-                                className="relative block w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-slate-200 placeholder-slate-500 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500 sm:text-sm"
+                                className="block w-full border border-line bg-transparent px-3 py-3 text-fg placeholder-faint focus:border-signal focus:outline-none"
                                 placeholder="Email address"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
@@ -74,7 +74,7 @@ export default function Login() {
                                 type="password"
                                 autoComplete="current-password"
                                 required
-                                className="relative block w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-slate-200 placeholder-slate-500 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500 sm:text-sm"
+                                className="block w-full border border-line bg-transparent px-3 py-3 text-fg placeholder-faint focus:border-signal focus:outline-none"
                                 placeholder="Password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
@@ -83,7 +83,7 @@ export default function Login() {
                     </div>
 
                     {error && (
-                        <div className="rounded-md bg-red-500/10 p-4 text-sm text-red-400">
+                        <div className="border border-red-500/40 p-4 text-sm text-red-300">
                             {error}
                         </div>
                     )}
@@ -92,7 +92,7 @@ export default function Login() {
                         type="submit"
                         disabled={loading}
                         className={cn(
-                            "group relative flex w-full justify-center rounded-lg bg-gradient-to-r from-sky-600 to-sky-500 px-4 py-3 text-sm font-semibold text-white transition-all hover:from-sky-500 hover:to-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 focus:ring-offset-ink-900",
+                            "flex w-full justify-center bg-signal px-4 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-fg",
                             loading && "opacity-70 cursor-wait"
                         )}
                     >

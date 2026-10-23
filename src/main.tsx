@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import { setConsoleFunction } from "three";
 import "./index.css";
 import App from "./App";
+import { initReveal } from "./lib/reveal";
 
 // Suppress "THREE.WebGLRenderer: Context Lost." when the WebGL context is lost
 // (e.g. tab backgrounded, GPU reset). Three still handles the event; we only
@@ -14,6 +15,9 @@ setConsoleFunction((type, message, ...params) => {
   else if (type === "warn") console.warn(message, ...params);
   else if (type === "error") console.error(message, ...params);
 });
+
+// Set up before the first render so marked elements start hidden instead of flashing
+initReveal();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -1,40 +1,38 @@
 const Footer = () => {
   return (
-    <footer className="mt-12 border-t border-white/5 bg-[#050b16]/60 py-8 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <div>
-          <p className="text-slate-200">Let&apos;s build something resilient.</p>
-          <p className="text-xs text-slate-500">
-            Powered by React, Tailwind, Supabase, and AWS S3.
-          </p>
+    <footer className="mt-24">
+      <div className="bg-signal text-canvas">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-12 lg:px-8">
+          <div data-reveal className="md:col-span-8">
+            <p className="font-mono text-xs uppercase tracking-[0.08em]">Get in touch</p>
+            <a
+              href="mailto:info@ghassan.online"
+              className="font-display mt-4 inline-block break-all text-3xl font-extrabold tracking-tight underline decoration-2 underline-offset-[10px] transition-colors hover:text-fg sm:text-5xl"
+            >
+              info@ghassan.online
+            </a>
+            <p className="mt-6 max-w-md font-medium">
+              Roles, projects, or questions about something I wrote: email is the fastest way to reach me.
+            </p>
+          </div>
+          <ul data-reveal className="space-y-2 md:col-span-4 md:justify-self-end">
+            <li className="mb-3 font-mono text-xs uppercase tracking-[0.08em]">Elsewhere</li>
+            <li>
+              <a className="text-lg font-semibold underline-offset-4 hover:underline" href="https://github.com/ghassanelgendy" target="_blank" rel="noreferrer noopener">
+                GitHub ↗
+              </a>
+            </li>
+            <li>
+              <a className="text-lg font-semibold underline-offset-4 hover:underline" href="https://www.linkedin.com/in/ghassanelgendy" target="_blank" rel="noreferrer noopener">
+                LinkedIn ↗
+              </a>
+            </li>
+          </ul>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
-          <a
-            className="flex items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-slate-200 transition hover:border-sky-500/60 hover:text-white"
-            href="mailto:info@ghassan.online"
-          >
-            <svg className="h-4 w-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            info@ghassan.online
-          </a>
-          <a
-            className="rounded-full border border-white/10 px-3 py-2 text-slate-200 transition hover:border-sky-500/60 hover:text-white"
-            href="https://github.com/ghassanelgendy"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            GitHub
-          </a>
-          <a
-            className="rounded-full border border-white/10 px-3 py-2 text-slate-200 transition hover:border-sky-500/60 hover:text-white"
-            href="https://www.linkedin.com/in/ghassanelgendy"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            LinkedIn
-          </a>
-        </div>
+      </div>
+      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4 py-5 font-mono text-xs text-faint sm:px-6 lg:px-8">
+        <span>© {new Date().getFullYear()} Ghassan Elgendy</span>
+        <span>Cairo, Egypt</span>
       </div>
     </footer>
   );

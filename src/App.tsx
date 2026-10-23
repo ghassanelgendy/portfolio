@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import PageTransition from "./components/PageTransition";
-import CursorTrail from "./components/CursorTrail";
 import { AuthProvider } from "./context/AuthContext";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
@@ -40,7 +39,7 @@ const MessagesManager = lazy(() => import("./pages/admin/MessagesManager"));
 function PageLoader() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-sky-500 border-t-transparent" />
+      <p className="label animate-pulse">Loading…</p>
     </div>
   );
 }
@@ -50,31 +49,10 @@ function AppContent() {
   const isAdminRoute = location.pathname.startsWith('/admin');
   const isECardRoute = location.pathname === "/e-card";
 
+  // Public routes scroll to top inside PageTransition, behind the wipe
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    let ticking = false;
-    const handleScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY || 0;
-        const xOffset = Math.max(-120, Math.min(120, y * 0.04));
-        const yOffset = Math.max(-160, Math.min(160, y * 0.06));
-        document.documentElement.style.setProperty("--bg-x", `${xOffset}px`);
-        document.documentElement.style.setProperty("--bg-y", `${yOffset}px`);
-        ticking = false;
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    if (isAdminRoute) window.scrollTo(0, 0);
+  }, [isAdminRoute, location.pathname]);
 
   // Admin routes have their own layout
   if (isAdminRoute) {
@@ -110,19 +88,14 @@ function AppContent() {
 
   // Public routes
   return (
-    <div className="min-h-screen text-slate-100">
-      <div className="relative">
-        <div className="pointer-events-none absolute inset-0 opacity-60">
-          <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-sky-500 blur-3xl spotlight-slow-a" />
-          <div className="absolute right-0 top-10 h-72 w-72 rounded-full bg-sky-600 blur-3xl spotlight-slow-b" />
-        </div>
-
-        <div className="relative mx-auto max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
-          {!isECardRoute && <Navbar />}
-          <PageTransition>
-            <main className="pt-6">
+    <div className="min-h-screen bg-canvas text-fg">
+      {!isECardRoute && <Navbar />}
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <PageTransition>
+          {(shownLocation) => (
+            <main className="pt-10 sm:pt-16">
               <Suspense fallback={<PageLoader />}>
-                <Routes>
+                <Routes location={shownLocation}>
                   {/* Home is eagerly loaded for fast LCP */}
                   <Route path="/" element={<Home />} />
                   {/* All other routes are lazy loaded */}
@@ -138,11 +111,10 @@ function AppContent() {
                 </Routes>
               </Suspense>
             </main>
-          </PageTransition>
-        </div>
-
-        {!isECardRoute && <Footer />}
+          )}
+        </PageTransition>
       </div>
+      {!isECardRoute && <Footer />}
     </div>
   );
 }
@@ -150,7 +122,6 @@ function AppContent() {
 function App() {
   return (
     <AuthProvider>
-      <CursorTrail />
       <AppContent />
       <SpeedInsights />
       <Analytics />
