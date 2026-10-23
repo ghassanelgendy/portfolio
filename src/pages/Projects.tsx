@@ -6,28 +6,10 @@ import PageHeader from '../components/ui/PageHeader';
 import TagFilter from '../components/ui/TagFilter';
 import { cn } from '../lib/utils';
 import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
+import { probeImage, probeImages, reservedImageStyle, type ImageSize } from '../lib/imageProbe';
 import type { Database } from '../types/database.types';
 
 type ProjectsRow = Database['public']['Tables']['projects']['Row'];
-
-// Checks an image URL once and caches the answer, so the modal never lays out an image that 404s.
-type ImageSize = { width: number; height: number };
-const imageProbes = new Map<string, Promise<ImageSize | null>>();
-function probeImage(url: string): Promise<ImageSize | null> {
-    let probe = imageProbes.get(url);
-    if (!probe) {
-        probe = new Promise((resolve) => {
-            const img = new Image();
-            img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
-            img.onerror = () => resolve(null);
-            img.src = url;
-        });
-        imageProbes.set(url, probe);
-    }
-    return probe;
-}
-
-const PROBE_TIMEOUT_MS = 1500;
 
 interface ImageItem {
     url: string;
@@ -120,15 +102,11 @@ export default function Projects() {
 
     const openModal = async (project: Project) => {
         // Resolve which images actually load before opening, so the panel opens at its final size
-        const checks = Promise.all(project.images.map((img) => probeImage(img.url)));
-        const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), PROBE_TIMEOUT_MS));
-        const results = await Promise.race([checks, timeout]);
-        const images = results
-            ? project.images.flatMap((img, i) => {
-                const size = results[i];
-                return size ? [{ ...img, size }] : [];
-            })
-            : [];
+        const sizes = await probeImages(project.images.map((img) => img.url));
+        const images = project.images.flatMap((img, i) => {
+            const size = sizes[i];
+            return size ? [{ ...img, size }] : [];
+        });
         setProjectModal({ project: { ...project, images }, closing: false });
         setCurrentImageIndex(0);
     };
@@ -299,11 +277,7 @@ function ProjectModal({
                             src={currentImage.url}
                             alt={currentImage.alt || project.title}
                             // Known dimensions reserve the exact box before the pixels paint
-                            style={currentImage.size && {
-                                width: '100%',
-                                maxWidth: currentImage.size.width,
-                                aspectRatio: `${currentImage.size.width} / ${currentImage.size.height}`,
-                            }}
+                            style={reservedImageStyle(currentImage.size)}
                             className="max-h-[420px] max-w-full object-contain"
                             onError={(e) => { e.currentTarget.closest('figure')?.classList.add('hidden'); }}
                         />

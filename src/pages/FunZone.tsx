@@ -5,6 +5,7 @@ import Modal from '../components/ui/Modal';
 import PageHeader from '../components/ui/PageHeader';
 import { cn } from '../lib/utils';
 import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
+import { probeImage, probeImages, reservedImageStyle, type ImageSize } from '../lib/imageProbe';
 import type { Database } from '../types/database.types';
 
 type HobbiesRow = Database['public']['Tables']['hobbies']['Row'];
@@ -31,6 +32,8 @@ interface Hobby {
     slug: string;
     description: string | null;
     media_urls: string[];
+    // Filled in when the dialog opens: real dimensions of the images that loaded
+    media_sizes?: Record<string, ImageSize>;
     tags: string[];
     status: 'draft' | 'published';
     created_at: string;
@@ -107,10 +110,13 @@ export default function FunZone() {
             if (hobbiesResult.error) throw hobbiesResult.error;
 
             setBlogPosts(blogResult.data || []);
-            setHobbies(((hobbiesResult.data || []) as HobbiesRow[]).map((h) => ({
+            const parsedHobbies = ((hobbiesResult.data || []) as HobbiesRow[]).map((h) => ({
                 ...h,
                 media_urls: Array.isArray(h.media_urls) ? (h.media_urls as string[]) : []
-            })));
+            }));
+            setHobbies(parsedHobbies);
+            // Warm the image checks so the hobby dialog opens instantly
+            parsedHobbies.forEach((h) => h.media_urls.forEach((url) => !/\.(mp4|webm|mov)$/i.test(url) && probeImage(url)));
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Failed to load content');
         } finally {
@@ -129,8 +135,18 @@ export default function FunZone() {
     // Posts live on their own page for sharing/SEO
     const openBlogPost = (post: BlogPost) => navigate(`/blog/${post.slug}`);
 
-    const openHobby = (hobby: Hobby) => {
-        setHobbyModal({ hobby, closing: false });
+    const openHobby = async (hobby: Hobby) => {
+        // Missing or broken images count as absent; videos are kept as-is
+        const isVideo = (url: string) => /\.(mp4|webm|mov)$/i.test(url);
+        const images = hobby.media_urls.filter((url) => !isVideo(url));
+        const sizes = await probeImages(images);
+        const media_sizes: Record<string, ImageSize> = {};
+        images.forEach((url, i) => {
+            const size = sizes[i];
+            if (size) media_sizes[url] = size;
+        });
+        const media_urls = hobby.media_urls.filter((url) => isVideo(url) || media_sizes[url]);
+        setHobbyModal({ hobby: { ...hobby, media_urls, media_sizes }, closing: false });
         setCurrentMediaIndex(0);
     };
 
@@ -442,10 +458,10 @@ function HobbyModal({
                             <video src={currentMedia} className="max-h-[520px] max-w-full" controls autoPlay muted />
                         ) : (
                             <img
-                                src={currentMedia || PLACEHOLDER_MEDIA}
+                                src={currentMedia}
+                                style={reservedImageStyle(currentMedia ? hobby.media_sizes?.[currentMedia] : null)}
                                 alt={hobby.title}
                                 className="max-h-[520px] max-w-full object-contain"
-                                onError={(e) => { e.currentTarget.src = PLACEHOLDER_MEDIA; }}
                             />
                         )}
                     </div>

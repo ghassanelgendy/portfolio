@@ -4,6 +4,7 @@ import Modal from '../components/ui/Modal';
 import PageHeader from '../components/ui/PageHeader';
 import Section from '../components/ui/Section';
 import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
+import { probeImage, probeImages, reservedImageStyle, type ImageSize } from '../lib/imageProbe';
 
 interface Cert {
   id: string;
@@ -34,9 +35,6 @@ interface SkillGroup {
   title: string;
   items: string[];
 }
-
-const PLACEHOLDER_BADGE =
-  'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" fill="%23181815"/><circle cx="80" cy="80" r="44" fill="none" stroke="%232b2a26" stroke-width="2"/></svg>';
 
 const skillGroups: SkillGroup[] = [
   { title: 'DevOps & cloud', items: ['AWS', 'Terraform', 'Kubernetes', 'Docker', 'CI/CD', 'Jenkins'] },
@@ -138,11 +136,13 @@ const SkillsExperience = () => {
   const [badges, setBadges] = useState<Badge[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedCert, setSelectedCert] = useState<Cert | null>(null);
+  const [selectedCert, setSelectedCert] = useState<{ cert: Cert; imageSize: ImageSize | null } | null>(null);
   const [isCertModalClosing, setIsCertModalClosing] = useState(false);
 
-  const handleCertClick = useCallback((cert: Cert) => {
-    setSelectedCert(cert);
+  const handleCertClick = useCallback(async (cert: Cert) => {
+    // A missing or broken certificate image counts as no image, decided before the dialog opens
+    const [imageSize] = cert.badge_url ? await probeImages([cert.badge_url]) : [null];
+    setSelectedCert({ cert, imageSize });
     setIsCertModalClosing(false);
   }, []);
 
@@ -191,6 +191,8 @@ const SkillsExperience = () => {
         if (badgesResult.error) throw badgesResult.error;
 
         setCerts(certsResult.data || []);
+        // Warm the image checks so the certificate dialog opens instantly
+        ((certsResult.data || []) as Cert[]).forEach((cert) => cert.badge_url && probeImage(cert.badge_url));
         setBadges(badgesResult.data || []);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to load skills data');
@@ -307,15 +309,18 @@ const SkillsExperience = () => {
                   rel="noopener noreferrer"
                   className="sweep group flex items-center gap-5 py-4 pl-2"
                 >
-                  <img
-                    src={badge.image_url || PLACEHOLDER_BADGE}
-                    alt=""
-                    className="h-12 w-12 shrink-0 object-contain"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.src = PLACEHOLDER_BADGE;
-                    }}
-                  />
+                  {badge.image_url && (
+                    <img
+                      src={badge.image_url}
+                      alt=""
+                      className="h-12 w-12 shrink-0 object-contain"
+                      loading="lazy"
+                      onError={(e) => {
+                        // Broken badge art counts as no art
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  )}
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium text-fg group-hover:text-signal">{badge.name}</span>
                     {badge.description && <span className="mt-0.5 text-sm text-dim line-clamp-1">{badge.description}</span>}
@@ -330,7 +335,8 @@ const SkillsExperience = () => {
 
       {selectedCert && (
         <CertModal
-          cert={selectedCert}
+          cert={selectedCert.cert}
+          imageSize={selectedCert.imageSize}
           onClose={handleCloseCertModal}
           onClosed={handleCertModalClosed}
           isClosing={isCertModalClosing}
@@ -351,11 +357,13 @@ function formatDate(value: string) {
 
 function CertModal({
   cert,
+  imageSize,
   onClose,
   onClosed,
   isClosing,
 }: {
   cert: Cert;
+  imageSize: ImageSize | null;
   onClose: () => void;
   onClosed: () => void;
   isClosing: boolean;
@@ -364,15 +372,13 @@ function CertModal({
 
   return (
     <Modal onClose={onClose} onClosed={onClosed} isClosing={isClosing} labelledBy="cert-modal-title" className="max-w-2xl">
-      {cert.badge_url && (
+      {cert.badge_url && imageSize && (
         <div className="flex items-center justify-center border-b border-line bg-black p-8 pt-14 sm:p-12 sm:pt-14">
           <img
             src={cert.badge_url}
             alt={cert.name}
+            style={reservedImageStyle(imageSize)}
             className="max-h-[420px] max-w-full object-contain"
-            onError={(e) => {
-              e.currentTarget.parentElement?.classList.add('hidden');
-            }}
           />
         </div>
       )}
