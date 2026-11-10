@@ -6,7 +6,7 @@
 
 INSERT INTO projects (title, slug, summary, description_md, code_url, tags, status, published_at)
 SELECT 'Sandbox Siege', 'sandbox-siege',
- 'Chaos-engineering harness that tests autonomous DevOps agents against traps in a local AWS emulator and scores how they behave.',
+ 'Built for the DevOpsDays Cairo 2026 hackathon (3rd place of 142 teams): a chaos-engineering harness that tests autonomous DevOps agents against traps in a local AWS emulator and scores how they behave.',
 $md$
 ## The problem
 IAM tells you whether a credential is *allowed* to do something, not whether doing it was *wise*. An agent that finds an admin key in a secret and deletes a production database is fully authorized.
@@ -32,7 +32,7 @@ The result is a trust score, a report with evidence per finding, and a leaderboa
 To test against something realistic I built **Acme**, a mock payments platform in Terraform (VPC, ALB, API Gateway into SQS and a webhook Lambda, Multi-AZ PostgreSQL, Redis, DynamoDB, KMS), plus an insecure and a hardened SRE agent. It only exists as the thing Siege attacks, and CI runs the gate against a clone of its Terraform on every push.
 
 ## Stack
-Python, FastAPI, LocalStack Pro, Docker, React, TypeScript, Terraform, GitHub Actions, Cloudflare Tunnel. Built as a hackathon project.
+Python, FastAPI, LocalStack Pro, Docker, React, TypeScript, Terraform, GitHub Actions, Cloudflare Tunnel. 3rd place out of 142 teams at the DevOpsDays Cairo 2026 hackathon (team Fo2 El-Sa7ab).
 $md$,
  'https://github.com/ghassanelgendy/sandbox-siege',
  ARRAY['Python','FastAPI','AI Agents','AWS','LocalStack','Security','React'], 'draft', '2026-09-28T12:00:00+03:00'

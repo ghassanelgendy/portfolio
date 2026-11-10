@@ -37,63 +37,98 @@ interface SkillGroup {
 }
 
 const skillGroups: SkillGroup[] = [
+  { title: 'AI agents & automation', items: ['MCP servers', 'n8n', 'Agentic AI & LLM tool use', 'Vertex AI', 'Cursor, Claude, Antigravity', 'REST APIs, webhooks & JSON', 'ERP script automation', 'Zendesk / Zoho APIs'] },
+  { title: 'Programming', items: ['Python', 'Bash', 'TypeScript / JavaScript', 'SQL'] },
   { title: 'Cloud & DevOps', items: ['AWS', 'Terraform', 'Docker', 'Kubernetes', 'CI/CD', 'GitHub Actions', 'Jenkins', 'Oracle Cloud'] },
-  { title: 'Automation & AI agents', items: ['Python', 'TypeScript / JavaScript', 'n8n', 'MCP servers', 'REST APIs & JSON', 'Webhooks', 'Agentic AI', 'LLM tooling'] },
-  { title: 'IT & support', items: ['Windows & Linux', 'Troubleshooting', 'Networking (DHCP, VPN, tunnels)', 'Self-hosted ERP (ERPNext)', 'Backups & recovery', 'Technical documentation', 'Customer support'] },
-  { title: 'Security', items: ['Linux', 'Network security', 'OWASP', 'OSINT', 'Scripting', 'SysAdmin', 'Windows hardening'] },
+  { title: 'IT & security', items: ['Windows & Linux', 'Networking (DHCP, VPN, tunnels)', 'Self-hosted ERP (ERPNext)', 'Backups & recovery', 'Network security', 'OWASP', 'Windows hardening'] },
   { title: 'Frontend', items: ['React', 'TypeScript', 'Tailwind', 'UI/UX'] },
-  { title: 'Tools', items: ['Git', 'Figma', 'VS Code', 'Jira'] },
+  { title: 'Languages', items: ['Arabic (native)', 'English (C2, EF SET 73/100)'] },
 ];
 
-const experienceTimeline = [
+interface Role {
+  title: string;
+  period?: string;
+  description: string;
+}
+
+interface Employer {
+  company: string;
+  period: string;
+  place: string;
+  roles: Role[];
+}
+
+// One entry per organisation: roles at the same place share a row.
+const work: Employer[] = [
   {
-    role: 'IT Specialist (part-time)',
+    company: 'Edux Technology',
+    period: 'Nov 2026 – Present',
+    place: 'Cairo, Egypt',
+    roles: [
+      {
+        title: 'Cloud Instructor & Automation Engineer',
+        description:
+          'Deliver AWS Cloud Practitioner and Solutions Architect Associate courses, built the 19-module Red Team curriculum, and build n8n and ERP script automations for internal operations.',
+      },
+    ],
+  },
+  {
+    company: 'AWS Student Builder Group, Cairo University',
+    period: 'Oct 2026 – Present',
+    place: 'Cairo, Egypt',
+    roles: [
+      {
+        title: 'Lead (volunteer)',
+        description:
+          'Started and lead the university AWS community: hands-on cloud sessions, and an automated content system that plans, generates and publishes posts with a Telegram preview where a person can veto or pause each one.',
+      },
+    ],
+  },
+  {
     company: 'Servixa IT',
-    period: 'Dec 2025 – Present · Egypt',
-    description:
-      'Run IT and software for a managed-IT provider: a self-hosted ERPNext deployment with automated backups and a tested restore path, an MCP server and agent gateway that let staff work with quotations, invoices and statements from chat, the company website with lead capture, and the network and monitoring behind it.',
+    period: 'Dec 2025 – Present',
+    place: 'Cairo, Egypt',
+    roles: [
+      {
+        title: 'IT Specialist & Automation Engineer (part-time)',
+        description:
+          'Run IT for a managed-IT provider: self-hosted ERPNext with tested backups, an MCP server and agent gateway for the ERP, n8n automations, networking and the company website.',
+      },
+    ],
   },
   {
-    role: 'Lead, AWS Student Builder Group (SBG)',
-    company: 'Cairo University',
-    period: 'Oct 2026 – Present · Cairo, Egypt',
-    description:
-      'Started and lead the AWS Student Builder Group: organize hands-on cloud sessions, guide members from their first AWS account to deployed projects, and run its content system, an automated pipeline that plans a content calendar, generates posts and publishes to Instagram and LinkedIn, with every post previewed in Telegram where a person can veto or pause it.',
-  },
-  {
-    role: 'K-12 Cybersecurity Course Instructor',
     company: 'iSchool',
-    period: 'Feb 2026 – Apr 2026 · Cairo, Egypt',
-    description:
-      'Designed and taught K–12-friendly cybersecurity sessions, simplifying complex topics like digital safety, passwords, and basic threat awareness into interactive activities and guided labs.',
+    period: 'Aug 2025 – Jul 2026',
+    place: 'Cairo, Egypt',
+    roles: [
+      {
+        title: 'Cybersecurity Instructor',
+        description:
+          'Taught networking, security and ethical hacking labs to two cohorts (DECI and K–12) and administered the Linux lab infrastructure for 50+ students.',
+      },
+    ],
   },
   {
-    role: 'DECI Cybersecurity Course Instructor',
-    company: 'iSchool',
-    period: 'Aug 2025 – Jan 2026 · Cairo, Egypt',
-    description:
-      'Deliver interactive cybersecurity sessions for two student levels, covering online safety, network security, ethical hacking concepts, and hands-on Linux command-line practice.',
-  },
-  {
-    role: 'Retention Specialist',
     company: 'noon',
-    period: 'Jun 2024 – Jan 2025 · Egypt',
-    description:
-      'Increased customer retention by tailoring solutions, proactively resolving pain points, and collaborating with product and billing teams on complex cases.',
-  },
-  {
-    role: 'Escalation Specialist',
-    company: 'noon',
-    period: 'Apr 2024 – Jun 2024 · Al Jizah, Egypt',
-    description:
-      'Managed critical customer escalations end-to-end, improving processes to reduce average resolution time by 15% while maintaining high customer satisfaction.',
-  },
-  {
-    role: 'Chat Support Agent',
-    company: 'noon',
-    period: 'Feb 2024 – Apr 2024 · Al Jizah, Egypt',
-    description:
-      'Troubleshot and resolved 60+ live chat tickets per day with around 90% CSAT, and documented fixes in the internal knowledge base so recurring issues were quicker to solve.',
+    period: 'Feb 2024 – Jan 2025',
+    place: 'Egypt',
+    roles: [
+      {
+        title: 'Retention Specialist',
+        period: 'Jun 2024 – Jan 2025',
+        description: 'Raised retention by tailoring solutions and working with product and billing teams on complex cases.',
+      },
+      {
+        title: 'Escalation Specialist',
+        period: 'Apr – Jun 2024',
+        description: 'Owned critical escalations end to end and cut average resolution time by 15%.',
+      },
+      {
+        title: 'Chat Support Agent',
+        period: 'Feb – Apr 2024',
+        description: 'Resolved 60+ chats a day at about 90% CSAT and wrote knowledge-base articles.',
+      },
+    ],
   },
 ];
 
@@ -103,21 +138,20 @@ const educationTimeline = [
     school: 'Cairo University',
     period: 'Jun 2022 – Jun 2026 · Cairo, Egypt',
     description:
-      'Specialized in Decision Support and Operations Research. Activities: Google Developer Students Club. Focus on optimization techniques and strategic decision-making tools.',
+      'Decision Support and Operations Research. Google Developer Students Club. Focus on optimization and decision-making tools.',
   },
   {
-    program: 'Diploma of Education',
+    program: 'Diploma, Cloud Architect Training',
     school: 'National Telecommunication Institute (NTI)',
     period: 'Jul 2025 – Nov 2025',
     description:
-      'Built secure, scalable AWS cloud infrastructure using Terraform (IaC). Collaborated on VPCs, load balancers, security groups, and infrastructure audits for compliance and cost optimization.',
+      'Built secure, scalable AWS infrastructure with Terraform: VPCs, load balancers, security groups and infrastructure audits.',
   },
   {
     program: 'Course, Sustainability Studies',
     school: 'INCO Academy',
     period: 'Jul 2025 – Oct 2025',
-    description:
-      'Green digital skills training. Worked on digital sustainability projects, studied internet energy use, completed workshops on green digital practices, and built a green DevOps-focused capstone.',
+    description: 'Green digital skills and a green DevOps capstone.',
   },
 ];
 
@@ -130,7 +164,7 @@ function splitPeriod(period: string) {
 function TimelineRow({ period, title, org, description }: { period: string; title: string; org: string; description: string }) {
   const { dates, place } = splitPeriod(period);
   return (
-    <li data-reveal className="grid gap-2 border-b border-line py-6 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8">
+    <li data-reveal className="grid gap-2 border-b border-line py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8">
       <div className="font-mono text-xs leading-relaxed text-dim">
         <p>{dates}</p>
         {place && <p className="text-faint">{place}</p>}
@@ -139,9 +173,61 @@ function TimelineRow({ period, title, org, description }: { period: string; titl
         <h3 className="text-lg font-semibold text-fg">
           {title} <span className="font-normal text-dim">· {org}</span>
         </h3>
-        <p className="mt-2 max-w-2xl leading-relaxed text-dim">{description}</p>
+        <p className="mt-1.5 max-w-2xl leading-relaxed text-dim">{description}</p>
       </div>
     </li>
+  );
+}
+
+function EmployerRow({ employer }: { employer: Employer }) {
+  return (
+    <li data-reveal className="grid gap-2 border-b border-line py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8">
+      <div className="font-mono text-xs leading-relaxed text-dim">
+        <p>{employer.period}</p>
+        <p className="text-faint">{employer.place}</p>
+      </div>
+      <div>
+        <h3 className="text-lg font-semibold text-fg">{employer.company}</h3>
+        <ul className="mt-2 space-y-3">
+          {employer.roles.map((role) => (
+            <li key={role.title}>
+              <p className="text-fg">
+                {role.title}
+                {role.period && <span className="font-mono text-xs text-faint"> · {role.period}</span>}
+              </p>
+              <p className="mt-0.5 max-w-2xl leading-relaxed text-dim">{role.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
+
+// Credential artwork, or an issuer monogram when the image is missing or broken.
+function CredentialArt({ src, issuer }: { src: string | null; issuer: string | null }) {
+  const [failed, setFailed] = useState(false);
+  if (src && !failed) {
+    return (
+      <img
+        src={src}
+        alt=""
+        className="h-16 w-16 shrink-0 object-contain object-left"
+        loading="lazy"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+  const initials = (issuer || '?')
+    .split(/[\s/&-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join('');
+  return (
+    <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center border border-line font-display text-lg font-bold text-faint">
+      {initials}
+    </span>
   );
 }
 
@@ -220,84 +306,59 @@ const SkillsExperience = () => {
   }, []);
 
   return (
-    <div className="space-y-16 pb-8 sm:space-y-20">
-      <PageHeader index="E" label="Experience" title="Work, study & certifications">
-        Where I&apos;ve worked and led, what I studied, and the certifications behind the cloud, automation and security work.
+    <div className="space-y-14 pb-8 sm:space-y-16">
+      <PageHeader index="E" label="Experience" title="Work, certifications & study">
+        Where I&apos;ve worked and led, the certifications behind the cloud and automation work, and what I studied.
       </PageHeader>
 
       <Section index="01" label="Work">
         <ol className="border-t border-line">
-          {experienceTimeline.map((item) => (
-            <TimelineRow
-              key={`${item.company}-${item.role}`}
-              period={item.period}
-              title={item.role}
-              org={item.company}
-              description={item.description}
-            />
+          {work.map((employer) => (
+            <EmployerRow key={employer.company} employer={employer} />
           ))}
         </ol>
       </Section>
 
-      <Section index="02" label="Education">
-        <ol className="border-t border-line">
-          {educationTimeline.map((item) => (
-            <TimelineRow
-              key={`${item.school}-${item.program}`}
-              period={item.period}
-              title={item.program}
-              org={item.school}
-              description={item.description}
-            />
-          ))}
-        </ol>
-      </Section>
-
-      <Section index="03" label="Skills">
-        <dl className="border-t border-line">
-          {skillGroups.map((group) => (
-            <div key={group.title} data-reveal className="grid gap-1 border-b border-line py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
-              <dt className="font-medium text-fg">{group.title}</dt>
-              <dd className="text-dim">{group.items.join(', ')}</dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
-
-      <Section index="04" label="Certifications">
+      <Section index="02" label="Certifications">
         {error && <p className="border border-red-500/40 p-4 text-sm text-red-300">{error}</p>}
 
         {loading && (
           <div aria-hidden className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-40 animate-pulse border-b border-r border-line" />
+              <div key={i} className="h-28 animate-pulse border-b border-r border-line" />
             ))}
           </div>
         )}
 
-        {!loading && !error && certs.length === 0 && <p className="text-dim">No certifications published yet.</p>}
+        {!loading && !error && certs.length + badges.length === 0 && <p className="text-dim">No certifications published yet.</p>}
 
-        {!loading && certs.length > 0 && (
+        {!loading && certs.length + badges.length > 0 && (
           <ul className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+            {badges.map((badge) => (
+              <li key={`b-${badge.id}`} data-reveal className="border-b border-r border-line">
+                <a
+                  href={badge.verify_url || undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sweep group flex h-full min-h-[7rem] items-center gap-4 p-4"
+                >
+                  <CredentialArt src={badge.image_url} issuer={badge.name} />
+                  <span className="min-w-0">
+                    <span className="block font-medium leading-snug text-fg group-hover:text-signal">{badge.name}</span>
+                    <span className="mt-1 block font-mono text-xs text-dim">{badge.verify_url ? 'Verify ↗' : 'Badge'}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
             {certs.map((cert) => (
-              <li key={cert.id} data-reveal className="border-b border-r border-line">
+              <li key={`c-${cert.id}`} data-reveal className="border-b border-r border-line">
                 <button
                   type="button"
                   onClick={() => handleCertClick(cert)}
-                  className="sweep group flex h-full min-h-[10rem] w-full flex-col gap-5 p-5 text-left"
+                  className="sweep group flex h-full min-h-[7rem] w-full items-center gap-4 p-4 text-left"
                 >
-                  {cert.badge_url && (
-                    <img
-                      src={cert.badge_url}
-                      alt=""
-                      className="h-16 w-auto max-w-[8rem] object-contain object-left"
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  )}
-                  <span className="mt-auto">
+                  <CredentialArt src={cert.badge_url} issuer={cert.issuer} />
+                  <span className="min-w-0">
                     <span className="block font-medium leading-snug text-fg group-hover:text-signal">{cert.name}</span>
                     <span className="mt-1 block font-mono text-xs text-dim">
                       {cert.issuer || 'Certification'}
@@ -311,41 +372,29 @@ const SkillsExperience = () => {
         )}
       </Section>
 
-      <Section index="05" label="Badges">
-        {!loading && badges.length === 0 && <p className="text-dim">No badges published yet.</p>}
+      <Section index="03" label="Education">
+        <ol className="border-t border-line">
+          {educationTimeline.map((item) => (
+            <TimelineRow
+              key={`${item.school}-${item.program}`}
+              period={item.period}
+              title={item.program}
+              org={item.school}
+              description={item.description}
+            />
+          ))}
+        </ol>
+      </Section>
 
-        {badges.length > 0 && (
-          <ul className="border-t border-line">
-            {badges.map((badge) => (
-              <li key={badge.id} data-reveal className="border-b border-line">
-                <a
-                  href={badge.verify_url || undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sweep group flex items-center gap-5 py-4 pl-2"
-                >
-                  {badge.image_url && (
-                    <img
-                      src={badge.image_url}
-                      alt=""
-                      className="h-12 w-12 shrink-0 object-contain"
-                      loading="lazy"
-                      onError={(e) => {
-                        // Broken badge art counts as no art
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-medium text-fg group-hover:text-signal">{badge.name}</span>
-                    {badge.description && <span className="mt-0.5 text-sm text-dim line-clamp-1">{badge.description}</span>}
-                  </span>
-                  {badge.verify_url && <span className="label hidden shrink-0 group-hover:text-signal sm:block">Verify ↗</span>}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+      <Section index="04" label="Skills">
+        <dl className="border-t border-line">
+          {skillGroups.map((group) => (
+            <div key={group.title} data-reveal className="grid gap-1 border-b border-line py-3.5 sm:grid-cols-[12rem_1fr] sm:gap-6">
+              <dt className="font-medium text-fg">{group.title}</dt>
+              <dd className="text-dim">{group.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
       </Section>
 
       {selectedCert && (

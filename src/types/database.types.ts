@@ -218,6 +218,7 @@ export interface Database {
                     url: string
                     description: string | null
                     kind: string
+                    category: string | null
                     tags: string[]
                     status: 'draft' | 'published'
                     created_at: string
@@ -229,6 +230,7 @@ export interface Database {
                     url: string
                     description?: string | null
                     kind?: string
+                    category?: string | null
                     tags?: string[]
                     status?: 'draft' | 'published'
                     created_at?: string
@@ -240,6 +242,7 @@ export interface Database {
                     url?: string
                     description?: string | null
                     kind?: string
+                    category?: string | null
                     tags?: string[]
                     status?: 'draft' | 'published'
                     created_at?: string

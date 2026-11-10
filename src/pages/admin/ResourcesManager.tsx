@@ -20,6 +20,7 @@ const initialFormData: Omit<ResourceInsert, 'id'> = {
     url: '',
     description: '',
     kind: 'tool',
+    category: '',
     tags: [],
     status: 'draft',
 };
@@ -67,6 +68,7 @@ export default function ResourcesManager() {
             url: r.url,
             description: r.description || '',
             kind: r.kind,
+            category: r.category || '',
             tags: r.tags || [],
             status: r.status,
         });
@@ -115,7 +117,7 @@ export default function ResourcesManager() {
         e.preventDefault();
         if (!(await validateForm())) return;
 
-        const payload = { ...formData, url: formData.url.trim() };
+        const payload = { ...formData, url: formData.url.trim(), category: formData.category?.trim() || null };
         try {
             setSaving(true);
             if (selected) {
@@ -145,7 +147,7 @@ export default function ResourcesManager() {
                 </div>
             ),
         },
-        { key: 'kind', header: 'Kind', render: (r) => <span className="text-slate-300">{r.kind}</span> },
+        { key: 'category', header: 'Category', render: (r) => <span className="text-slate-300">{r.category || '-'}</span> },
         { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
         { key: 'tags', header: 'Tags', render: (r) => <TagList tags={r.tags} /> },
     ];
@@ -195,6 +197,20 @@ export default function ResourcesManager() {
                                 placeholder="Tailscale"
                                 error={!!formErrors.title}
                             />
+                        </FormField>
+                        <FormField label="Category" htmlFor="category">
+                            <Input
+                                id="category"
+                                list="category-options"
+                                value={formData.category || ''}
+                                onChange={(e) => setFormData((p) => ({ ...p, category: e.target.value }))}
+                                placeholder="AI & agents"
+                            />
+                            <datalist id="category-options">
+                                {Array.from(new Set(resources.map((r) => r.category).filter(Boolean))).map((c) => (
+                                    <option key={c as string} value={c as string} />
+                                ))}
+                            </datalist>
                         </FormField>
                         <FormField label="Kind" htmlFor="kind">
                             <Select
