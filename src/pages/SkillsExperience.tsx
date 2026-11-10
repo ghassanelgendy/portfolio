@@ -337,43 +337,58 @@ const SkillsExperience = () => {
 
         {!loading && !error && certs.length + badges.length === 0 && <p className="text-dim">No certifications published yet.</p>}
 
-        {!loading && certs.length + badges.length > 0 && (
-          <ul className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
-            {badges.map((badge) => (
-              <li key={`b-${badge.id}`} data-reveal className="border-b border-r border-line">
-                <a
-                  href={badge.verify_url || undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sweep group flex h-full min-h-[7rem] items-center gap-4 p-4"
-                >
-                  <CredentialArt src={badge.image_url} issuer={badge.name} />
-                  <span className="min-w-0">
-                    <span className="block font-medium leading-snug text-fg group-hover:text-signal">{badge.name}</span>
-                    <span className="mt-1 block font-mono text-xs text-dim">{badge.verify_url ? 'Verify ↗' : 'Badge'}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-            {certs.map((cert) => (
-              <li key={`c-${cert.id}`} data-reveal className="border-b border-r border-line">
-                <button
-                  type="button"
-                  onClick={() => handleCertClick(cert)}
-                  className="sweep group flex h-full min-h-[7rem] w-full items-center gap-4 p-4 text-left"
-                >
-                  <CredentialArt src={cert.badge_url} issuer={cert.issuer} />
-                  <span className="min-w-0">
-                    <span className="block font-medium leading-snug text-fg group-hover:text-signal">{cert.name}</span>
-                    <span className="mt-1 block font-mono text-xs text-dim">
-                      {cert.issuer || 'Certification'}
-                      {cert.issue_date && <> · {formatDate(cert.issue_date)}</>}
+        {!loading && badges.length > 0 && (
+          <div>
+            <h3 className="label mb-3">
+              Badges <span className="ml-2 text-faint">{badges.length}</span>
+            </h3>
+            <ul className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+              {badges.map((badge) => (
+                <li key={`b-${badge.id}`} data-reveal className="border-b border-r border-line">
+                  <a
+                    href={badge.verify_url || undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sweep group flex h-full min-h-[7rem] items-center gap-4 p-4"
+                  >
+                    <CredentialArt src={badge.image_url} issuer={badge.name} />
+                    <span className="min-w-0">
+                      <span className="block font-medium leading-snug text-fg group-hover:text-signal">{badge.name}</span>
+                      <span className="mt-1 block font-mono text-xs text-dim">{badge.verify_url ? 'Verify ↗' : 'Badge'}</span>
                     </span>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {!loading && certs.length > 0 && (
+          <div className={badges.length > 0 ? 'mt-10' : undefined}>
+            <h3 className="label mb-3">
+              Certificates <span className="ml-2 text-faint">{certs.length}</span>
+            </h3>
+            <ul className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+              {certs.map((cert) => (
+                <li key={`c-${cert.id}`} data-reveal className="border-b border-r border-line">
+                  <button
+                    type="button"
+                    onClick={() => handleCertClick(cert)}
+                    className="sweep group flex h-full min-h-[7rem] w-full items-center gap-4 p-4 text-left"
+                  >
+                    <CredentialArt src={cert.badge_url} issuer={cert.issuer} />
+                    <span className="min-w-0">
+                      <span className="block font-medium leading-snug text-fg group-hover:text-signal">{cert.name}</span>
+                      <span className="mt-1 block font-mono text-xs text-dim">
+                        {cert.issuer || 'Certification'}
+                        {cert.issue_date && <> · {formatDate(cert.issue_date)}</>}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </Section>
 
