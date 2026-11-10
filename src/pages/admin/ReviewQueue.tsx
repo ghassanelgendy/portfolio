@@ -21,6 +21,11 @@ function tabOf(post: BlogPost): Tab {
 }
 
 const todoCount = (post: BlogPost) => (post.content_md || '').split('\n').filter((l) => l.includes('TODO')).length;
+// Value for <input type="datetime-local"> in the viewer's local time
+const toLocalInput = (d: Date) => {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
 const fmtDate = (d: string | Date | null) =>
     d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
 
@@ -31,6 +36,8 @@ export default function ReviewQueue() {
     const [open, setOpen] = useState<string | null>(null);
     const [tab, setTab] = useState<Tab>('pending');
     const [nextSlot, setNextSlot] = useState<Date | null>(null);
+    // Dates the user picked, keyed by post id (datetime-local strings)
+    const [dates, setDates] = useState<Record<string, string>>({});
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<string | null>(null);
 
@@ -80,7 +87,7 @@ export default function ReviewQueue() {
         <div>
             <PageHeader
                 title="Review posts"
-                description="Approve a post to schedule it (one every 2 days). Declined posts are never published."
+                description="Approve a post to schedule it. It takes the next free slot (one every 2 days) unless you pick a date. Declined posts are never published."
             />
 
             {error && (
@@ -150,10 +157,14 @@ export default function ReviewQueue() {
                                                 disabled={todos > 0}
                                                 title={todos > 0 ? 'Resolve the TODO lines first (Blog Posts > edit)' : undefined}
                                                 onClick={() =>
-                                                    run(post, () => blogPostsService.approve(post), `Approved "${post.title}"`)
+                                                    run(
+                                                        post,
+                                                        () => blogPostsService.approve(post, dates[post.id] ? new Date(dates[post.id]) : undefined),
+                                                        `Approved "${post.title}"`
+                                                    )
                                                 }
                                             >
-                                                Approve{nextSlot ? ` · ${fmtDate(nextSlot)}` : ''}
+                                                Approve{dates[post.id] ? ` · ${fmtDate(new Date(dates[post.id]))}` : nextSlot ? ` · ${fmtDate(nextSlot)}` : ''}
                                             </Button>
                                             <Button
                                                 variant="danger"
@@ -179,6 +190,50 @@ export default function ReviewQueue() {
                                     )}
                                 </div>
                             </div>
+
+                            {(tab === 'pending' || tab === 'scheduled') && (
+                                <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-400">
+                                    <label className="flex items-center gap-2">
+                                        <span>{tab === 'pending' ? 'Publish on' : 'Goes live'}</span>
+                                        <input
+                                            type="datetime-local"
+                                            min={toLocalInput(new Date())}
+                                            value={
+                                                dates[post.id] ??
+                                                toLocalInput(
+                                                    tab === 'scheduled' && post.published_at ? new Date(post.published_at) : nextSlot ?? new Date()
+                                                )
+                                            }
+                                            onChange={(e) => setDates((prev) => ({ ...prev, [post.id]: e.target.value }))}
+                                            className="rounded-lg border border-white/10 bg-transparent px-2 py-1 text-slate-200"
+                                        />
+                                    </label>
+                                    {tab === 'pending' && <span>Leave it as is for the next free slot.</span>}
+                                    {tab === 'scheduled' && dates[post.id] && (
+                                        <Button
+                                            variant="secondary"
+                                            size="sm"
+                                            loading={isBusy}
+                                            onClick={() =>
+                                                run(
+                                                    post,
+                                                    async () => {
+                                                        await blogPostsService.reschedule(post.id, new Date(dates[post.id]));
+                                                        setDates((prev) => {
+                                                            const next = { ...prev };
+                                                            delete next[post.id];
+                                                            return next;
+                                                        });
+                                                    },
+                                                    `New date saved for "${post.title}"`
+                                                )
+                                            }
+                                        >
+                                            Save date
+                                        </Button>
+                                    )}
+                                </div>
+                            )}
 
                             {isOpen && (
                                 <div className="mt-5 border-t border-white/10 pt-5 text-sm text-slate-300">

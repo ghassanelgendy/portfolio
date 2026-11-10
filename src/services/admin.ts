@@ -308,11 +308,14 @@ export const blogPostsService = {
         return slot;
     },
 
-    async approve(post: BlogPost): Promise<BlogPost> {
+    async approve(post: BlogPost, when?: Date): Promise<BlogPost> {
         if (/TODO/.test(post.content_md || '')) {
             throw new Error('This post still has TODO lines. Edit it (or delete the TODO) before approving.');
         }
-        const slot = await this.nextSlot();
+        if (when && when.getTime() < Date.now() - 60_000) {
+            throw new Error('Pick a publish date that is now or later.');
+        }
+        const slot = when ?? (await this.nextSlot());
         const sourceDate = post.source_date ?? post.published_at;
         let content = post.content_md || '';
         if (sourceDate && !content.startsWith(WORK_NOTE_PREFIX)) {
@@ -326,6 +329,14 @@ export const blogPostsService = {
             source_date: sourceDate,
             content_md: content,
         });
+    },
+
+    // Change the publish date of a post that is approved but not live yet.
+    async reschedule(id: string, when: Date): Promise<BlogPost> {
+        if (when.getTime() < Date.now() - 60_000) {
+            throw new Error('Pick a publish date that is now or later.');
+        }
+        return this.update(id, { published_at: when.toISOString() });
     },
 
     async decline(id: string): Promise<BlogPost> {
