@@ -19,6 +19,7 @@ const initialFormData: Omit<BlogPostInsert, 'id'> = {
     title: '',
     slug: '',
     summary: '',
+    category: '',
     content_md: '',
     cover_url: '',
     tags: [],
@@ -69,6 +70,7 @@ export default function BlogManager() {
             title: post.title,
             slug: post.slug,
             summary: post.summary || '',
+            category: post.category || '',
             content_md: post.content_md || '',
             cover_url: post.cover_url || '',
             tags: post.tags || [],
@@ -131,6 +133,7 @@ export default function BlogManager() {
             setSaving(true);
             const dataToSave = {
                 ...formData,
+                category: formData.category?.trim() || null,
                 published_at: formData.status === 'published' && !selectedPost?.published_at
                     ? new Date().toISOString()
                     : selectedPost?.published_at,
@@ -321,6 +324,21 @@ export default function BlogManager() {
                             />
                         </FormField>
                     </div>
+
+                    <FormField label="Category" htmlFor="category">
+                        <Input
+                            id="category"
+                            list="blog-category-options"
+                            value={formData.category || ''}
+                            onChange={(e) => setFormData((prev) => ({ ...prev, category: e.target.value }))}
+                            placeholder="Homelab & networking"
+                        />
+                        <datalist id="blog-category-options">
+                            {Array.from(new Set(posts.map((p) => p.category).filter(Boolean))).map((c) => (
+                                <option key={c as string} value={c as string} />
+                            ))}
+                        </datalist>
+                    </FormField>
 
                     <FormField label="Tags">
                         <TagInput

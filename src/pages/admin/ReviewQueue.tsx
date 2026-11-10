@@ -126,6 +126,7 @@ export default function ReviewQueue() {
                                     <h3 className="text-base font-semibold text-white">{post.title}</h3>
                                     {post.summary && <p className="mt-1 text-sm text-slate-400">{post.summary}</p>}
                                     <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                                        {post.category && <span className="text-slate-300">{post.category}</span>}
                                         <span>Work from {fmtDate(post.source_date ?? post.published_at)}</span>
                                         {tab === 'scheduled' && <span className="text-sky-300">Goes live {fmtDate(post.published_at)}</span>}
                                         {post.tags?.length > 0 && <span>{post.tags.join(' · ')}</span>}

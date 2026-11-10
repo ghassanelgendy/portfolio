@@ -176,6 +176,7 @@ export interface Database {
                     published_at: string | null
                     og_image_url: string | null
                     review: 'pending' | 'approved' | 'declined'
+                    category: string | null
                     source_date: string | null
                 }
                 Insert: {
@@ -192,6 +193,7 @@ export interface Database {
                     published_at?: string | null
                     og_image_url?: string | null
                     review?: 'pending' | 'approved' | 'declined'
+                    category?: string | null
                     source_date?: string | null
                 }
                 Update: {
@@ -208,6 +210,7 @@ export interface Database {
                     published_at?: string | null
                     og_image_url?: string | null
                     review?: 'pending' | 'approved' | 'declined'
+                    category?: string | null
                     source_date?: string | null
                 }
             }
