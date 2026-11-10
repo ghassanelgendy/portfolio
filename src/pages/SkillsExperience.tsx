@@ -111,8 +111,13 @@ const work: Employer[] = [
   {
     company: 'noon',
     period: 'Feb 2024 – Jan 2025',
-    place: 'Egypt',
+    place: 'Cairo, Egypt',
     roles: [
+      {
+        title: 'Process Improvement & Operations Specialist',
+        description:
+          'Engineered Zendesk–Zoho CRM API integrations that automated ticketing and cut incident handling time by 20% and resolution time by 25%, and wrote Python scripts for data processing and SLA reporting.',
+      },
       {
         title: 'Retention Specialist',
         period: 'Jun 2024 – Jan 2025',
@@ -121,7 +126,7 @@ const work: Employer[] = [
       {
         title: 'Escalation Specialist',
         period: 'Apr – Jun 2024',
-        description: 'Owned critical escalations end to end and cut average resolution time by 15%.',
+        description: 'Owned critical escalations end to end, keeping customer satisfaction high.',
       },
       {
         title: 'Chat Support Agent',
@@ -141,9 +146,9 @@ const educationTimeline = [
       'Decision Support and Operations Research. Google Developer Students Club. Focus on optimization and decision-making tools.',
   },
   {
-    program: 'Diploma, Cloud Architect Training',
+    program: 'Cloud Architect Training Program',
     school: 'National Telecommunication Institute (NTI)',
-    period: 'Jul 2025 – Nov 2025',
+    period: 'Jun 2025 – Oct 2025',
     description:
       'Built secure, scalable AWS infrastructure with Terraform: VPCs, load balancers, security groups and infrastructure audits.',
   },
