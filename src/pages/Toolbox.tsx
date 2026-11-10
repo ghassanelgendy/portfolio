@@ -12,6 +12,8 @@ type ResourceRow = Database['public']['Tables']['resources']['Row'];
 // Categories show in this order; anything new is added alphabetically, "Other" last.
 const CATEGORY_ORDER = [
     'AI & agents',
+    'Agent skills',
+    'MCP servers',
     'Automation',
     'Cloud & DevOps',
     'Networking & access',

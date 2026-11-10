@@ -168,7 +168,7 @@ export default function Projects() {
     return (
         <div className="space-y-10 pb-8">
             <PageHeader index="P" label="Projects" title="Things I've built">
-                Most of these have source on GitHub. The best ones are at the top.
+                Stuff I've built, with demos and code where I can share them.
             </PageHeader>
 
             {projects.length > 0 && (
