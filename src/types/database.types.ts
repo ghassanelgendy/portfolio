@@ -44,6 +44,7 @@ export interface Database {
                     created_at: string
                     updated_at: string
                     published_at: string | null
+                    sort_order: number | null
                 }
                 Insert: {
                     id?: string
@@ -59,6 +60,7 @@ export interface Database {
                     created_at?: string
                     updated_at?: string
                     published_at?: string | null
+                    sort_order?: number | null
                 }
                 Update: {
                     id?: string
@@ -74,6 +76,7 @@ export interface Database {
                     created_at?: string
                     updated_at?: string
                     published_at?: string | null
+                    sort_order?: number | null
                 }
             }
             graphics: {
@@ -172,6 +175,8 @@ export interface Database {
                     updated_at: string
                     published_at: string | null
                     og_image_url: string | null
+                    review: 'pending' | 'approved' | 'declined'
+                    source_date: string | null
                 }
                 Insert: {
                     id?: string
@@ -186,6 +191,8 @@ export interface Database {
                     updated_at?: string
                     published_at?: string | null
                     og_image_url?: string | null
+                    review?: 'pending' | 'approved' | 'declined'
+                    source_date?: string | null
                 }
                 Update: {
                     id?: string
@@ -200,6 +207,43 @@ export interface Database {
                     updated_at?: string
                     published_at?: string | null
                     og_image_url?: string | null
+                    review?: 'pending' | 'approved' | 'declined'
+                    source_date?: string | null
+                }
+            }
+            resources: {
+                Row: {
+                    id: string
+                    title: string
+                    url: string
+                    description: string | null
+                    kind: string
+                    tags: string[]
+                    status: 'draft' | 'published'
+                    created_at: string
+                    updated_at: string
+                }
+                Insert: {
+                    id?: string
+                    title: string
+                    url: string
+                    description?: string | null
+                    kind?: string
+                    tags?: string[]
+                    status?: 'draft' | 'published'
+                    created_at?: string
+                    updated_at?: string
+                }
+                Update: {
+                    id?: string
+                    title?: string
+                    url?: string
+                    description?: string | null
+                    kind?: string
+                    tags?: string[]
+                    status?: 'draft' | 'published'
+                    created_at?: string
+                    updated_at?: string
                 }
             }
             hobbies: {

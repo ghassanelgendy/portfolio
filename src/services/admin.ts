@@ -22,6 +22,10 @@ type Hobby = Database['public']['Tables']['hobbies']['Row'];
 type HobbyInsert = Database['public']['Tables']['hobbies']['Insert'];
 type HobbyUpdate = Database['public']['Tables']['hobbies']['Update'];
 
+type Resource = Database['public']['Tables']['resources']['Row'];
+type ResourceInsert = Database['public']['Tables']['resources']['Insert'];
+type ResourceUpdate = Database['public']['Tables']['resources']['Update'];
+
 type Cert = Database['public']['Tables']['certs']['Row'];
 type CertInsert = Database['public']['Tables']['certs']['Insert'];
 type CertUpdate = Database['public']['Tables']['certs']['Update'];
@@ -34,6 +38,10 @@ type Settings = Database['public']['Tables']['settings']['Row'];
 type SettingsUpdate = Database['public']['Tables']['settings']['Update'];
 
 type ContactSubmission = Database['public']['Tables']['contact_submissions']['Row'];
+
+const SCHEDULE_GAP_DAYS = 2;
+const SCHEDULE_HOUR_UTC = 8;
+const WORK_NOTE_PREFIX = '*Based on work from';
 
 // Generic helper for slug generation
 export function generateSlug(title: string): string {
@@ -49,6 +57,7 @@ export const projectsService = {
         const { data, error } = await getSupabase()
             .from('projects')
             .select('*')
+            .order('sort_order', { ascending: true, nullsFirst: false })
             .order('created_at', { ascending: false });
         if (error) throw error;
         return data || [];
@@ -282,11 +291,113 @@ export const blogPostsService = {
         if (error) throw error;
     },
 
+    // ---- Review workflow ----
+    // Approving a post schedules it: first free slot, one every SCHEDULE_GAP_DAYS days at 10:00 Cairo (08:00 UTC).
+    async nextSlot(): Promise<Date> {
+        const { data } = await getSupabase()
+            .from('blog_posts')
+            .select('published_at')
+            .eq('review', 'approved')
+            .gt('published_at', new Date().toISOString())
+            .order('published_at', { ascending: false })
+            .limit(1);
+        const last = (data as { published_at: string | null }[] | null)?.[0]?.published_at;
+        const slot = last ? new Date(last) : new Date();
+        slot.setUTCDate(slot.getUTCDate() + (last ? SCHEDULE_GAP_DAYS : 1));
+        slot.setUTCHours(SCHEDULE_HOUR_UTC, 0, 0, 0);
+        return slot;
+    },
+
+    async approve(post: BlogPost): Promise<BlogPost> {
+        if (/TODO/.test(post.content_md || '')) {
+            throw new Error('This post still has TODO lines. Edit it (or delete the TODO) before approving.');
+        }
+        const slot = await this.nextSlot();
+        const sourceDate = post.source_date ?? post.published_at;
+        let content = post.content_md || '';
+        if (sourceDate && !content.startsWith(WORK_NOTE_PREFIX)) {
+            const label = new Date(sourceDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+            content = `${WORK_NOTE_PREFIX} ${label}.*\n\n${content}`;
+        }
+        return this.update(post.id, {
+            review: 'approved',
+            status: 'published',
+            published_at: slot.toISOString(),
+            source_date: sourceDate,
+            content_md: content,
+        });
+    },
+
+    async decline(id: string): Promise<BlogPost> {
+        return this.update(id, { review: 'declined', status: 'draft' });
+    },
+
+    // Take a scheduled (not yet live) or declined post back to the pending queue.
+    async reopen(post: BlogPost): Promise<BlogPost> {
+        const content = (post.content_md || '').replace(/^\*Based on work from [^*]*\*\n\n/, '');
+        return this.update(post.id, {
+            review: 'pending',
+            status: 'draft',
+            published_at: post.source_date ?? post.published_at,
+            content_md: content,
+        });
+    },
+
     async checkSlugExists(slug: string, excludeId?: string): Promise<boolean> {
         let query = getSupabase()
             .from('blog_posts')
             .select('id')
             .eq('slug', slug);
+        if (excludeId) {
+            query = query.neq('id', excludeId);
+        }
+        const { data } = await query;
+        return (data?.length || 0) > 0;
+    }
+};
+
+// Resources (Toolbox) Service
+export const resourcesService = {
+    async getAll(): Promise<Resource[]> {
+        const { data, error } = await getSupabase()
+            .from('resources')
+            .select('*')
+            .order('created_at', { ascending: false });
+        if (error) throw error;
+        return data || [];
+    },
+
+    async create(resource: ResourceInsert): Promise<Resource> {
+        const { data, error } = await getSupabase()
+            .from('resources')
+            .insert(resource as never)
+            .select()
+            .single();
+        if (error) throw error;
+        return data;
+    },
+
+    async update(id: string, resource: ResourceUpdate): Promise<Resource> {
+        const { data, error } = await getSupabase()
+            .from('resources')
+            .update({ ...resource, updated_at: new Date().toISOString() } as never)
+            .eq('id', id)
+            .select()
+            .single();
+        if (error) throw error;
+        return data;
+    },
+
+    async delete(id: string): Promise<void> {
+        const { error } = await getSupabase()
+            .from('resources')
+            .delete()
+            .eq('id', id);
+        if (error) throw error;
+    },
+
+    async checkUrlExists(url: string, excludeId?: string): Promise<boolean> {
+        let query = getSupabase().from('resources').select('id').eq('url', url);
         if (excludeId) {
             query = query.neq('id', excludeId);
         }
@@ -573,6 +684,7 @@ export type {
     Reel, ReelInsert, ReelUpdate,
     BlogPost, BlogPostInsert, BlogPostUpdate,
     Hobby, HobbyInsert, HobbyUpdate,
+    Resource, ResourceInsert, ResourceUpdate,
     Cert, CertInsert, CertUpdate,
     Badge, BadgeInsert, BadgeUpdate,
     Settings, SettingsUpdate,

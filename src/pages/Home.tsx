@@ -6,17 +6,29 @@ import { useDocumentMeta, SEO_CONFIG } from "../hooks/useDocumentMeta";
 import { fetchSettings, type Settings } from "../services/settings";
 import { getSupabase } from "../lib/supabase";
 
-const TOOLBOX = [
-  { area: "DevOps & cloud", items: ["AWS", "Terraform", "Kubernetes", "Docker", "CI/CD"] },
-  { area: "AI & MLOps", items: ["Agentic AI", "LLM tooling", "MLOps pipelines", "Model deployment"] },
-  { area: "Security", items: ["Linux", "Network security", "OWASP", "OSINT"] },
+const STACK = [
+  { area: "Cloud & DevOps", items: ["AWS", "Terraform", "Docker", "Kubernetes", "CI/CD (GitHub Actions, Jenkins)", "Oracle Cloud"] },
+  { area: "Automation & AI agents", items: ["Python", "TypeScript / JavaScript", "n8n", "MCP servers", "REST APIs, JSON & webhooks", "Agentic AI", "LLM tooling"] },
+  { area: "IT & support", items: ["Windows & Linux", "Troubleshooting", "Networking (DHCP, VPN, tunnels)", "Self-hosted ERP", "Backups & recovery", "Technical documentation"] },
+  { area: "Security", items: ["Network security", "OWASP", "OSINT", "Security labs", "Windows hardening"] },
   { area: "Frontend", items: ["React", "TypeScript", "Tailwind", "UI/UX"] },
+];
+
+const HOMELAB = [
+  { area: "Hardware", note: "An Intel i5-4590 server with 15 GB RAM and four disks (an LVM boot SSD, a second SSD, and a 466 GB disk split into three data volumes), running Ubuntu 26.04 LTS." },
+  { area: "Workloads", note: "About 70 containers across nine Docker Compose projects: ERPNext stacks (MariaDB, Redis, queue workers, scheduler), a pgvector database, 29 images and 39 volumes." },
+  { area: "AI & agents", note: "An MCP server with about 45 ERP tools, an agent gateway with confirmation before writes and model fallbacks, Langfuse tracing, a local Ollama server and a WhatsApp bot." },
+  { area: "Automation", note: "A dozen cron-driven pipelines guarded with flock: content generators with a Telegram approval step, nightly and weekly backups to Cloudflare R2, and health checks." },
+  { area: "Ingress & network", note: "Caddy behind Cloudflare Tunnels, so no router ports are open. Tailscale links the server to my laptop, a Windows PC, an OCI instance and my phone. A custom network tracker handles DHCP and a captive portal." },
+  { area: "Smart home & voice", note: "Home Assistant (21 integrations, 24 automations), Homebridge, Mosquitto MQTT, ESP32 controllers, and a local Wyoming voice stack: Whisper, Piper and openWakeWord." },
+  { area: "Reliability", note: "Autoheal restarts unhealthy containers; unattended upgrades, chrony, sysstat and vnStat keep the host patched, in sync and measured." },
 ];
 
 const INDEX = [
   { to: "/projects", title: "Projects", note: "Apps, tools and coursework, with source" },
   { to: "/skills", title: "Experience", note: "Roles, education, certifications, badges" },
-  { to: "/blog", title: "Blog", note: "Write-ups and notes from recent builds" },
+  { to: "/blog", title: "Blog", note: "Issues I hit, and how I fixed them" },
+  { to: "/toolbox", title: "Toolbox", note: "Tools and resources I actually use" },
 ];
 
 export default function Home() {
@@ -79,9 +91,9 @@ export default function Home() {
             </h1>
 
             <p data-reveal className="mt-8 max-w-xl text-lg leading-relaxed text-dim sm:text-xl">
-              <span className="text-signal">Cloud &amp; DevOps engineer.</span> I write infrastructure as code on AWS,
-              wire up the pipelines that ship it, and I&apos;m increasingly building with{" "}
-              <span className="text-fg">agentic AI and MLOps</span>.
+              <span className="text-signal">Cloud, automation &amp; IT engineer.</span> I automate infrastructure and workflows
+              on AWS, build and test <span className="text-fg">AI agents</span>, and keep systems running, from a
+              homelab to the cloud.
             </p>
 
             <div data-reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -123,7 +135,7 @@ export default function Home() {
           </div>
           <div className="border-b border-r border-line p-4 sm:p-5">
             <dt className="label">Focus</dt>
-            <dd className="mt-2 text-sm text-fg">Cloud, DevOps, agentic AI &amp; MLOps</dd>
+            <dd className="mt-2 text-sm text-fg">Cloud, automation, AI agents &amp; IT</dd>
           </div>
           <div className="border-b border-r border-line p-4 sm:p-5">
             <dt className="label">Education</dt>
@@ -139,21 +151,27 @@ export default function Home() {
             Decision Support and Operations Research.
           </p>
           <p data-reveal>
-            I build systems across cloud infrastructure, automation, and network security with AWS, Terraform,
-            Kubernetes, Docker, and CI/CD pipelines. Recently I&apos;ve modeled and optimized queuing systems in MATLAB and
-            shipped projects ranging from Django backends to C# desktop apps.
+            My day-to-day is making systems run themselves: infrastructure as code on AWS with Terraform, CI/CD
+            pipelines, and Python and TypeScript scripts that connect APIs, webhooks and JSON between services.
           </p>
           <p data-reveal>
-            Lately I&apos;m into <span className="text-fg">AI and agentic AI</span>, and the{" "}
-            <span className="text-fg">MLOps</span> work of deploying, monitoring, and running models and LLM-powered
-            services reliably in production.
+            I&apos;m the part-time <span className="text-fg">IT specialist at Servixa IT</span>: I run its self-hosted ERP,
+            backups, networking and website, and I run an MCP server and an agent gateway I wrote so staff can work with the
+            books from chat. Before that I spent a year in customer support at <span className="text-fg">noon</span>, so
+            I&apos;m used to troubleshooting with a real person waiting, and to writing things down so the next person
+            doesn&apos;t hit the same wall. I also taught cybersecurity at <span className="text-fg">iSchool</span>.
+          </p>
+          <p data-reveal>
+            I build with and test <span className="text-fg">AI agents</span>. Sandbox Siege, my chaos-engineering harness,
+            runs agents against a local AWS emulator and scores how they behave. I also run n8n workflows on Oracle
+            Cloud&apos;s free tier. I like finding what breaks and explaining it clearly.
           </p>
         </div>
       </Section>
 
-      <Section index="02" label="Toolbox">
+      <Section index="02" label="Stack">
         <dl className="border-t border-line">
-          {TOOLBOX.map((group) => (
+          {STACK.map((group) => (
             <div key={group.area} data-reveal className="grid gap-1 border-b border-line py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
               <dt className="font-medium text-fg">{group.area}</dt>
               <dd className="text-dim">{group.items.join(", ")}</dd>
@@ -162,7 +180,41 @@ export default function Home() {
         </dl>
       </Section>
 
-      <Section index="03" label="Index">
+      <Section index="03" label="Community">
+        <div data-reveal className="max-w-2xl space-y-4">
+          <h3 className="font-display text-2xl font-bold tracking-tight text-fg">
+            AWS Student Builder Group <span className="text-signal">(SBG)</span>
+          </h3>
+          <p className="label">Lead · Cairo University · Oct 2026 – present</p>
+          <p className="text-lg leading-relaxed text-dim">
+            I started and lead the AWS Student Builder Group at Cairo University, a student community for learning cloud
+            by building on AWS. I organize the sessions, keep the material hands-on, and help members get from first
+            console login to something they&apos;ve actually deployed. I also built the group&apos;s content system: an
+            automated calendar and posting pipeline with a Telegram approval step, so nothing goes out without a human
+            seeing it.
+          </p>
+        </div>
+      </Section>
+
+      <Section index="04" label="Batcave">
+        <p data-reveal className="max-w-2xl text-lg leading-relaxed text-dim">
+          The Batcave is my homelab and my staging ground: real services, real traffic, and plenty of things that
+          break. Most of the posts on the blog started as something that stopped working here.
+        </p>
+        <dl className="mt-6 border-t border-line">
+          {HOMELAB.map((row) => (
+            <div key={row.area} data-reveal className="grid gap-1 border-b border-line py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
+              <dt className="font-medium text-fg">{row.area}</dt>
+              <dd className="text-dim">{row.note}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link to="/blog" className="link mt-6 inline-block text-sm font-medium text-fg">
+          Read the write-ups →
+        </Link>
+      </Section>
+
+      <Section index="05" label="Index">
         <nav className="border-t border-line">
           {INDEX.map((item) => (
             <div key={item.to} data-reveal className="border-b border-line">

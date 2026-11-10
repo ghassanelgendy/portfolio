@@ -64,12 +64,21 @@ export default function Projects() {
     const loadProjects = async () => {
         try {
             setLoading(true);
-            const { data, error } = await getSupabase()
+            let { data, error } = await getSupabase()
                 .from('projects')
                 .select('*')
                 .eq('status', 'published')
+                .order('sort_order', { ascending: true, nullsFirst: false })
                 .order('published_at', { ascending: false });
 
+            if (error) {
+                // sort_order column not migrated yet: fall back to newest first
+                ({ data, error } = await getSupabase()
+                    .from('projects')
+                    .select('*')
+                    .eq('status', 'published')
+                    .order('published_at', { ascending: false }));
+            }
             if (error) throw error;
 
             // Parse images JSON if needed

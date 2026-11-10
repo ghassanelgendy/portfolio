@@ -32,6 +32,7 @@ interface ProjectFormState {
     tags: string[];
     images: ImageItem[];
     status: 'draft' | 'published';
+    sort_order?: number | null;
     published_at?: string | null;
 }
 
@@ -45,6 +46,7 @@ const initialFormData: ProjectFormState = {
     tags: [],
     images: [],
     status: 'draft',
+    sort_order: null,
 };
 
 export default function ProjectsManager() {
@@ -97,6 +99,7 @@ export default function ProjectsManager() {
             tags: project.tags || [],
             images: (project.images as unknown as ImageItem[]) || [],
             status: project.status,
+            sort_order: project.sort_order ?? null,
         });
         setFormErrors({});
         setIsModalOpen(true);
@@ -195,6 +198,11 @@ export default function ProjectsManager() {
                     <p className="text-xs text-slate-500">/{project.slug}</p>
                 </div>
             ),
+        },
+        {
+            key: 'sort_order',
+            header: 'Order',
+            render: (project) => <span className="text-slate-300">{project.sort_order ?? '-'}</span>,
         },
         {
             key: 'status',
@@ -339,6 +347,19 @@ export default function ProjectsManager() {
                             value={(formData.images as ImageItem[]) || []}
                             onChange={(images) => setFormData((prev) => ({ ...prev, images }))}
                         />
+                    </FormField>
+
+                    <FormField label="Display order" htmlFor="sort_order">
+                        <Input
+                            id="sort_order"
+                            type="number"
+                            value={formData.sort_order ?? ''}
+                            onChange={(e) => setFormData((prev) => ({ ...prev, sort_order: e.target.value ? parseInt(e.target.value, 10) : null }))}
+                            placeholder="Leave empty to sort by date"
+                        />
+                        <p className="mt-1 text-xs text-slate-400">
+                            Lower numbers appear first on the Projects page. Projects without a number come after, newest first.
+                        </p>
                     </FormField>
 
                     <FormField label="Status" htmlFor="status">

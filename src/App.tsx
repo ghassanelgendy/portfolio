@@ -17,6 +17,7 @@ const CreativeStudio = lazy(() => import("./pages/CreativeStudio"));
 const SkillsExperience = lazy(() => import("./pages/SkillsExperience"));
 const FunZone = lazy(() => import("./pages/FunZone"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
+const Toolbox = lazy(() => import("./pages/Toolbox"));
 const PortalHub = lazy(() => import("./pages/PortalHub"));
 const Login = lazy(() => import("./pages/Login"));
 const ECard = lazy(() => import("./pages/ECard"));
@@ -29,7 +30,9 @@ const ProjectsManager = lazy(() => import("./pages/admin/ProjectsManager"));
 const GraphicsManager = lazy(() => import("./pages/admin/GraphicsManager"));
 const ReelsManager = lazy(() => import("./pages/admin/ReelsManager"));
 const BlogManager = lazy(() => import("./pages/admin/BlogManager"));
+const ReviewQueue = lazy(() => import("./pages/admin/ReviewQueue"));
 const HobbiesManager = lazy(() => import("./pages/admin/HobbiesManager"));
+const ResourcesManager = lazy(() => import("./pages/admin/ResourcesManager"));
 const CertsManager = lazy(() => import("./pages/admin/CertsManager"));
 const BadgesManager = lazy(() => import("./pages/admin/BadgesManager"));
 const SettingsManager = lazy(() => import("./pages/admin/SettingsManager"));
@@ -73,7 +76,9 @@ function AppContent() {
               <Route path="graphics" element={<GraphicsManager />} />
               <Route path="reels" element={<ReelsManager />} />
               <Route path="blog" element={<BlogManager />} />
+              <Route path="review" element={<ReviewQueue />} />
               <Route path="hobbies" element={<HobbiesManager />} />
+              <Route path="resources" element={<ResourcesManager />} />
               <Route path="certs" element={<CertsManager />} />
               <Route path="badges" element={<BadgesManager />} />
               <Route path="settings" element={<SettingsManager />} />
@@ -104,6 +109,7 @@ function AppContent() {
                   <Route path="/skills" element={<SkillsExperience />} />
                   <Route path="/blog" element={<FunZone />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
+                  <Route path="/toolbox" element={<Toolbox />} />
                   <Route path="/contact" element={<PortalHub />} />
                   <Route path="/login" element={<Login />} />
                   <Route path="/e-card" element={<ECard />} />

@@ -37,14 +37,29 @@ interface SkillGroup {
 }
 
 const skillGroups: SkillGroup[] = [
-  { title: 'DevOps & cloud', items: ['AWS', 'Terraform', 'Kubernetes', 'Docker', 'CI/CD', 'Jenkins'] },
-  { title: 'AI & MLOps', items: ['Agentic AI', 'LLM tooling', 'MLOps pipelines', 'Model deployment'] },
-  { title: 'Security', items: ['Linux', 'Network security', 'OWASP', 'OSINT', 'Scripting', 'SysAdmin'] },
+  { title: 'Cloud & DevOps', items: ['AWS', 'Terraform', 'Docker', 'Kubernetes', 'CI/CD', 'GitHub Actions', 'Jenkins', 'Oracle Cloud'] },
+  { title: 'Automation & AI agents', items: ['Python', 'TypeScript / JavaScript', 'n8n', 'MCP servers', 'REST APIs & JSON', 'Webhooks', 'Agentic AI', 'LLM tooling'] },
+  { title: 'IT & support', items: ['Windows & Linux', 'Troubleshooting', 'Networking (DHCP, VPN, tunnels)', 'Self-hosted ERP (ERPNext)', 'Backups & recovery', 'Technical documentation', 'Customer support'] },
+  { title: 'Security', items: ['Linux', 'Network security', 'OWASP', 'OSINT', 'Scripting', 'SysAdmin', 'Windows hardening'] },
   { title: 'Frontend', items: ['React', 'TypeScript', 'Tailwind', 'UI/UX'] },
   { title: 'Tools', items: ['Git', 'Figma', 'VS Code', 'Jira'] },
 ];
 
 const experienceTimeline = [
+  {
+    role: 'IT Specialist (part-time)',
+    company: 'Servixa IT',
+    period: 'Dec 2025 – Present · Egypt',
+    description:
+      'Run IT and software for a managed-IT provider: a self-hosted ERPNext deployment with automated backups and a tested restore path, an MCP server and agent gateway that let staff work with quotations, invoices and statements from chat, the company website with lead capture, and the network and monitoring behind it.',
+  },
+  {
+    role: 'Lead, AWS Student Builder Group (SBG)',
+    company: 'Cairo University',
+    period: 'Oct 2026 – Present · Cairo, Egypt',
+    description:
+      'Started and lead the AWS Student Builder Group: organize hands-on cloud sessions, guide members from their first AWS account to deployed projects, and run its content system, an automated pipeline that plans a content calendar, generates posts and publishes to Instagram and LinkedIn, with every post previewed in Telegram where a person can veto or pause it.',
+  },
   {
     role: 'K-12 Cybersecurity Course Instructor',
     company: 'iSchool',
@@ -78,7 +93,7 @@ const experienceTimeline = [
     company: 'noon',
     period: 'Feb 2024 – Apr 2024 · Al Jizah, Egypt',
     description:
-      'Resolved 60+ live chat tickets per day with around 90% CSAT and contributed to the internal knowledge base to streamline future support.',
+      'Troubleshot and resolved 60+ live chat tickets per day with around 90% CSAT, and documented fixes in the internal knowledge base so recurring issues were quicker to solve.',
   },
 ];
 
@@ -207,7 +222,7 @@ const SkillsExperience = () => {
   return (
     <div className="space-y-16 pb-8 sm:space-y-20">
       <PageHeader index="E" label="Experience" title="Work, study & certifications">
-        Where I&apos;ve worked, what I studied, and the certifications behind the cloud and security work.
+        Where I&apos;ve worked and led, what I studied, and the certifications behind the cloud, automation and security work.
       </PageHeader>
 
       <Section index="01" label="Work">

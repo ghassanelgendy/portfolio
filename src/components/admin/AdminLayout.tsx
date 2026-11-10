@@ -8,7 +8,9 @@ const navItems = [
     { path: '/admin/graphics', label: 'Graphics', icon: GraphicsIcon },
     { path: '/admin/reels', label: 'Reels', icon: ReelsIcon },
     { path: '/admin/blog', label: 'Blog Posts', icon: BlogIcon },
+    { path: '/admin/review', label: 'Review Posts', icon: ReviewIcon },
     { path: '/admin/hobbies', label: 'Hobbies', icon: HobbiesIcon },
+    { path: '/admin/resources', label: 'Toolbox', icon: ToolboxIcon },
     { path: '/admin/certs', label: 'Certifications', icon: CertsIcon },
     { path: '/admin/badges', label: 'Badges', icon: BadgesIcon },
     { path: '/admin/settings', label: 'Settings', icon: SettingsIcon },
@@ -132,6 +134,22 @@ function HobbiesIcon({ className }: { className?: string }) {
     return (
         <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+    );
+}
+
+function ReviewIcon({ className }: { className?: string }) {
+    return (
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+    );
+}
+
+function ToolboxIcon({ className }: { className?: string }) {
+    return (
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437" />
         </svg>
     );
 }

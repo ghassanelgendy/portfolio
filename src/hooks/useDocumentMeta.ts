@@ -109,8 +109,8 @@ export function useDocumentMeta({
 // Predefined SEO configs for each page
 export const SEO_CONFIG = {
   home: {
-    title: 'Cloud & DevOps Engineer - AWS, Kubernetes',
-    description: 'Cloud & DevOps Engineer specializing in AWS, Azure, Kubernetes, and infrastructure automation. View my projects and certifications.',
+    title: 'Cloud, Automation & IT Engineer - AWS, Python',
+    description: 'Cloud, automation and IT engineer: AWS, Terraform, Python, AI agents, troubleshooting and homelab. Lead of the AWS Student Builder Group at Cairo University.',
     keywords: 'Cloud Engineer, DevOps, AWS, Azure, Kubernetes, Docker, Terraform, Infrastructure as Code, CI/CD, Portfolio',
   },
   projects: {

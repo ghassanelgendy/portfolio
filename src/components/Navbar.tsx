@@ -6,6 +6,7 @@ const links = [
   // { to: "/studio", label: "Creative Studio" }, // Hidden for now
   { to: "/skills", label: "Experience" },
   { to: "/blog", label: "Blog" },
+  { to: "/toolbox", label: "Toolbox" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -24,7 +25,7 @@ const Navbar = () => {
             className="h-8 w-8 shrink-0 object-contain transition-transform duration-300 group-hover:-rotate-12"
           />
           <span className="font-semibold tracking-tight text-fg">Ghassan Elgendy</span>
-          <span className="label hidden sm:inline">Cloud &amp; DevOps</span>
+          <span className="label hidden sm:inline">Cloud · Automation · IT</span>
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">
