@@ -160,7 +160,7 @@ export default function Projects() {
     return (
         <div className="space-y-10 pb-8">
             <PageHeader index="P" label="Projects" title="Things I've built">
-                Apps, tools and coursework, most with source on GitHub. Newest at the top.
+                Apps, tools and coursework, most with source on GitHub. Strongest work first.
             </PageHeader>
 
             <TagFilter tags={allTags} selected={selectedTags} onToggle={toggleTag} onClear={clearFilters} />

@@ -89,7 +89,7 @@ export function Row({
                         className={cn(
                             "block max-w-2xl leading-relaxed text-dim",
                             title && "mt-1.5",
-                            clampDescription && "line-clamp-2"
+                            clampDescription && "sm:line-clamp-2"
                         )}
                     >
                         {description}

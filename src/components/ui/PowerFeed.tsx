@@ -270,9 +270,9 @@ export default function PowerFeed() {
                         const rowClass = "group flex h-8 shrink-0 items-center gap-3 whitespace-nowrap";
                         const content = (
                             <>
-                                <span className="w-[4.5rem] shrink-0 text-faint">{formatDay(row.line.item.date)}</span>
+                                <span className="hidden w-[4.5rem] shrink-0 text-faint sm:block">{formatDay(row.line.item.date)}</span>
                                 <span className={`w-12 shrink-0 ${kind.text}`}>{kind.label}</span>
-                                <span className="min-w-0 flex-1 truncate font-sans text-[0.9rem] text-fg group-hover:underline">
+                                <span className="min-w-0 flex-1 truncate font-sans text-[0.82rem] text-fg group-hover:underline sm:text-[0.9rem]">
                                     {text}
                                     {isCurrent && (
                                         <span

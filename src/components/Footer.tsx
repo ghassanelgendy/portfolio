@@ -7,7 +7,7 @@ const Footer = () => {
             <p className="font-mono text-xs uppercase tracking-[0.08em]">Get in touch</p>
             <a
               href="mailto:info@ghassan.online"
-              className="font-display mt-4 inline-block break-all text-3xl font-extrabold tracking-tight underline decoration-2 underline-offset-[10px] transition-colors hover:text-fg sm:text-5xl"
+              className="font-display mt-4 inline-block max-w-full text-[clamp(1.35rem,7.4vw,1.9rem)] font-extrabold tracking-tight underline decoration-2 underline-offset-[10px] [overflow-wrap:anywhere] transition-colors hover:text-fg sm:text-5xl"
             >
               info@ghassan.online
             </a>

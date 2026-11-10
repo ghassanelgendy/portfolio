@@ -12,7 +12,9 @@ const ROUTE_LABELS: [prefix: string, label: string][] = [
   ["/projects", "Projects"],
   ["/skills", "Experience"],
   ["/blog", "Blog"],
+  ["/toolbox", "Toolbox"],
   ["/contact", "Contact"],
+  ["/login", "Login"],
 ];
 
 function labelFor(pathname: string) {

@@ -157,10 +157,10 @@ export default function Toolbox() {
             {!loading && !error && filtered.length === 0 && <p className="mt-12 text-dim">Nothing matches.</p>}
 
             {groups.length > 0 && (
-                <div className="mt-10 grid gap-8 md:grid-cols-12 md:gap-10">
+                <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-12 md:gap-10">
                     {/* Category index: chips on mobile, sticky rail from md up */}
-                    <nav aria-label="Categories" className="md:col-span-3">
-                        <ul className="-mx-1 flex gap-1.5 overflow-x-auto pb-2 md:sticky md:top-24 md:mx-0 md:flex-col md:gap-0 md:overflow-visible md:border-t md:border-line md:pb-0">
+                    <nav aria-label="Categories" className="min-w-0 md:col-span-3">
+                        <ul className="flex flex-wrap gap-1.5 md:sticky md:top-24 md:flex-col md:flex-nowrap md:gap-0 md:border-t md:border-line">
                             {groups.map((g) => (
                                 <li key={g.id} className="shrink-0 md:border-b md:border-line">
                                     <button
