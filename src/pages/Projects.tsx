@@ -287,17 +287,15 @@ function ProjectModal({
     return (
         <Modal onClose={onClose} onClosed={onClosed} isClosing={isClosing} labelledBy="project-modal-title" className="max-w-4xl">
             {hasImages && currentImage && (
-                <figure className="border-b border-line bg-black">
-                    <div className="flex items-center justify-center p-4 pt-14 sm:p-8 sm:pt-14">
-                        <img
-                            src={currentImage.url}
-                            alt={currentImage.alt || project.title}
-                            // Known dimensions reserve the exact box before the pixels paint
-                            style={reservedImageStyle(currentImage.size)}
-                            className="max-h-[420px] max-w-full object-contain"
-                            onError={(e) => { e.currentTarget.closest('figure')?.classList.add('hidden'); }}
-                        />
-                    </div>
+                <figure className="border-b border-line">
+                    <img
+                        src={currentImage.url}
+                        alt={currentImage.alt || project.title}
+                        // Known dimensions reserve the exact box before the pixels paint
+                        style={reservedImageStyle(currentImage.size)}
+                        className="mx-auto block h-auto w-full"
+                        onError={(e) => { e.currentTarget.closest('figure')?.classList.add('hidden'); }}
+                    />
                     {hasMultipleImages && (
                         <figcaption className="flex items-center justify-between border-t border-line px-4 py-2 font-mono text-xs text-dim">
                             <button onClick={onPrev} className="px-2 py-1 hover:text-signal">← Prev</button>
