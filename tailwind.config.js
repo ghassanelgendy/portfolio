@@ -11,6 +11,7 @@ export default {
       fontFamily: {
         sans: ["Archivo", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        serif: ["\"Source Serif 4\"", "Georgia", "Cambria", "serif"],
       },
       colors: {
         // Public site palette: warm near-black, bone text, one signal accent

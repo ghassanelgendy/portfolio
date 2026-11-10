@@ -35,7 +35,7 @@ export default function FunZone() {
     const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    const [query, setQuery] = useState('');
+    const [query, setQuery] = useState(params.get('q') || '');
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
     const [showTags, setShowTags] = useState(false);
 

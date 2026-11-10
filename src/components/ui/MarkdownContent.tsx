@@ -20,7 +20,7 @@ function normalizeMarkdown(raw: string): string {
             return line;
         }
         if (!inFence) {
-            return line.replace(/^[ ]{2,4}(?!\*|\-|\d+\.)/, "");
+            return line.replace(/^[ ]{2,4}(?!\*|-|\d+\.)/, "");
         }
         return line;
     });
@@ -31,12 +31,16 @@ function normalizeMarkdown(raw: string): string {
 export default function MarkdownContent({
     content,
     className,
+    variant = "default",
 }: {
     content: string;
     accent?: Accent;
     className?: string;
+    // "post": long-form reading style (serif body, higher contrast, centred captioned images)
+    variant?: "default" | "post";
 }) {
     let imageCounter = 0;
+    const isPost = variant === "post";
 
     return (
         <div className={`${className || ""} after:content-[''] after:table after:clear-both`}>
@@ -47,14 +51,16 @@ export default function MarkdownContent({
                         <h1 className="font-display mb-6 mt-12 clear-both text-2xl font-bold tracking-tight text-fg first:mt-0 sm:text-3xl">{children}</h1>
                     ),
                     h2: ({ children }) => (
-                        <h2 className="font-display mb-4 mt-12 clear-both text-xl font-bold tracking-tight text-fg sm:text-2xl">
+                        <h2 className={isPost ? "font-display mb-5 mt-14 clear-both text-2xl font-bold tracking-tight text-fg sm:text-3xl" : "font-display mb-4 mt-12 clear-both text-xl font-bold tracking-tight text-fg sm:text-2xl"}>
                             {children}
                         </h2>
                     ),
                     h3: ({ children }) => (
-                        <h3 className="mb-3 mt-8 clear-both text-lg font-semibold text-fg">{children}</h3>
+                        <h3 className={isPost ? "font-display mb-3 mt-10 clear-both text-xl font-bold tracking-tight text-fg sm:text-2xl" : "mb-3 mt-8 clear-both text-lg font-semibold text-fg"}>{children}</h3>
                     ),
-                    p: ({ children }) => <p className="mb-5 text-[1.0625rem] leading-[1.75] text-dim">{children}</p>,
+                    p: ({ children }) => (
+                        <p className={isPost ? "mb-7 font-serif text-[1.1875rem] leading-[1.85] text-fg/90 sm:text-[1.3125rem]" : "mb-5 text-[1.0625rem] leading-[1.75] text-dim"}>{children}</p>
+                    ),
                     a: ({ href, children }) => (
                         <a
                             href={href}
@@ -66,14 +72,14 @@ export default function MarkdownContent({
                         </a>
                     ),
                     ul: ({ children }) => (
-                        <ul className="mb-5 ml-6 list-outside list-disc space-y-2 text-[1.0625rem] leading-[1.7] text-dim marker:text-faint">{children}</ul>
+                        <ul className={isPost ? "mb-7 ml-6 list-outside list-disc space-y-3 font-serif text-[1.1875rem] leading-[1.8] text-fg/90 marker:text-signal sm:text-[1.3125rem]" : "mb-5 ml-6 list-outside list-disc space-y-2 text-[1.0625rem] leading-[1.7] text-dim marker:text-faint"}>{children}</ul>
                     ),
                     ol: ({ children }) => (
-                        <ol className="mb-5 ml-6 list-outside list-decimal space-y-2 text-[1.0625rem] leading-[1.7] text-dim marker:font-mono marker:text-faint">{children}</ol>
+                        <ol className={isPost ? "mb-7 ml-6 list-outside list-decimal space-y-3 font-serif text-[1.1875rem] leading-[1.8] text-fg/90 marker:font-mono marker:text-signal sm:text-[1.3125rem]" : "mb-5 ml-6 list-outside list-decimal space-y-2 text-[1.0625rem] leading-[1.7] text-dim marker:font-mono marker:text-faint"}>{children}</ol>
                     ),
                     li: ({ children }) => <li className="pl-2">{children}</li>,
                     blockquote: ({ children }) => (
-                        <blockquote className="my-8 border-l-2 border-signal py-1 pl-6 text-lg text-fg [&_p]:text-fg">
+                        <blockquote className={isPost ? "my-10 border-l-4 border-signal py-1 pl-6 font-serif text-2xl italic leading-snug text-fg [&_p]:mb-0 [&_p]:text-2xl [&_p]:italic [&_p]:leading-snug [&_p]:text-fg" : "my-8 border-l-2 border-signal py-1 pl-6 text-lg text-fg [&_p]:text-fg"}>
                             {children}
                         </blockquote>
                     ),
@@ -96,6 +102,22 @@ export default function MarkdownContent({
                     img: ({ src, alt }) => {
                         const idx = imageCounter++;
                         const altText = (alt || "").toLowerCase();
+
+                        // Post variant: centred figure with the alt text as a caption, unless left/right is requested
+                        if (isPost && !/\b(left|right)\b/.test(altText)) {
+                            const caption = /^(center|full)$/.test(altText.trim()) ? "" : (alt || "").trim();
+                            return (
+                                <span className="my-10 block clear-both">
+                                    <img
+                                        src={src}
+                                        alt={alt || ""}
+                                        className="mx-auto max-h-[520px] w-auto max-w-full border border-line object-contain"
+                                        loading="lazy"
+                                    />
+                                    {caption && <span className="mt-3 block text-center font-mono text-xs text-faint">{caption}</span>}
+                                </span>
+                            );
+                        }
 
                         let align: "left" | "right" | "center" = idx % 2 === 0 ? "right" : "left";
                         if (altText.includes("left")) align = "left";
