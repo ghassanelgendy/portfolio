@@ -78,34 +78,37 @@ update projects set status = 'published'
 
 -- 4) Posts rewritten / added from your own server sessions (no names, no secrets).
 
--- 4a) The content pipeline: real story, and corrected (LinkedIn is a manual handoff, not an API post).
+-- 4a) The content pipeline: plain engineering write-up (LinkedIn is a manual handoff, not an API post).
 update blog_posts set
- title = 'I told my AI: you won''t be here in a year, so build something that runs without us',
- summary = 'Automating a year of Instagram and LinkedIn content for a brand-new student community, with Telegram as the control room and a human veto on every post.',
+ title = 'Automating a year of content for a student community, without losing control',
+ summary = 'How the AWS Student Builder Group''s Instagram and LinkedIn run on a pipeline, with Telegram as the control room and a human veto on every post.',
  category = 'Automation',
- tags = array['Automation','Telegram','LLM','Remotion','AWS Student Builder Group'],
+ tags = array['Automation','Telegram','Remotion','LLM','AWS Student Builder Group'],
  content_md = $md$
-The AWS Student Builder Group at Cairo University is new, so nobody knows who we are. The first job isn't clever content, it's **awareness**: who we are, and what a student builder group even is. I wanted a month of that, then a year of steady posting, without me writing every caption.
+The AWS Student Builder Group at Cairo University is new, so most students don't know we exist. The first job isn't clever content. It's **awareness**: who we are, and what a student builder group is. I wanted a month of that, then steady posting for a year, without writing every caption by hand.
 
-My brief to the AI was blunt: three posts a day, a mix of Arabic and English (roughly two Arabic to four English), Egyptian Arabic and not textbook Arabic, with the creatives varied. And then the line that shaped the whole design:
+## The requirements
+- Three posts a day.
+- A mix of Arabic and English, roughly two to four.
+- Egyptian Arabic, not textbook Arabic.
+- Varied creatives, not one template on repeat.
+- It has to keep running unattended until October next year.
 
-> "You will not be here after one year. It should work without me or you."
+## How it works
+A pipeline on my homelab plans a content calendar, writes the posts, renders the creatives and publishes. **Telegram is the control room.** Every post arrives as a preview with **Veto** and **Pause** buttons before it goes out. I started with WhatsApp and moved everything to Telegram as the main channel.
 
-## What it is
-A pipeline on my homelab that plans a content calendar, writes the posts, renders the creatives, and publishes. **Telegram is the control room.** Every post arrives as a preview with **Veto** and **Pause** buttons before it goes out. It started on WhatsApp, and I switched everything over to Telegram as the main channel.
+## What went wrong
+- **Every creative looked the same.** The first batch was one template on repeat, with no vertical posts, no stories, nothing else. It grew into portrait posts, stories, voiced reels and silent motion-graphics reels built with Remotion, with templates rotating.
+- **The Arabic looked bad.** The font was ugly and not aligned right-to-left, so I switched the posts and reels to a better Arabic font.
+- **The tone was wrong.** One phrase came across as condescending, and there was no proper introduction to who we are. I deleted everything already posted and we started again, with an intro first.
+- **LinkedIn never worked through the official API.** I created a developer app and set up sign-in, and LinkedIn replied that the API product *must be the only product on the application*. A brand-new app got the same answer. So LinkedIn is a **manual handoff**: each week the bot sends me the caption, the creative and the link on Telegram, and I post it myself.
+- **Instagram posting runs through a browser,** and browsers break: `Post c005 failed (try 1/3): Create button not found`. It retries three times and alerts me.
+- **Writing the scripts is slow.** On a rate-limited model it takes over ten minutes, so reels are produced overnight rather than at posting time.
 
-## What went wrong (a lot)
-- **Every creative looked the same.** My message was roughly "why is it all the same creative? no vertical, no stories, no other styles?" So it grew into portrait posts, stories, voiced reels and silent motion-graphics reels (built with Remotion), with templates rotating.
-- **The Arabic looked bad.** The font was ugly and not aligned right-to-left. I had it switched to a better Arabic font for the posts and reels.
-- **The tone was wrong.** One phrase ("beginner like you") sounded condescending, and there was no introduction to who we are. I deleted everything already posted and we restarted, with a proper "who we are, what is SBG" intro first.
-- **LinkedIn never worked through the official API.** I created a developer app and set up sign-in, and LinkedIn answered that the API product *must be the only product on the application*. A brand-new app got the same answer. So LinkedIn is a **manual handoff**: each week the bot sends me the caption, the creative and the link on Telegram, and I post it. Not elegant, but honest.
-- **Instagram posting runs through a browser,** and browsers break: `Pipeline alert: Post c005 failed (try 1/3): Create button not found`. It retries three times and tells me.
-- **Writing the scripts was slow,** over ten minutes on a rate-limited model, so the reels are produced overnight, not at posting time.
+## Built to run without me
+A bank of topics and a generator that never runs dry. A calendar built in small resumable steps. A second model that reviews each post before it's queued. A circuit breaker that skips busy models. A self-check command. And a runbook written for someone who isn't me.
 
-## How it keeps running without me
-A bank of topics and a generator that never runs dry, a calendar built in small resumable steps, a second model that reviews each post, a circuit breaker for busy models, a self-check command, and a runbook written for someone who isn't me.
-
-The part I'd repeat: automate the production, never the responsibility. A person can still say no.
+The part I'd keep in any version: automate the production, never the responsibility. A person can always say no.
 $md$
 where slug = 'content-pipeline-human-veto-telegram' and review = 'pending';
 
@@ -156,7 +159,7 @@ $md$
 My team uses our ERPNext from phones, so mobile matters. A couple of weeks of polish taught me more about ERPNext's front end than I wanted.
 
 ## The blank space
-On mobile, the Quotation page started with the currency and price list, and then a big empty black space where the items should have been. I sent a screenshot over WhatsApp. The fix I got was a guess: two CSS rules were hitting the form's own sidebar (`.layout-side-section`).
+On mobile, the Quotation page started with the currency and price list, and then a big empty black space where the items should have been. I sent a screenshot over WhatsApp. My first fix was a guess: two CSS rules were hitting the form's own sidebar (`.layout-side-section`).
 
 I applied it. In the **browser's mobile inspector it worked. On my actual iPhone it didn't.** I committed it anyway and noted the honest status: fixed on desktop emulation, not confirmed on the device. The iOS-only differences kept coming (a gap above the web app when saved to the home screen, and buttons overflowing off the edge), and at some point I decided I'd live with it.
 
@@ -180,14 +183,14 @@ where not exists (select 1 from blog_posts where slug = 'erpnext-mobile-fix-work
 -- 4e) New: an MCP server that reads analytics.
 insert into blog_posts (title, slug, summary, content_md, category, tags, status, published_at)
 select 'An MCP server that reads analytics can''t install analytics', 'google-analytics-mcp-cant-install-analytics',
- 'I asked an AI to wire Google Analytics into my company site through an MCP server. What the server can and can''t do, and the one-line bug behind "tag not detected".',
+ 'Wiring Google Analytics into my company site through an MCP server: what the server can and can''t do, and the one-line bug behind "tag not detected".',
 $md$
-I wanted Google Analytics 4 on the Servixa site, and I wanted my AI assistant to do it through Google's own **Google Analytics MCP server**. I installed it, created the credentials JSON, and asked it to integrate analytics deeply.
+I wanted Google Analytics 4 on the Servixa site, and I wanted to wire it up through Google's own **Google Analytics MCP server**. I installed it, created the credentials JSON, and tried to use it to set analytics up.
 
-It couldn't. My reaction, roughly: *what's the point of having an MCP server if it can't create it?*
+It couldn't. My first reaction: *so what is an MCP server for, if it can't create the tag?*
 
 ## What the MCP server actually is
-It's a **reporting** tool: it lets an assistant *read* your analytics (reports, accounts, properties). It doesn't create properties or put a tag on a website. The thing I wanted, a tag on the site, is just code: a `gtag.js` snippet and a measurement ID. So I pasted the snippet from the GA dashboard and the assistant added it to the project the normal way. The MCP server becomes useful *after* that, to ask "what happened this week?"
+It's a **reporting** tool: it lets an assistant *read* your analytics (reports, accounts, properties). It doesn't create properties or put a tag on a website. The thing I wanted, a tag on the site, is just code: a `gtag.js` snippet and a measurement ID. So I pasted the snippet from the GA dashboard and added it to the project the normal way. The MCP server becomes useful *after* that, to ask "what happened this week?"
 
 ## "Your Google tag wasn't detected"
 I pushed, and Google still said it couldn't find the tag. The cause was boring: the measurement ID was read from an **environment variable that didn't exist in the production build**, so the deployed site had no ID. The fix (one commit) made the ID a built-in default in `src/lib/analytics.ts`, so the env var is optional. Then trigger a fresh deploy and check the page source for the tag, instead of trusting that the push worked.
@@ -204,7 +207,7 @@ insert into blog_posts (title, slug, summary, content_md, category, tags, status
 select 'My homelab''s disk hit 97%. Here''s what I deleted, and what I refused to.', 'homelab-disk-97-percent-what-not-to-delete',
  'A busy Docker host, a nearly full root disk, and why deleting images by name nearly took out a running service.',
 $md$
-The Batcave runs about 70 containers on a small root disk. It reached **97%**, which is risky for production services (databases and ERP run on it). I asked my AI assistant to help me clean up, with one rule I repeated: **make sure no data is touched.**
+The Batcave runs about 70 containers on a small root disk. It reached **97%**, which is risky for production services (databases and ERP run on it). I cleaned it up with one rule I kept repeating: **make sure no data is touched.**
 
 ## The order I insisted on
 1. Before deleting anything in a project folder, make sure it's all **committed and pushed**. (For one project that meant creating a new private repo first and pushing it.)
@@ -218,10 +221,10 @@ That second check caught something real: an agent tool of mine (Hermes) has an i
 
 ## What I didn't delete
 - That sandbox image.
-- The `uv` package cache (1.7 GB), because the clean failed: a running Python process (a live Telegram bot) held a lock on it. I didn't kill a bot to clear a cache.
+- The `uv` package cache (1.7 GB), because the clean failed: a running Python process (a live Telegram bot) held a lock on it, and I wasn't going to kill a live bot to clear a cache.
 
 ## Moving Docker to the other SSD
-For the move, the thing to know is that my WhatsApp bot's login session lives in a **folder in the repo**, not inside Docker, so moving Docker's data directory doesn't log it out. Once everything works from the new location, the old `/var/lib/docker` is deleted by hand with `sudo rm -rf`, because I wouldn't have an assistant do that one.
+For the move, the thing to know is that my WhatsApp bot's login session lives in a **folder in the repo**, not inside Docker, so moving Docker's data directory doesn't log it out. Once everything works from the new location, the old `/var/lib/docker` is deleted by hand with `sudo rm -rf`. That's one I do myself.
 
 ## Rules I'd keep
 - Commit and push before you clean.
