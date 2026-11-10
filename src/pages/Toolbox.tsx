@@ -40,7 +40,7 @@ function hostname(url: string): string {
 export default function Toolbox() {
     useDocumentMeta({
         title: 'Toolbox',
-        description: 'A directory of the tools and resources I use for cloud, automation, AI agents, networking and homelab work.',
+        description: 'The tools I use for cloud work, automation, networking and my homelab, and why.',
         canonicalPath: '/toolbox',
     });
 
@@ -123,8 +123,7 @@ export default function Toolbox() {
     return (
         <div className="pb-24">
             <PageHeader index="05" label="Toolbox" title="Tools I actually use.">
-                A directory of the software, services and references behind my cloud, automation, AI agent and homelab
-                work, each with a note on why it earned a place here.
+                What I use for cloud work, automation and my homelab, and why.
             </PageHeader>
 
             <div className="mt-10 space-y-6">

@@ -16,10 +16,10 @@ const STACK = [
 ];
 
 const INDEX = [
-  { to: "/projects", title: "Projects", note: "Apps, tools and coursework, with source" },
-  { to: "/skills", title: "Experience", note: "Roles, education, certifications, badges" },
-  { to: "/blog", title: "Blog", note: "Issues I hit, and how I fixed them" },
-  { to: "/toolbox", title: "Toolbox", note: "Tools and resources I actually use" },
+  { to: "/projects", title: "Projects", note: "What I've built" },
+  { to: "/skills", title: "Experience", note: "Work, certifications, education" },
+  { to: "/blog", title: "Blog", note: "Things that broke, and how I fixed them" },
+  { to: "/toolbox", title: "Toolbox", note: "What I use, and why" },
 ];
 
 export default function Home() {
@@ -82,9 +82,8 @@ export default function Home() {
             </h1>
 
             <p data-reveal className="mt-8 max-w-xl text-lg leading-relaxed text-dim sm:text-xl">
-              <span className="text-signal">Cloud, automation &amp; IT engineer.</span> I automate infrastructure and workflows
-              on AWS, build and test <span className="text-fg">AI agents</span>, and keep systems running, from a
-              homelab to the cloud.
+              <span className="text-signal">Cloud, automation &amp; IT engineer.</span> I build on AWS, run a homelab, and
+              write down what breaks.
             </p>
 
             <div data-reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -138,15 +137,14 @@ export default function Home() {
       <Section index="01" label="About">
         <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-dim">
           <p data-reveal>
-            Computer Science graduate from <span className="text-fg">Cairo University</span> (2026). I automate and run
-            systems: infrastructure as code on AWS, n8n workflows, and an MCP server with an agent gateway on a
-            self-hosted ERP.
+            I&apos;m a Computer Science graduate from <span className="text-fg">Cairo University</span> (2026). I work on
+            cloud, automation and IT: AWS and Terraform, n8n, and a self-hosted ERP.
           </p>
           <p data-reveal>
-            IT specialist at <span className="text-fg">Servixa IT</span>, instructor at{" "}
-            <span className="text-fg">Edux</span>, and lead of the{" "}
-            <span className="text-fg">AWS Student Builder Group</span> at Cairo University. Before that, support at noon
-            and cybersecurity teaching at iSchool.
+            I&apos;m the part-time IT specialist at <span className="text-fg">Servixa IT</span>, I teach at{" "}
+            <span className="text-fg">Edux</span>, and I lead the{" "}
+            <span className="text-fg">AWS Student Builder Group</span> at Cairo University. Before that I did support at
+            noon and taught cybersecurity at iSchool.
           </p>
         </div>
       </Section>

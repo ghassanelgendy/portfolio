@@ -124,7 +124,7 @@ export default function FunZone() {
     return (
         <div className="space-y-8 pb-8">
             <PageHeader index="B" label="Blog" title="Notes & write-ups">
-                Problems I hit while building and running things, and how I fixed them.
+                Things that broke while I was building, and how I fixed them.
             </PageHeader>
 
             {blogPosts.length > 0 && (

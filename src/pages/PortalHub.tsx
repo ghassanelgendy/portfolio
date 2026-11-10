@@ -23,8 +23,7 @@ const PortalHub = () => {
   return (
     <div className="space-y-12 pb-8">
       <PageHeader index="C" label="Contact" title="Let's talk.">
-        Hiring for a cloud or DevOps role, have a project, or want to compare notes on infrastructure? Write to me
-        directly or use the form.
+        Hiring, got a project, or just want to talk infrastructure? Email me or use the form.
         {settings?.availability_status && (
           <span className="mt-4 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-fg">
             <span aria-hidden className="inline-block h-2 w-2 bg-signal" />

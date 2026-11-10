@@ -69,7 +69,7 @@ const work: Employer[] = [
       {
         title: 'Cloud Instructor & Automation Engineer',
         description:
-          'Deliver AWS Cloud Practitioner and Solutions Architect Associate courses, built the 19-module Red Team curriculum, and build n8n and ERP script automations for internal operations.',
+          'Teach AWS Cloud Practitioner and Solutions Architect Associate, built the 19-module Red Team course, and build n8n and ERP automations for internal operations.',
       },
     ],
   },
@@ -81,7 +81,7 @@ const work: Employer[] = [
       {
         title: 'Lead (volunteer)',
         description:
-          'Started and lead the university AWS community: hands-on cloud sessions, and an automated content system that plans, generates and publishes posts with a Telegram preview where a person can veto or pause each one.',
+          'Started and run the university\'s AWS community: hands-on sessions, plus a content pipeline that drafts the posts and sends each one to Telegram for me to approve.',
       },
     ],
   },
@@ -93,7 +93,7 @@ const work: Employer[] = [
       {
         title: 'IT Specialist & Automation Engineer (part-time)',
         description:
-          'Run IT for a managed-IT provider: self-hosted ERPNext with tested backups, an MCP server and agent gateway for the ERP, n8n automations, networking and the company website.',
+          'IT for a managed-IT company: a self-hosted ERPNext with tested backups, an MCP server and agent gateway for it, n8n automations, networking and the website.',
       },
     ],
   },
@@ -105,7 +105,7 @@ const work: Employer[] = [
       {
         title: 'Cybersecurity Instructor',
         description:
-          'Taught networking, security and ethical hacking labs to two cohorts (DECI and K–12) and administered the Linux lab infrastructure for 50+ students.',
+          'Taught networking, security and ethical hacking labs to two cohorts (DECI and K–12) and ran the Linux lab for 50+ students.',
       },
     ],
   },
@@ -265,7 +265,7 @@ const SkillsExperience = () => {
   return (
     <div className="space-y-14 pb-8 sm:space-y-16">
       <PageHeader index="E" label="Experience" title="Work, certifications & study">
-        Where I&apos;ve worked and led, the certifications behind the cloud and automation work, and what I studied.
+        Where I&apos;ve worked, what I&apos;m certified in, and what I studied.
       </PageHeader>
 
       <Section index="01" label="Work">

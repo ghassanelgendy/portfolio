@@ -40,6 +40,8 @@ export default function Projects() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
+    const [query, setQuery] = useState('');
+    const [showTags, setShowTags] = useState(false);
     const [projectModal, setProjectModal] = useState<{ project: Project; closing: boolean } | null>(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -49,12 +51,17 @@ export default function Projects() {
         new Set(projects.flatMap((p) => (p.tags || []).map((t) => t.toLowerCase())))
     ).sort();
 
-    // Filter projects by selected tags
-    const filteredProjects = selectedTags.length === 0
-        ? projects
-        : projects.filter((p) =>
-            p.tags?.some((tag) => selectedTags.includes(tag.toLowerCase()))
+    // Filter by search text and selected tags
+    const q = query.trim().toLowerCase();
+    const filteredProjects = projects.filter((p) => {
+        if (selectedTags.length > 0 && !p.tags?.some((tag) => selectedTags.includes(tag.toLowerCase()))) return false;
+        if (!q) return true;
+        return (
+            p.title.toLowerCase().includes(q) ||
+            (p.summary || '').toLowerCase().includes(q) ||
+            (p.tags || []).some((t) => t.toLowerCase().includes(q))
         );
+    });
     const selectedProject = projectModal?.project ?? null;
     const isProjectClosing = projectModal?.closing ?? false;
 
@@ -108,6 +115,7 @@ export default function Projects() {
 
     const clearFilters = () => {
         setSelectedTags([]);
+        setQuery('');
     };
 
     const openModal = async (project: Project) => {
@@ -160,10 +168,39 @@ export default function Projects() {
     return (
         <div className="space-y-10 pb-8">
             <PageHeader index="P" label="Projects" title="Things I've built">
-                Apps, tools and coursework, most with source on GitHub. Strongest work first.
+                Most of these have source on GitHub. The best ones are at the top.
             </PageHeader>
 
-            <TagFilter tags={allTags} selected={selectedTags} onToggle={toggleTag} onClear={clearFilters} />
+            {projects.length > 0 && (
+                <div className="space-y-4">
+                    <input
+                        type="search"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="Search projects"
+                        aria-label="Search projects"
+                        className="w-full border-b border-line bg-transparent py-2.5 font-mono text-sm text-fg placeholder-faint focus:border-signal focus:outline-none"
+                    />
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                        <p className="label">
+                            {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
+                        </p>
+                        {allTags.length > 0 && (
+                            <button type="button" onClick={() => setShowTags((v) => !v)} className="label hover:text-fg" aria-expanded={showTags}>
+                                {showTags ? 'Hide tags' : `Filter by tag${selectedTags.length ? ` (${selectedTags.length})` : ''}`}
+                            </button>
+                        )}
+                        {(selectedTags.length > 0 || query.trim()) && (
+                            <button type="button" onClick={clearFilters} className="label text-signal hover:underline">
+                                Clear all
+                            </button>
+                        )}
+                    </div>
+                    {showTags && (
+                        <TagFilter tags={allTags} selected={selectedTags} onToggle={toggleTag} onClear={() => setSelectedTags([])} />
+                    )}
+                </div>
+            )}
 
             {error && (
                 <p className="border border-red-500/40 p-4 text-sm text-red-300">{error}</p>
@@ -179,8 +216,8 @@ export default function Projects() {
 
             {!loading && !error && filteredProjects.length === 0 && (
                 <div className="border-y border-line py-16 text-center">
-                    <p className="text-fg">{selectedTags.length > 0 ? 'No projects match those tags.' : 'No projects published yet.'}</p>
-                    {selectedTags.length > 0 && (
+                    <p className="text-fg">{selectedTags.length > 0 || q ? 'No projects match.' : 'No projects published yet.'}</p>
+                    {(selectedTags.length > 0 || q) && (
                         <button onClick={clearFilters} className="link mt-3 text-sm text-dim">
                             Clear filters
                         </button>

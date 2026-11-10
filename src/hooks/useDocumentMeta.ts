@@ -115,12 +115,12 @@ export const SEO_CONFIG = {
   },
   projects: {
     title: 'Projects & Experiments',
-    description: 'A collection of full-stack applications, cloud architectures, and open-source tools. Each project represents a journey from concept to deployment.',
+    description: 'Apps and coursework by Ghassan Elgendy: cloud, automation, AI agent testing and homelab projects, most with source on GitHub.',
     keywords: 'Projects, Portfolio, Full Stack, Cloud Architecture, Open Source, Web Development, DevOps Projects',
   },
   skills: {
     title: 'Skills & Certifications',
-    description: 'Technical skills, certifications, and professional experience in cloud computing, DevOps, cybersecurity, and full-stack development.',
+    description: 'Work experience, AWS and Google Cloud certifications and skills of Ghassan Elgendy: cloud, automation, IT and security.',
     keywords: 'Skills, Certifications, AWS Certified, Azure, Kubernetes, Experience, Resume, Cloud Certifications',
   },
   studio: {
@@ -130,7 +130,7 @@ export const SEO_CONFIG = {
   },
   blog: {
     title: 'Blog & Articles',
-    description: 'Thoughts, tutorials, and behind-the-scenes notes from recent builds. Technical writing on cloud, DevOps, and software engineering.',
+    description: 'Notes on things that broke while building cloud, automation and homelab projects, and how I fixed them.',
     keywords: 'Blog, Articles, Tutorials, Technical Writing, DevOps Blog, Cloud Computing Articles',
     canonicalPath: '/blog',
   },
