@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { getSupabase } from '../lib/supabase';
 import PageHeader from '../components/ui/PageHeader';
 import TagFilter from '../components/ui/TagFilter';
+import { Row, RowList } from '../components/ui/Row';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { cn } from '../lib/utils';
 import type { Database } from '../types/database.types';
@@ -49,6 +50,7 @@ export default function Toolbox() {
     const [query, setQuery] = useState('');
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
     const [activeCat, setActiveCat] = useState<string | null>(null);
+    const [showTags, setShowTags] = useState(false);
 
     useEffect(() => {
         (async () => {
@@ -140,7 +142,14 @@ export default function Toolbox() {
                         className="w-full border-b border-line bg-transparent py-2 font-mono text-xs text-fg placeholder-faint focus:border-signal focus:outline-none sm:w-72"
                     />
                 </div>
-                <TagFilter tags={allTags} selected={selectedTags} onToggle={toggleTag} onClear={() => setSelectedTags([])} />
+                {allTags.length > 0 && (
+                    <button type="button" onClick={() => setShowTags((v) => !v)} className="label hover:text-fg" aria-expanded={showTags}>
+                        {showTags ? 'Hide tags' : `Filter by tag${selectedTags.length ? ` (${selectedTags.length})` : ''}`}
+                    </button>
+                )}
+                {showTags && (
+                    <TagFilter tags={allTags} selected={selectedTags} onToggle={toggleTag} onClear={() => setSelectedTags([])} />
+                )}
             </div>
 
             {loading && <p className="label mt-12 animate-pulse">Loading…</p>}
@@ -173,39 +182,21 @@ export default function Toolbox() {
                     <div className="min-w-0 space-y-12 md:col-span-9">
                         {groups.map((g) => (
                             <section key={g.id} id={g.id} className="scroll-mt-24">
-                                <h2 className="label border-b border-line pb-3">
+                                <h2 className="label mb-1 pb-3">
                                     {g.name} <span className="ml-2 text-faint">{g.rows.length}</span>
                                 </h2>
-                                <ul>
+                                <RowList>
                                     {g.rows.map((r) => (
-                                        <li key={r.id} className="border-b border-line">
-                                            <a
-                                                href={r.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="sweep group grid gap-x-6 gap-y-1 py-4 pl-1 pr-2 sm:grid-cols-[11rem_minmax(0,1fr)_auto]"
-                                            >
-                                                <span className="font-display text-lg font-bold leading-tight text-fg group-hover:text-signal">
-                                                    {r.title} <span aria-hidden>↗</span>
-                                                </span>
-                                                <span className="min-w-0">
-                                                    {r.description && (
-                                                        <span className="block text-sm leading-relaxed text-dim">{r.description}</span>
-                                                    )}
-                                                    {r.tags && r.tags.length > 0 && (
-                                                        <span className="mt-1.5 block font-mono text-xs text-faint">
-                                                            {r.tags.join(' · ')}
-                                                        </span>
-                                                    )}
-                                                </span>
-                                                <span className="font-mono text-xs text-faint sm:text-right">
-                                                    {KIND_LABELS[r.kind] ?? r.kind}
-                                                    <span className="block">{hostname(r.url)}</span>
-                                                </span>
-                                            </a>
-                                        </li>
+                                        <Row
+                                            key={r.id}
+                                            title={<>{r.title} <span aria-hidden>↗</span></>}
+                                            description={r.description}
+                                            meta={r.tags && r.tags.length > 0 ? r.tags.join(' · ') : undefined}
+                                            trail={<>{KIND_LABELS[r.kind] ?? r.kind}<span className="block">{hostname(r.url)}</span></>}
+                                            href={r.url}
+                                        />
                                     ))}
-                                </ul>
+                                </RowList>
                             </section>
                         ))}
                     </div>

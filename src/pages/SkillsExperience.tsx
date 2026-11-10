@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase';
 import Modal from '../components/ui/Modal';
 import PageHeader from '../components/ui/PageHeader';
 import Section from '../components/ui/Section';
+import { Row, RowList, ListGroup } from '../components/ui/Row';
 import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
 import { probeImage, probeImages, reservedImageStyle, type ImageSize } from '../lib/imageProbe';
 
@@ -160,55 +161,6 @@ const educationTimeline = [
   },
 ];
 
-// "Feb 2026 – Apr 2026 · Cairo, Egypt" -> ["Feb 2026 – Apr 2026", "Cairo, Egypt"]
-function splitPeriod(period: string) {
-  const [dates, place] = period.split(' · ');
-  return { dates, place };
-}
-
-function TimelineRow({ period, title, org, description }: { period: string; title: string; org: string; description: string }) {
-  const { dates, place } = splitPeriod(period);
-  return (
-    <li data-reveal className="grid gap-2 border-b border-line py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8">
-      <div className="font-mono text-xs leading-relaxed text-dim">
-        <p>{dates}</p>
-        {place && <p className="text-faint">{place}</p>}
-      </div>
-      <div>
-        <h3 className="text-lg font-semibold text-fg">
-          {title} <span className="font-normal text-dim">· {org}</span>
-        </h3>
-        <p className="mt-1.5 max-w-2xl leading-relaxed text-dim">{description}</p>
-      </div>
-    </li>
-  );
-}
-
-function EmployerRow({ employer }: { employer: Employer }) {
-  return (
-    <li data-reveal className="grid gap-2 border-b border-line py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8">
-      <div className="font-mono text-xs leading-relaxed text-dim">
-        <p>{employer.period}</p>
-        <p className="text-faint">{employer.place}</p>
-      </div>
-      <div>
-        <h3 className="text-lg font-semibold text-fg">{employer.company}</h3>
-        <ul className="mt-2 space-y-3">
-          {employer.roles.map((role) => (
-            <li key={role.title}>
-              <p className="text-fg">
-                {role.title}
-                {role.period && <span className="font-mono text-xs text-faint"> · {role.period}</span>}
-              </p>
-              <p className="mt-0.5 max-w-2xl leading-relaxed text-dim">{role.description}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </li>
-  );
-}
-
 // Credential artwork, or an issuer monogram when the image is missing or broken.
 function CredentialArt({ src, issuer }: { src: string | null; issuer: string | null }) {
   const [failed, setFailed] = useState(false);
@@ -317,20 +269,42 @@ const SkillsExperience = () => {
       </PageHeader>
 
       <Section index="01" label="Work">
-        <ol className="border-t border-line">
+        <RowList>
           {work.map((employer) => (
-            <EmployerRow key={employer.company} employer={employer} />
+            <Row
+              key={employer.company}
+              lead={
+                <>
+                  {employer.period}
+                  <br />
+                  <span className="text-faint/70">{employer.place}</span>
+                </>
+              }
+              title={employer.company}
+            >
+              <span className="mt-2 block space-y-3">
+                {employer.roles.map((role) => (
+                  <span key={role.title} className="block">
+                    <span className="block text-fg">
+                      {role.title}
+                      {role.period && <span className="font-mono text-xs text-faint"> · {role.period}</span>}
+                    </span>
+                    <span className="mt-0.5 block max-w-2xl leading-relaxed text-dim">{role.description}</span>
+                  </span>
+                ))}
+              </span>
+            </Row>
           ))}
-        </ol>
+        </RowList>
       </Section>
 
       <Section index="02" label="Certifications">
         {error && <p className="border border-red-500/40 p-4 text-sm text-red-300">{error}</p>}
 
         {loading && (
-          <div aria-hidden className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-28 animate-pulse border-b border-r border-line" />
+          <div aria-hidden className="border-t border-line">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-24 animate-pulse border-b border-line" />
             ))}
           </div>
         )}
@@ -338,83 +312,86 @@ const SkillsExperience = () => {
         {!loading && !error && certs.length + badges.length === 0 && <p className="text-dim">No certifications published yet.</p>}
 
         {!loading && badges.length > 0 && (
-          <div>
-            <h3 className="label mb-3">
-              Badges <span className="ml-2 text-faint">{badges.length}</span>
-            </h3>
-            <ul className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+          <ListGroup label="Badges" count={badges.length}>
+            <RowList columns={2}>
               {badges.map((badge) => (
-                <li key={`b-${badge.id}`} data-reveal className="border-b border-r border-line">
-                  <a
-                    href={badge.verify_url || undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="sweep group flex h-full min-h-[7rem] items-center gap-4 p-4"
-                  >
-                    <CredentialArt src={badge.image_url} issuer={badge.name} />
-                    <span className="min-w-0">
-                      <span className="block font-medium leading-snug text-fg group-hover:text-signal">{badge.name}</span>
-                      <span className="mt-1 block font-mono text-xs text-dim">{badge.verify_url ? 'Verify ↗' : 'Badge'}</span>
-                    </span>
-                  </a>
-                </li>
+                <Row
+                  key={`b-${badge.id}`}
+                  lead={<CredentialArt src={badge.image_url} issuer={badge.name} />}
+                  leadWidth="art"
+                  compact
+                  title={badge.name}
+                  trail={badge.verify_url ? 'Verify ↗' : null}
+                  href={badge.verify_url || undefined}
+                  className="items-center"
+                />
               ))}
-            </ul>
-          </div>
+            </RowList>
+          </ListGroup>
         )}
 
         {!loading && certs.length > 0 && (
           <div className={badges.length > 0 ? 'mt-10' : undefined}>
-            <h3 className="label mb-3">
-              Certificates <span className="ml-2 text-faint">{certs.length}</span>
-            </h3>
-            <ul className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
-              {certs.map((cert) => (
-                <li key={`c-${cert.id}`} data-reveal className="border-b border-r border-line">
-                  <button
-                    type="button"
+            <ListGroup label="Certificates" count={certs.length}>
+              <RowList columns={2}>
+                {certs.map((cert) => (
+                  <Row
+                    key={`c-${cert.id}`}
+                    lead={<CredentialArt src={cert.badge_url} issuer={cert.issuer} />}
+                    leadWidth="art"
+                    compact
+                    title={cert.name}
+                    meta={[cert.issuer || 'Certification', cert.issue_date && formatDate(cert.issue_date)].filter(Boolean).join(' · ')}
                     onClick={() => handleCertClick(cert)}
-                    className="sweep group flex h-full min-h-[7rem] w-full items-center gap-4 p-4 text-left"
-                  >
-                    <CredentialArt src={cert.badge_url} issuer={cert.issuer} />
-                    <span className="min-w-0">
-                      <span className="block font-medium leading-snug text-fg group-hover:text-signal">{cert.name}</span>
-                      <span className="mt-1 block font-mono text-xs text-dim">
-                        {cert.issuer || 'Certification'}
-                        {cert.issue_date && <> · {formatDate(cert.issue_date)}</>}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+                    className="items-center"
+                  />
+                ))}
+              </RowList>
+            </ListGroup>
           </div>
         )}
       </Section>
 
       <Section index="03" label="Education">
-        <ol className="border-t border-line">
-          {educationTimeline.map((item) => (
-            <TimelineRow
-              key={`${item.school}-${item.program}`}
-              period={item.period}
-              title={item.program}
-              org={item.school}
-              description={item.description}
-            />
-          ))}
-        </ol>
+        <RowList>
+          {educationTimeline.map((item) => {
+            const [dates, place] = item.period.split(' · ');
+            return (
+              <Row
+                key={`${item.school}-${item.program}`}
+                lead={
+                  <>
+                    {dates}
+                    {place && (
+                      <>
+                        <br />
+                        <span className="text-faint/70">{place}</span>
+                      </>
+                    )}
+                  </>
+                }
+                title={item.program}
+                description={item.description}
+                meta={item.school}
+              />
+            );
+          })}
+        </RowList>
       </Section>
 
       <Section index="04" label="Skills">
-        <dl className="border-t border-line">
+        <RowList>
           {skillGroups.map((group) => (
-            <div key={group.title} data-reveal className="grid gap-1 border-b border-line py-3.5 sm:grid-cols-[12rem_1fr] sm:gap-6">
-              <dt className="font-medium text-fg">{group.title}</dt>
-              <dd className="text-dim">{group.items.join(', ')}</dd>
-            </div>
+            <Row
+              key={group.title}
+              lead={group.title}
+              leadTone="strong"
+              leadWidth="lg"
+              description={group.items.join(', ')}
+              className="py-4"
+            />
           ))}
-        </dl>
+        </RowList>
       </Section>
 
       {selectedCert && (

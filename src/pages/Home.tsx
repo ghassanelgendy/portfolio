@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PowerFeed from "../components/ui/PowerFeed";
 import Section from "../components/ui/Section";
+import { Row, RowList } from "../components/ui/Row";
 import { useDocumentMeta, SEO_CONFIG } from "../hooks/useDocumentMeta";
 import { fetchSettings, type Settings } from "../services/settings";
 import { getSupabase } from "../lib/supabase";
@@ -151,35 +152,26 @@ export default function Home() {
       </Section>
 
       <Section index="02" label="Stack">
-        <dl className="border-t border-line">
+        <RowList>
           {STACK.map((group) => (
-            <div key={group.area} data-reveal className="grid gap-1 border-b border-line py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
-              <dt className="font-medium text-fg">{group.area}</dt>
-              <dd className="text-dim">{group.items.join(", ")}</dd>
-            </div>
+            <Row
+              key={group.area}
+              lead={group.area}
+              leadTone="strong"
+              leadWidth="lg"
+              description={group.items.join(", ")}
+              className="py-4"
+            />
           ))}
-        </dl>
+        </RowList>
       </Section>
 
       <Section index="03" label="Index">
-        <nav className="border-t border-line">
+        <RowList>
           {INDEX.map((item) => (
-            <div key={item.to} data-reveal className="border-b border-line">
-              <Link
-                to={item.to}
-                className="sweep group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-6 py-6 pr-2 sm:grid-cols-[18rem_minmax(0,1fr)_auto]"
-              >
-                <span className="font-display text-2xl font-bold tracking-tight text-fg transition-[color,padding] duration-300 group-hover:pl-3 group-hover:text-signal sm:text-4xl">
-                  {item.title}
-                </span>
-                <span className="hidden text-sm text-dim sm:block">{item.note}</span>
-                <span aria-hidden className="text-xl text-faint transition-transform group-hover:translate-x-1 group-hover:text-signal">
-                  →
-                </span>
-              </Link>
-            </div>
+            <Row key={item.to} title={item.title} description={item.note} trail="→" to={item.to} />
           ))}
-        </nav>
+        </RowList>
       </Section>
     </div>
   );

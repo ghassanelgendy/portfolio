@@ -4,6 +4,7 @@ import MarkdownContent from '../components/ui/MarkdownContent';
 import Modal from '../components/ui/Modal';
 import PageHeader from '../components/ui/PageHeader';
 import TagFilter from '../components/ui/TagFilter';
+import { Row, RowList } from '../components/ui/Row';
 import { cn } from '../lib/utils';
 import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
 import { probeImage, probeImages, reservedImageStyle, type ImageSize } from '../lib/imageProbe';
@@ -189,22 +190,21 @@ export default function Projects() {
 
             {!loading && !error && filteredProjects.length > 0 && (
                 <div>
-                    <div className="label hidden grid-cols-[3rem_minmax(0,1fr)_15rem_5rem] gap-6 border-b border-line pb-3 md:grid">
-                        <span>No.</span>
-                        <span>Project</span>
-                        <span>Stack</span>
-                        <span className="text-right">Links</span>
-                    </div>
-                    <ol>
+                    <RowList>
                         {filteredProjects.map((project, i) => (
-                            <ProjectRow
+                            <Row
                                 key={project.id}
-                                index={i + 1}
-                                project={project}
+                                lead={String(i + 1).padStart(2, '0')}
+                                leadWidth="sm"
+                                title={project.title}
+                                description={project.summary}
+                                clampDescription
+                                meta={(project.tags || []).join(' · ')}
+                                trail={[project.demo_url && 'demo', project.code_url && 'code'].filter(Boolean).join(' · ') || null}
                                 onClick={() => openModal(project)}
                             />
                         ))}
-                    </ol>
+                    </RowList>
                 </div>
             )}
 
@@ -221,36 +221,6 @@ export default function Projects() {
                 />
             )}
         </div>
-    );
-}
-
-function ProjectRow({ project, index, onClick }: { project: Project; index: number; onClick: () => void }) {
-    return (
-        <li data-reveal className="border-b border-line">
-            <button
-                type="button"
-                onClick={onClick}
-                className="sweep group grid w-full grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 py-6 text-left md:grid-cols-[3rem_minmax(0,1fr)_15rem_5rem] md:gap-x-6"
-            >
-                <span className="pl-1 font-mono text-sm text-faint transition-colors group-hover:text-signal">{String(index).padStart(2, '0')}</span>
-                <span>
-                    <span className="font-display block text-xl font-bold tracking-tight text-fg transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:text-signal sm:text-2xl">
-                        {project.title}
-                    </span>
-                    {project.summary && (
-                        <span className="mt-2 block max-w-xl text-dim line-clamp-2">{project.summary}</span>
-                    )}
-                </span>
-                <span className="col-start-2 font-mono text-xs leading-relaxed text-dim md:col-start-auto md:pt-1.5">
-                    {(project.tags || []).join(' · ')}
-                </span>
-                <span className="col-start-2 flex gap-3 font-mono text-xs text-faint md:col-start-auto md:justify-end md:pt-1.5">
-                    {project.demo_url && <span>demo</span>}
-                    {project.code_url && <span>code</span>}
-                    {!project.demo_url && !project.code_url && <span>—</span>}
-                </span>
-            </button>
-        </li>
     );
 }
 

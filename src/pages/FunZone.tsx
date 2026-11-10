@@ -1,8 +1,9 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { getSupabase } from '../lib/supabase';
 import PageHeader from '../components/ui/PageHeader';
 import TagFilter from '../components/ui/TagFilter';
+import { Row, RowList, ListGroup } from '../components/ui/Row';
 import { cn } from '../lib/utils';
 import { useDocumentMeta, SEO_CONFIG } from '../hooks/useDocumentMeta';
 
@@ -30,7 +31,6 @@ const monthLabel = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', y
 
 export default function FunZone() {
     useDocumentMeta(SEO_CONFIG.blog);
-    const navigate = useNavigate();
     const [params, setParams] = useSearchParams();
     const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
     const [loading, setLoading] = useState(true);
@@ -203,20 +203,31 @@ export default function FunZone() {
                             )}
                         </div>
                     ) : (
-                        sections.map((section) => (
-                            <div key={section.label || 'list'}>
-                                {section.label && (
-                                    <h2 className="label border-b border-line pb-3">
-                                        {section.label} <span className="ml-2 text-faint">{section.posts.length}</span>
-                                    </h2>
-                                )}
-                                <ol className={cn(!section.label && 'border-t border-line')}>
+                        sections.map((section) => {
+                            const list = (
+                                <RowList>
                                     {section.posts.map((post) => (
-                                        <BlogRow key={post.id} post={post} onClick={() => navigate(`/blog/${post.slug}`)} />
+                                        <Row
+                                            key={post.id}
+                                            lead={postDate(post).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                                            title={post.title}
+                                            description={post.summary}
+                                            clampDescription
+                                            meta={[post.category, ...(post.tags || []).slice(0, 3)].filter(Boolean).join(' · ')}
+                                            trail={getReadingTime(post.content_md)}
+                                            to={`/blog/${post.slug}`}
+                                        />
                                     ))}
-                                </ol>
-                            </div>
-                        ))
+                                </RowList>
+                            );
+                            return section.label ? (
+                                <ListGroup key={section.label} label={section.label} count={section.posts.length}>
+                                    {list}
+                                </ListGroup>
+                            ) : (
+                                <div key="list">{list}</div>
+                            );
+                        })
                     )}
                 </section>
             )}
@@ -230,32 +241,4 @@ function getReadingTime(content: string | null): string {
     const wordsPerMinute = 200;
     const words = content.trim().split(/\s+/).length;
     return `${Math.ceil(words / wordsPerMinute)} min`;
-}
-
-function BlogRow({ post, onClick }: { post: BlogPost; onClick: () => void }) {
-    const meta = [post.category, ...(post.tags || []).slice(0, 3)].filter(Boolean).join(' · ');
-    return (
-        <li data-reveal className="border-b border-line">
-            <a
-                href={`/blog/${post.slug}`}
-                onClick={(e) => {
-                    e.preventDefault();
-                    onClick();
-                }}
-                className="sweep group grid gap-x-8 gap-y-2 py-6 pl-1 pr-2 sm:grid-cols-[8rem_minmax(0,1fr)_5rem]"
-            >
-                <span className="font-mono text-xs text-faint sm:pt-2">
-                    {postDate(post).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
-                </span>
-                <span>
-                    <span className="font-display block text-xl font-bold leading-tight tracking-tight text-fg transition-colors group-hover:text-signal sm:text-2xl">
-                        {post.title}
-                    </span>
-                    {post.summary && <span className="mt-2 block max-w-2xl leading-relaxed text-dim line-clamp-2">{post.summary}</span>}
-                    {meta && <span className="mt-3 block font-mono text-xs text-faint">{meta}</span>}
-                </span>
-                <span className="hidden font-mono text-xs text-faint sm:block sm:pt-2 sm:text-right">{getReadingTime(post.content_md)}</span>
-            </a>
-        </li>
-    );
 }
