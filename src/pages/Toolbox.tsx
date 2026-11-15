@@ -6,6 +6,7 @@ import { Row, RowList } from '../components/ui/Row';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { cn } from '../lib/utils';
 import type { Database } from '../types/database.types';
+import { STATIC_RESOURCES } from '../data/staticResources';
 
 type ResourceRow = Database['public']['Tables']['resources']['Row'];
 
@@ -47,8 +48,8 @@ export default function Toolbox() {
         canonicalPath: '/toolbox',
     });
 
-    const [items, setItems] = useState<ResourceRow[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [items, setItems] = useState<ResourceRow[]>(STATIC_RESOURCES);
+    const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [query, setQuery] = useState('');
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -64,13 +65,18 @@ export default function Toolbox() {
                     .eq('status', 'published')
                     .order('title', { ascending: true });
                 if (error) {
-                    // Table not created yet: show the empty state instead of an error
+                    // Table not created yet: show static fallback instead of an error
                     if (/schema cache|does not exist|relation/i.test(error.message)) return;
                     throw error;
                 }
-                setItems((data || []) as ResourceRow[]);
+                const merged = new Map<string, ResourceRow>();
+                STATIC_RESOURCES.forEach((r) => merged.set(r.url, r));
+                ((data || []) as ResourceRow[]).forEach((r) => merged.set(r.url, r));
+                setItems(Array.from(merged.values()));
             } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to load the toolbox');
+                if (STATIC_RESOURCES.length === 0) {
+                    setError(err instanceof Error ? err.message : 'Failed to load the toolbox');
+                }
             } finally {
                 setLoading(false);
             }
