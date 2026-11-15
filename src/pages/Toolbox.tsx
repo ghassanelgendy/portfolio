@@ -16,6 +16,7 @@ const CATEGORY_ORDER = [
     'MCP servers',
     'Automation',
     'Cloud & DevOps',
+    'Cybersecurity',
     'Networking & access',
     'Self-hosted apps',
     'Smart home & IoT',

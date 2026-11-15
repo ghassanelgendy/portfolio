@@ -1,0 +1,43 @@
+-- Migration: Add AI inference providers, agent skills, and Edux Red Team cybersecurity tools to Toolbox
+-- Description: Curated tools and skills for AI engineering, frontend taste, and offensive cybersecurity. Idempotent.
+
+INSERT INTO resources (title, url, description, kind, category, tags, status) VALUES
+  ('Bynara AI', 'https://bynara.ai', 'Unified AI platform and API gateway providing programmatic multi-model LLM access and orchestration.', 'tool', 'AI & agents', ARRAY['AI', 'LLM', 'API', 'Orchestration'], 'published'),
+  ('GroqCloud', 'https://console.groq.com', 'Ultra-fast AI inference platform powered by custom LPU hardware for instant token generation on open models.', 'tool', 'AI & agents', ARRAY['AI', 'Inference', 'LPU', 'Fast'], 'published'),
+  ('Articul8 AI', 'https://api-docs.app.articul8.ai', 'Enterprise-grade generative AI full-stack software platform and API suite for secure enterprise workflows.', 'tool', 'AI & agents', ARRAY['AI', 'Enterprise', 'LLM', 'API'], 'published'),
+  ('Dahl Inference', 'https://inference.dahl.global', 'High-speed cloud AI inference service offering OpenAI-compatible endpoints for open model weights.', 'tool', 'AI & agents', ARRAY['AI', 'Inference', 'API'], 'published'),
+  ('Free-LLM', 'https://github.com/nejib1/Free-LLM', 'Curated repository of free LLM inference APIs, reverse proxies, and integration wrappers.', 'repo', 'AI & agents', ARRAY['AI', 'LLM', 'Free', 'Open Source'], 'published'),
+  ('Taste Skill', 'https://github.com/Leonxlnx/taste-skill', 'The anti-slop frontend design skill for coding agents, enforcing curated typography, art direction, and palettes.', 'repo', 'Agent skills', ARRAY['Skills', 'Design', 'Frontend', 'Anti-Slop'], 'published'),
+  ('UI-UX-PRO MAX', 'https://github.com/ui-ux-pro-max', 'Comprehensive agent design intelligence system for crafting award-winning, production-grade interfaces.', 'tool', 'Agent skills', ARRAY['Skills', 'UI/UX', 'Design', 'Frontend'], 'published'),
+  ('Clone-Website Skill', 'https://terminalskills.io/skills/clone-website', 'Specialized terminal skill for reverse-engineering and cleanly replicating website designs for agents.', 'tool', 'Agent skills', ARRAY['Skills', 'Scraping', 'CLI', 'Web'], 'published'),
+  ('Nmap', 'https://nmap.org', 'The network mapper for host discovery, port scanning, OS detection, and NSE automated vulnerability checks.', 'tool', 'Cybersecurity', ARRAY['Security', 'Scanning', 'Recon', 'Network'], 'published'),
+  ('Burp Suite', 'https://portswigger.net/burp', 'The premier web application penetration testing framework with proxy, Repeater, and Intruder fuzzing.', 'tool', 'Cybersecurity', ARRAY['Security', 'Web', 'Pentest', 'Proxy'], 'published'),
+  ('Metasploit Framework', 'https://www.metasploit.com', 'Modular penetration testing platform containing thousands of exploits, payloads, and Meterpreter post-exploitation.', 'tool', 'Cybersecurity', ARRAY['Security', 'Exploitation', 'Red Team'], 'published'),
+  ('Wireshark', 'https://www.wireshark.org', 'Leading graphical network protocol analyzer for deep packet inspection and traffic flow analysis.', 'tool', 'Cybersecurity', ARRAY['Security', 'Networking', 'PCAP', 'Analysis'], 'published'),
+  ('Hashcat', 'https://hashcat.net', 'World''s fastest GPU-based password recovery and hash cracking utility supporting 400+ hash modes.', 'tool', 'Cybersecurity', ARRAY['Security', 'Cracking', 'Cryptography', 'Hashes'], 'published'),
+  ('John the Ripper', 'https://www.openwall.com/john/', 'Versatile offline password cracker supporting custom mangling rules and format extractors (ssh2john, zip2john).', 'tool', 'Cybersecurity', ARRAY['Security', 'Cracking', 'Passwords'], 'published'),
+  ('Hydra', 'https://github.com/vanhauser-thc/thc-hydra', 'High-speed parallel network login brute-forcer supporting 50+ protocols (SSH, FTP, RDP, SMB, HTTP).', 'tool', 'Cybersecurity', ARRAY['Security', 'BruteForce', 'Authentication'], 'published'),
+  ('Responder', 'https://github.com/lgandx/Responder', 'LLMNR, NBT-NS, and mDNS poisoner and rogue authentication server for capturing NetNTLM hashes.', 'tool', 'Cybersecurity', ARRAY['Security', 'Network', 'ActiveDirectory', 'MITM'], 'published'),
+  ('BloodHound', 'https://github.com/BloodHoundAD/BloodHound', 'Graph-based visualization tool for mapping Active Directory attack paths and uncovering hidden privilege relationships.', 'tool', 'Cybersecurity', ARRAY['Security', 'ActiveDirectory', 'Graph', 'RedTeam'], 'published'),
+  ('Mimikatz', 'https://github.com/gentilkiwi/mimikatz', 'C-based Windows post-exploitation tool for dumping plaintext passwords, NTLM hashes, and Kerberos tickets from LSASS.', 'tool', 'Cybersecurity', ARRAY['Security', 'Windows', 'Credentials', 'LSASS'], 'published'),
+  ('Impacket', 'https://github.com/fortra/impacket', 'Python library for working with network protocols, featuring psexec, wmiexec, smbexec, and secretsdump.', 'repo', 'Cybersecurity', ARRAY['Security', 'Python', 'ActiveDirectory', 'LateralMovement'], 'published'),
+  ('NetExec / CrackMapExec', 'https://github.com/Pennyw0rth/NetExec', 'The Swiss Army knife for pentesting Active Directory networks, automating credential validation and lateral movement.', 'tool', 'Cybersecurity', ARRAY['Security', 'ActiveDirectory', 'Automation', 'LateralMovement'], 'published'),
+  ('Evil-WinRM', 'https://github.com/Hackplayers/evil-winrm', 'Ultimate Windows Remote Management shell for pentesters with Pass-the-Hash support and in-memory execution.', 'tool', 'Cybersecurity', ARRAY['Security', 'WinRM', 'Windows', 'Shell'], 'published'),
+  ('Chisel', 'https://github.com/jpillora/chisel', 'High-speed TCP/UDP tunnel transported over HTTP and secured via SSH for pivoting into internal subnets.', 'tool', 'Cybersecurity', ARRAY['Security', 'Networking', 'Tunneling', 'Pivoting'], 'published'),
+  ('Proxychains', 'https://github.com/haad/proxychains', 'Dynamic UNIX proxy wrapper forcing CLI tools to route connections through chained SOCKS/Tor proxies.', 'tool', 'Cybersecurity', ARRAY['Security', 'Networking', 'Proxy', 'Anonymity'], 'published'),
+  ('SQLmap', 'https://sqlmap.org', 'Automatic SQL injection and database takeover tool for detecting and exploiting database vulnerabilities.', 'tool', 'Cybersecurity', ARRAY['Security', 'Web', 'SQLi', 'Database'], 'published'),
+  ('Ffuf', 'https://github.com/ffuf/ffuf', 'Blazing-fast web fuzzer written in Go for discovering endpoints, parameters, and virtual hosts.', 'tool', 'Cybersecurity', ARRAY['Security', 'Web', 'Fuzzing', 'Go'], 'published'),
+  ('WinPEAS & LinPEAS', 'https://github.com/peass-ng/PEASS-ng', 'Automated privilege escalation scripts that thoroughly audit Windows and Linux configurations for local roots.', 'repo', 'Cybersecurity', ARRAY['Security', 'PrivEsc', 'Windows', 'Linux'], 'published'),
+  ('GoPhish', 'https://getgophish.com', 'Open-source enterprise phishing framework designed for security testing and training simulations.', 'tool', 'Cybersecurity', ARRAY['Security', 'SocialEngineering', 'Phishing'], 'published'),
+  ('Evilginx', 'https://github.com/kgretzky/evilginx2', 'Man-in-the-middle reverse proxy phishing framework capable of bypassing 2-factor authentication.', 'tool', 'Cybersecurity', ARRAY['Security', 'SocialEngineering', 'Phishing', '2FA'], 'published'),
+  ('Social-Engineer Toolkit (SET)', 'https://github.com/trustedsec/social-engineer-toolkit', 'Red team framework focused on human-targeted attack vectors, credential harvesting, and media generation.', 'tool', 'Cybersecurity', ARRAY['Security', 'SocialEngineering', 'Payloads'], 'published'),
+  ('Scapy', 'https://scapy.net', 'Interactive Python packet crafting and sniffing library for forging, decoding, and analyzing network traffic.', 'tool', 'Cybersecurity', ARRAY['Security', 'Python', 'Networking', 'Packets'], 'published'),
+  ('Tor Browser', 'https://www.torproject.org', 'Privacy-focused browser routing traffic through the multi-hop encrypted Tor onion network.', 'tool', 'Cybersecurity', ARRAY['Security', 'Privacy', 'Tor', 'Anonymity'], 'published'),
+  ('Tails OS', 'https://tails.net', 'Amnesic live Linux operating system running from RAM, routing all connections through Tor.', 'tool', 'Cybersecurity', ARRAY['Security', 'OS', 'Privacy', 'Anonymity'], 'published'),
+  ('CyberChef', 'https://gchq.github.io/CyberChef', 'The Swiss Army knife of encryption, encoding, decompression, and cryptographic data transformation.', 'tool', 'Cybersecurity', ARRAY['Security', 'Cryptography', 'Encoding', 'Analysis'], 'published')
+ON CONFLICT (url) DO UPDATE SET
+  title = EXCLUDED.title,
+  description = EXCLUDED.description,
+  category = EXCLUDED.category,
+  tags = EXCLUDED.tags,
+  status = EXCLUDED.status;
