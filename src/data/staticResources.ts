@@ -844,5 +844,202 @@ export const STATIC_RESOURCES: ResourceRow[] = [
       "status": "published",
       "created_at": "2026-11-15T00:00:00Z",
       "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-cloudflare-security-audit",
+      "title": "Cloudflare Security Audit",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "description": "Multi-phase agent skill and adversarial vulnerability discovery harness for deep automated codebase security auditing.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "Agent Skills",
+          "Audit",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-16T00:00:00Z",
+      "updated_at": "2026-11-16T00:00:00Z"
+  },
+  {
+      "id": "res-trivy",
+      "title": "Trivy",
+      "url": "https://github.com/aquasecurity/trivy",
+      "description": "Comprehensive security scanner for containers, Kubernetes, code repositories, cloud infrastructure, and SBOM packages.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "Containers",
+          "Kubernetes",
+          "Vulnerabilities",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-16T00:00:00Z",
+      "updated_at": "2026-11-16T00:00:00Z"
+  },
+  {
+      "id": "res-nuclei",
+      "title": "Nuclei",
+      "url": "https://github.com/projectdiscovery/nuclei",
+      "description": "Fast and customizable vulnerability scanner based on community YAML DSL templates covering web, network, and cloud vectors.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "Vulnerability Scanner",
+          "Automation",
+          "Recon",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-16T00:00:00Z",
+      "updated_at": "2026-11-16T00:00:00Z"
+  },
+  {
+      "id": "res-trufflehog",
+      "title": "TruffleHog",
+      "url": "https://github.com/trufflesecurity/trufflehog",
+      "description": "High-performance secret scanner detecting leaked credentials, private keys, and API tokens across git histories and filesystems.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "Secrets",
+          "Git",
+          "Audit",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-16T00:00:00Z",
+      "updated_at": "2026-11-16T00:00:00Z"
+  },
+  {
+      "id": "res-nvidia-skillspector",
+      "title": "NVIDIA SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "description": "Specialized security scanner for AI agent skills and MCP configurations, flagging prompt injection, exfiltration, and supply-chain risks.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "AI",
+          "Agent Skills",
+          "MCP",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-16T00:00:00Z",
+      "updated_at": "2026-11-16T00:00:00Z"
+  },
+  {
+      "id": "res-semgrep",
+      "title": "Semgrep",
+      "url": "https://github.com/semgrep/semgrep",
+      "description": "Fast, lightweight open-source static analysis engine for detecting bugs, enforcing security invariants, and writing custom SAST rules.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "Static Analysis",
+          "Code Review",
+          "SAST",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-16T00:00:00Z",
+      "updated_at": "2026-11-16T00:00:00Z"
+  },
+  {
+      "id": "res-openai-codex-security",
+      "title": "OpenAI Codex Security",
+      "url": "https://github.com/openai/codex-security",
+      "description": "Threat modeling, local sandbox validation, and automated patch generation engine designed to audit code repositories.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "AI",
+          "Code Review",
+          "Threat Modeling",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-16T00:00:00Z",
+      "updated_at": "2026-11-16T00:00:00Z"
+  },
+  {
+      "id": "res-clamav",
+      "title": "ClamAV",
+      "url": "https://github.com/Cisco-Talos/clamav",
+      "description": "Open-source antivirus engine for detecting trojans, viruses, malware, and malicious payloads across servers and mail systems.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "Antivirus",
+          "Malware",
+          "Open Source",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-16T00:00:00Z",
+      "updated_at": "2026-11-16T00:00:00Z"
+  },
+  {
+      "id": "res-claude-code-security-review",
+      "title": "Claude Code Security Review",
+      "url": "https://github.com/anthropics/claude-code",
+      "description": "Semantic code security review and automated PR vulnerability gating engine integrated into Anthropic's agentic CLI.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "AI",
+          "Code Review",
+          "Claude",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-16T00:00:00Z",
+      "updated_at": "2026-11-16T00:00:00Z"
+  },
+  {
+      "id": "res-bla-blind-llm-agents",
+      "title": "BLA (Blind LLM Agents)",
+      "url": "https://github.com/qybaihe/bla",
+      "description": "Blue defense shield and MCP server shielding binaries, web bundles, and model weights against automated reverse-engineering agents.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "AI",
+          "MCP",
+          "Defense",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-16T00:00:00Z",
+      "updated_at": "2026-11-16T00:00:00Z"
+  },
+  {
+      "id": "res-microsoft-pyrit",
+      "title": "Microsoft PyRIT",
+      "url": "https://github.com/Azure/PyRIT",
+      "description": "Python Risk Identification Tool for GenAI, Microsoft's framework for automated red teaming and risk evaluation of language models.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "AI",
+          "Red Team",
+          "Risk Assessment",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-16T00:00:00Z",
+      "updated_at": "2026-11-16T00:00:00Z"
   }
 ];

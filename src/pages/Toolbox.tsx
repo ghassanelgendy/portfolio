@@ -190,7 +190,7 @@ export default function Toolbox() {
                                 : 'text-dim hover:text-signal'
                         )}
                     >
-                        <span>🎯 Want to try ({wantToTryCount})</span>
+                        <span>Want to try ({wantToTryCount})</span>
                     </button>
                 </div>
 
