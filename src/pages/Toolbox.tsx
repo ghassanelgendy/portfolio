@@ -160,10 +160,10 @@ export default function Toolbox() {
                         type="button"
                         onClick={() => setStatusFilter('all')}
                         className={cn(
-                            'px-3 py-1 font-mono text-xs transition-colors',
+                            'border px-3 py-1 font-mono text-xs transition-colors',
                             statusFilter === 'all'
-                                ? 'bg-fg text-bg font-semibold'
-                                : 'text-dim hover:text-fg'
+                                ? 'border-fg bg-fg text-canvas font-semibold'
+                                : 'border-line text-dim hover:border-dim hover:text-fg'
                         )}
                     >
                         All ({items.length})
@@ -172,10 +172,10 @@ export default function Toolbox() {
                         type="button"
                         onClick={() => setStatusFilter('in-use')}
                         className={cn(
-                            'px-3 py-1 font-mono text-xs transition-colors',
+                            'border px-3 py-1 font-mono text-xs transition-colors',
                             statusFilter === 'in-use'
-                                ? 'bg-fg text-bg font-semibold'
-                                : 'text-dim hover:text-fg'
+                                ? 'border-fg bg-fg text-canvas font-semibold'
+                                : 'border-line text-dim hover:border-dim hover:text-fg'
                         )}
                     >
                         Active stack ({inUseCount})
@@ -184,10 +184,10 @@ export default function Toolbox() {
                         type="button"
                         onClick={() => setStatusFilter('want-to-try')}
                         className={cn(
-                            'inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs transition-colors',
+                            'inline-flex items-center gap-1.5 border px-3 py-1 font-mono text-xs transition-colors',
                             statusFilter === 'want-to-try'
-                                ? 'bg-signal text-bg font-semibold'
-                                : 'text-dim hover:text-signal'
+                                ? 'border-signal bg-signal text-canvas font-semibold'
+                                : 'border-line text-dim hover:border-signal hover:text-signal'
                         )}
                     >
                         <span>Want to try ({wantToTryCount})</span>
