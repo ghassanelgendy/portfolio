@@ -557,5 +557,292 @@ export const STATIC_RESOURCES: ResourceRow[] = [
     "status": "published",
     "created_at": "2026-11-15T00:00:00Z",
     "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-agent-reach",
+      "title": "Agent Reach",
+      "url": "https://github.com/agent-reach/agent-reach",
+      "description": "Open-source AI agent skill giving LLMs zero-config web search and scraping across 13+ platforms without API keys or fees.",
+      "kind": "tool",
+      "category": "Agent skills",
+      "tags": [
+          "Skills",
+          "Scraping",
+          "AI",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-free-llm-api-resources",
+      "title": "free-llm-api-resources",
+      "url": "https://github.com/cheahjs/free-llm-api-resources",
+      "description": "Curated collection of free LLM inference APIs, rate limit guides, and model catalogs covering 20+ zero-cost providers.",
+      "kind": "resource",
+      "category": "AI & agents",
+      "tags": [
+          "AI",
+          "LLM",
+          "Inference",
+          "API",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-mysterium-network-node",
+      "title": "Mysterium Network Node",
+      "url": "https://github.com/mysteriumnetwork/node",
+      "description": "Privacy-focused decentralized network node for secure peer-to-peer communication, zero-trust tunnels, and encrypted routing.",
+      "kind": "tool",
+      "category": "Networking & access",
+      "tags": [
+          "Privacy",
+          "P2P",
+          "Networking",
+          "Decentralized",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-goad",
+      "title": "GOAD (Game of Active Directory)",
+      "url": "https://github.com/Orange-Cyberdefense/GOAD",
+      "description": "Vulnerable Active Directory lab environment simulating realistic enterprise networks for hands-on red teaming and attack path analysis.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "Active Directory",
+          "Pentesting",
+          "Lab",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-tookie-osint",
+      "title": "Tookie-OSINT",
+      "url": "https://github.com/Alfredredbird/tookie-osint",
+      "description": "Automated open-source intelligence framework for cross-platform username reconnaissance, metadata analysis, and digital footprints.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "OSINT",
+          "Recon",
+          "Investigation",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-smartimage",
+      "title": "SmartImage",
+      "url": "https://github.com/Decimation/SmartImage",
+      "description": "Intelligent automated image analysis and metadata extraction tool supporting batch reverse searching, EXIF parsing, and forensics.",
+      "kind": "tool",
+      "category": "AI & agents",
+      "tags": [
+          "Image",
+          "Metadata",
+          "Automation",
+          "OSINT",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-bbot",
+      "title": "BBOT",
+      "url": "https://github.com/blacklanternsecurity/bbot",
+      "description": "Modular, recursive OSINT and attack surface mapping framework built for ethical hackers and bug bounty automation.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "OSINT",
+          "Recon",
+          "Bug Bounty",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-dspy",
+      "title": "DSPy",
+      "url": "https://github.com/stanfordnlp/dspy",
+      "description": "Stanford NLP framework for programmatically composing, compiling, and auto-optimizing declarative language model pipelines.",
+      "kind": "tool",
+      "category": "AI & agents",
+      "tags": [
+          "AI",
+          "LLM",
+          "Prompting",
+          "Framework",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-skylos",
+      "title": "Skylos",
+      "url": "https://github.com/duriantaco/skylos",
+      "description": "Deterministic local-first checkpoint and PR scanner for AI coding agents, detecting dead code, secret leaks, and security regressions.",
+      "kind": "tool",
+      "category": "AI & agents",
+      "tags": [
+          "AI",
+          "Static Analysis",
+          "Code Review",
+          "Security",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-apify",
+      "title": "Apify",
+      "url": "https://apify.com",
+      "description": "Comprehensive web scraping and browser automation cloud ecosystem featuring thousands of prebuilt Actors and MCP agent integrations.",
+      "kind": "tool",
+      "category": "Automation",
+      "tags": [
+          "Scraping",
+          "Automation",
+          "Actors",
+          "Data",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-oilmotion",
+      "title": "OilMotion",
+      "url": "https://github.com/oilmotion/oilmotion",
+      "description": "Modern open-source motion design and UI animation toolkit for designing interactive vector graphics, transitions, and prototypes.",
+      "kind": "tool",
+      "category": "Agent skills",
+      "tags": [
+          "UI/UX",
+          "Animation",
+          "Motion",
+          "Design",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-leakix",
+      "title": "LeakIX",
+      "url": "https://leakix.net",
+      "description": "Public search engine and threat intelligence platform indexing exposed databases, misconfigured cloud assets, and Internet vulnerabilities.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "OSINT",
+          "Recon",
+          "Threat Intel",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-argus",
+      "title": "Argus",
+      "url": "https://github.com/jasonxtn/argus",
+      "description": "Real-time GitHub repository monitoring tool that flags commit changes, dependency updates, and vulnerabilities in open-source projects.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "GitHub",
+          "Monitoring",
+          "Automation",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-gitgraber",
+      "title": "GitGraber",
+      "url": "https://github.com/hisxo/gitgraber",
+      "description": "Continuous GitHub monitoring utility scanning public commits in real-time to find accidentally leaked API tokens and secrets.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "Secrets",
+          "GitHub",
+          "Recon",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-strix",
+      "title": "Strix",
+      "url": "https://github.com/usestrix/strix",
+      "description": "Autonomous AI-powered penetration testing agent that dynamically tests target applications, uncovers vulnerabilities, and writes PoCs.",
+      "kind": "tool",
+      "category": "Cybersecurity",
+      "tags": [
+          "Security",
+          "Pentesting",
+          "AI",
+          "Red Team",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
+  },
+  {
+      "id": "res-omniroute",
+      "title": "OmniRoute",
+      "url": "https://github.com/diegosouzapw/OmniRoute",
+      "description": "Local-first open-source AI gateway aggregating 236+ LLM providers, 90+ free tiers, and ~1.6B free monthly tokens via MCP and REST.",
+      "kind": "tool",
+      "category": "AI & agents",
+      "tags": [
+          "AI",
+          "LLM",
+          "Gateway",
+          "Inference",
+          "Want to try"
+      ],
+      "status": "published",
+      "created_at": "2026-11-15T00:00:00Z",
+      "updated_at": "2026-11-15T00:00:00Z"
   }
 ];

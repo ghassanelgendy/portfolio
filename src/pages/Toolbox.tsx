@@ -9,6 +9,7 @@ import type { Database } from '../types/database.types';
 import { STATIC_RESOURCES } from '../data/staticResources';
 
 type ResourceRow = Database['public']['Tables']['resources']['Row'];
+type StatusFilter = 'all' | 'in-use' | 'want-to-try';
 
 // Categories show in this order; anything new is added alphabetically, "Other" last.
 const CATEGORY_ORDER = [
@@ -52,6 +53,7 @@ export default function Toolbox() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [query, setQuery] = useState('');
+    const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
     const [activeCat, setActiveCat] = useState<string | null>(null);
     const [showTags, setShowTags] = useState(false);
@@ -83,14 +85,31 @@ export default function Toolbox() {
         })();
     }, []);
 
+    const wantToTryCount = useMemo(
+        () => items.filter((r) => (r.tags || []).some((t) => t.toLowerCase() === 'want to try')).length,
+        [items]
+    );
+    const inUseCount = items.length - wantToTryCount;
+
     const allTags = useMemo(
-        () => Array.from(new Set(items.flatMap((r) => (r.tags || []).map((t) => t.toLowerCase())))).sort(),
+        () =>
+            Array.from(
+                new Set(
+                    items
+                        .flatMap((r) => (r.tags || []).map((t) => t.toLowerCase()))
+                        .filter((t) => t !== 'want to try')
+                )
+            ).sort(),
         [items]
     );
 
     const filtered = useMemo(() => {
         const q = query.trim().toLowerCase();
         return items.filter((r) => {
+            const isWantToTry = (r.tags || []).some((t) => t.toLowerCase() === 'want to try');
+            if (statusFilter === 'in-use' && isWantToTry) return false;
+            if (statusFilter === 'want-to-try' && !isWantToTry) return false;
+
             const matchesQuery =
                 !q ||
                 r.title.toLowerCase().includes(q) ||
@@ -100,7 +119,7 @@ export default function Toolbox() {
                 selectedTags.length === 0 || (r.tags || []).some((t) => selectedTags.includes(t.toLowerCase()));
             return matchesQuery && matchesTags;
         });
-    }, [items, query, selectedTags]);
+    }, [items, query, selectedTags, statusFilter]);
 
     const groups = useMemo(() => {
         const map = new Map<string, ResourceRow[]>();
@@ -131,11 +150,50 @@ export default function Toolbox() {
 
     return (
         <div className="pb-24">
-            <PageHeader index="05" label="Toolbox" title="Tools I actually use.">
-                What I use for cloud work, automation and my homelab, and why.
+            <PageHeader index="05" label="Toolbox" title="Tools & Stack.">
+                What I use for cloud work, automation, networking and my homelab — plus tools on my radar to try.
             </PageHeader>
 
             <div className="mt-10 space-y-6">
+                <div className="flex flex-wrap items-center gap-2 border-b border-line pb-4">
+                    <button
+                        type="button"
+                        onClick={() => setStatusFilter('all')}
+                        className={cn(
+                            'px-3 py-1 font-mono text-xs transition-colors',
+                            statusFilter === 'all'
+                                ? 'bg-fg text-bg font-semibold'
+                                : 'text-dim hover:text-fg'
+                        )}
+                    >
+                        All ({items.length})
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setStatusFilter('in-use')}
+                        className={cn(
+                            'px-3 py-1 font-mono text-xs transition-colors',
+                            statusFilter === 'in-use'
+                                ? 'bg-fg text-bg font-semibold'
+                                : 'text-dim hover:text-fg'
+                        )}
+                    >
+                        Active stack ({inUseCount})
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setStatusFilter('want-to-try')}
+                        className={cn(
+                            'inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs transition-colors',
+                            statusFilter === 'want-to-try'
+                                ? 'bg-signal text-bg font-semibold'
+                                : 'text-dim hover:text-signal'
+                        )}
+                    >
+                        <span>🎯 Want to try ({wantToTryCount})</span>
+                    </button>
+                </div>
+
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                     <p className="label">
                         {filtered.length} {filtered.length === 1 ? 'entry' : 'entries'} in {groups.length}{' '}
@@ -194,16 +252,30 @@ export default function Toolbox() {
                                     {g.name} <span className="ml-2 text-faint">{g.rows.length}</span>
                                 </h2>
                                 <RowList>
-                                    {g.rows.map((r) => (
-                                        <Row
-                                            key={r.id}
-                                            title={<>{r.title} <span aria-hidden>↗</span></>}
-                                            description={r.description}
-                                            meta={r.tags && r.tags.length > 0 ? r.tags.join(' · ') : undefined}
-                                            trail={<>{KIND_LABELS[r.kind] ?? r.kind}<span className="block">{hostname(r.url)}</span></>}
-                                            href={r.url}
-                                        />
-                                    ))}
+                                    {g.rows.map((r) => {
+                                        const isWantToTry = (r.tags || []).some((t) => t.toLowerCase() === 'want to try');
+                                        const displayTags = (r.tags || []).filter((t) => t.toLowerCase() !== 'want to try');
+                                        return (
+                                            <Row
+                                                key={r.id}
+                                                title={
+                                                    <span className="inline-flex flex-wrap items-center gap-2">
+                                                        <span>{r.title}</span>
+                                                        {isWantToTry && (
+                                                            <span className="inline-block rounded border border-signal/40 bg-signal/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-signal">
+                                                                Want to try
+                                                            </span>
+                                                        )}
+                                                        <span aria-hidden>↗</span>
+                                                    </span>
+                                                }
+                                                description={r.description}
+                                                meta={displayTags.length > 0 ? displayTags.join(' · ') : undefined}
+                                                trail={<>{KIND_LABELS[r.kind] ?? r.kind}<span className="block">{hostname(r.url)}</span></>}
+                                                href={r.url}
+                                            />
+                                        );
+                                    })}
                                 </RowList>
                             </section>
                         ))}
