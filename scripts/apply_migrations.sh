@@ -19,6 +19,7 @@ FILES=(
   insert_batcave_projects.sql
   insert_github_projects.sql
   add_sort_order_to_projects.sql
+  insert_aws_userdata_post.sql
 )
 
 if command -v psql >/dev/null 2>&1; then
