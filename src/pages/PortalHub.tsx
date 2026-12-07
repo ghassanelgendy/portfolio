@@ -12,7 +12,7 @@ const PortalHub = () => {
     fetchSettings().then(setSettings);
   }, []);
 
-  const email = settings?.socials?.email || "info@ghassan.online";
+  const email = settings?.socials?.email || "info@ghassan.app";
   const channels = [
     { label: "Email", value: email, href: `mailto:${email}`, external: false },
     settings?.cv_url && { label: "Resume", value: "Download PDF", href: settings.cv_url, external: true },

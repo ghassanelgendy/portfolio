@@ -38,11 +38,11 @@ export const fetchSettings = async (): Promise<Settings | null> => {
         if (!settings.socials.email || settings.socials.email === "ghassanelgendyy@gmail.com") {
             settings.socials = {
                 ...settings.socials,
-                email: "info@ghassan.online",
+                email: "info@ghassan.app",
             };
         }
     } else {
-        settings.socials = { email: "info@ghassan.online" };
+        settings.socials = { email: "info@ghassan.app" };
     }
 
     return settings;

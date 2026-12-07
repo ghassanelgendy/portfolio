@@ -1,4 +1,4 @@
-# robots.txt for ghassan.online
+# robots.txt for ghassan.app
 # https://www.robotstxt.org/
 
 # Allow all crawlers
@@ -14,7 +14,7 @@ Disallow: /login
 Disallow: /e-card
 
 # Sitemap location
-Sitemap: https://ghassan.online/sitemap.xml
+Sitemap: https://ghassan.app/sitemap.xml
 
 # Crawl-delay (optional, be nice to servers)
 Crawl-delay: 1

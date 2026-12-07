@@ -6,10 +6,10 @@ const Footer = () => {
           <div data-reveal className="md:col-span-8">
             <p className="font-mono text-xs uppercase tracking-[0.08em]">Get in touch</p>
             <a
-              href="mailto:info@ghassan.online"
+              href="mailto:info@ghassan.app"
               className="font-display mt-4 inline-block max-w-full text-[clamp(1.35rem,7.4vw,1.9rem)] font-extrabold tracking-tight underline decoration-2 underline-offset-[10px] [overflow-wrap:anywhere] transition-colors hover:text-fg sm:text-5xl"
             >
-              info@ghassan.online
+              info@ghassan.app
             </a>
             <p className="mt-6 max-w-md font-medium">
               Roles, projects, or questions about something I wrote: email is the fastest way to reach me.

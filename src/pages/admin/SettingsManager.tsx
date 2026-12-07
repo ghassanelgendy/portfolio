@@ -174,7 +174,7 @@ export default function SettingsManager() {
                                     ...prev,
                                     socials: { ...prev.socials, email: e.target.value }
                                 }))}
-                                placeholder="info@ghassan.online"
+                                placeholder="info@ghassan.app"
                             />
                         </FormField>
 
@@ -244,7 +244,7 @@ export default function SettingsManager() {
                                     ...prev,
                                     seo_defaults: { ...prev.seo_defaults, image: e.target.value }
                                 }))}
-                                placeholder="https://ghassan.online/og-image.jpg"
+                                placeholder="https://ghassan.app/og-image.jpg"
                             />
                             <p className="mt-1 text-xs text-slate-500">
                                 Used when sharing links on social media (1200x630px recommended)

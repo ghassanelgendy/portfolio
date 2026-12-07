@@ -37,7 +37,7 @@ export default function ContactForm() {
         } catch (error) {
             console.error(error);
             setStatus("error");
-            setErrorMessage("Something went wrong. Please try again or email directly to info@ghassan.online.");
+            setErrorMessage("Something went wrong. Please try again or email directly to info@ghassan.app.");
         }
     };
 

@@ -4,7 +4,7 @@ Personal portfolio site for Ghassan Elgendy — Cloud & DevOps Engineer. A singl
 React app covering projects, a creative studio (graphics/reels), skills & certifications,
 a blog, hobbies, and contact, backed by a small Supabase CMS with a single-admin dashboard.
 
-Live at [ghassan.online](https://ghassan.online).
+Live at [ghassan.app](https://ghassan.app).
 
 ## Stack
 
