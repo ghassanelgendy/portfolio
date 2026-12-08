@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المدونة التقنية (9 مقالات) | غسان الجندي</title>
+  <meta name="description" content="ملاحظات هندسية ومقالات تطبيقية حول السحابة، Kubernetes، وأمان وكلاء الذكاء الاصطناعي.">
+  <meta property="og:title" content="المدونة التقنية (9 مقالات) | غسان الجندي">
+  <meta property="og:description" content="ملاحظات هندسية ومقالات تطبيقية حول السحابة، Kubernetes، وأمان وكلاء الذكاء الاصطناعي.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="alternate" hreflang="en" href="/blog/">
+  <link rel="alternate" hreflang="ar" href="/ar/blog/">
+</head>
+<body data-route="blog" data-lang="ar">
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="top-laser-bar" class="top-laser-bar" aria-hidden="true"></div>
+  <a class="skip-link" href="#site-main">تخطي إلى المحتوى</a>
+
+  <header id="site-header" class="site-header">
+    <div class="wrap header-inner">
+      <a href="/ar/" class="brand-link">
+        <img src="/assets/memoji-192.png" alt="غسان الجندي" width="32" height="32" class="brand-avatar">
+        <span class="brand-name">غسان الجندي</span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="/ar/" class="nav-link" data-nav="home">الرئيسية</a>
+<a href="/ar/projects/" class="nav-link" data-nav="projects">الأنظمة</a>
+<a href="/ar/experience/" class="nav-link" data-nav="experience">الخبرات</a>
+<a href="/ar/blog/" class="nav-link is-active" data-nav="blog">المدونة</a>
+<a href="/ar/toolbox/" class="nav-link" data-nav="toolbox">الأدوات</a>
+<a href="/ar/contact/" class="nav-link" data-nav="contact">تواصل</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="pill-btn" data-cmd-open aria-label="لوحة الأوامر">
+          <span class="signal">$</span>
+          <span class="kbd-hint" dir="ltr">Ctrl+K</span>
+        </button>
+        <a href="/blog/" class="pill-btn is-accent" data-lang-switch data-counterpart="/blog/">
+          <span>English</span>
+        </a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">
+          القائمة
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="/ar/" class=""><span>الرئيسية</span><span aria-hidden>←</span></a>
+<a href="/ar/projects/" class=""><span>الأنظمة</span><span aria-hidden>←</span></a>
+<a href="/ar/experience/" class=""><span>الخبرات</span><span aria-hidden>←</span></a>
+<a href="/ar/blog/" class="is-active"><span>المدونة</span><span aria-hidden>←</span></a>
+<a href="/ar/toolbox/" class=""><span>الأدوات</span><span aria-hidden>←</span></a>
+<a href="/ar/contact/" class=""><span>تواصل</span><span aria-hidden>←</span></a>
+    </div>
+  </header>
+
+  <main id="site-main" class="wrap site-main">
+    
+    <section>
+      <div class="sec-header" data-reveal>
+        <div class="sec-kicker"><span class="idx">B</span><span>المدونة التقنية</span></div>
+        <div>
+          <h1 class="hero-title" style="margin:0; font-size:clamp(2.2rem, 5vw, 4rem);" data-trans-anim>
+            ملاحظات البناء وحل الأعطال (9 مقالات)
+          </h1>
+          <p class="sec-lead" data-trans-anim>الأشياء التي تعطلت أثناء التشغيل الحقيقي، كيف تم تحليلها، والأكواد المستخدمة في إصلاحها.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" data-reveal>
+        <input id="blog-search" type="search" class="search-line" placeholder="ابحث في المقالات والأكواد والتصنيفات...">
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab is-active" data-blog-cat="all">الكل (9)</button><button type="button" class="filter-tab" data-blog-cat="Cloud &amp; DevOps">السحابة و DevOps (3)</button><button type="button" class="filter-tab" data-blog-cat="AI agents &amp; MCP">AI agents &amp; MCP (2)</button><button type="button" class="filter-tab" data-blog-cat="Teaching &amp; community">التعليم والمجتمع (2)</button><button type="button" class="filter-tab" data-blog-cat="Homelab &amp; networking">الخوادم والشبكات (1)</button><button type="button" class="filter-tab" data-blog-cat="Security">الأمان (1)</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <span id="blog-count" class="label">9 مقالات منشورة</span>
+          <button type="button" class="pill-btn" id="toggle-blog-tags">تصفية بالوسوم</button>
+        </div>
+        <div id="blog-tag-drawer" class="filter-tabs" style="display:none;">
+          <button type="button" class="filter-tab" data-blog-tag="ai">AI</button>
+<button type="button" class="filter-tab" data-blog-tag="apis">APIs</button>
+<button type="button" class="filter-tab" data-blog-tag="automation">Automation</button>
+<button type="button" class="filter-tab" data-blog-tag="aws">AWS</button>
+<button type="button" class="filter-tab" data-blog-tag="bash">Bash</button>
+<button type="button" class="filter-tab" data-blog-tag="ci/cd">CI/CD</button>
+<button type="button" class="filter-tab" data-blog-tag="cloud">Cloud</button>
+<button type="button" class="filter-tab" data-blog-tag="cloudfront">CloudFront</button>
+<button type="button" class="filter-tab" data-blog-tag="cybersecurity">Cybersecurity</button>
+<button type="button" class="filter-tab" data-blog-tag="devops">DevOps</button>
+<button type="button" class="filter-tab" data-blog-tag="devopsdays">DevOpsDays</button>
+<button type="button" class="filter-tab" data-blog-tag="devsecops">DevSecOps</button>
+<button type="button" class="filter-tab" data-blog-tag="docker">Docker</button>
+<button type="button" class="filter-tab" data-blog-tag="eks">EKS</button>
+<button type="button" class="filter-tab" data-blog-tag="erpnext">ERPNext</button>
+<button type="button" class="filter-tab" data-blog-tag="event">Event</button>
+<button type="button" class="filter-tab" data-blog-tag="frappe">Frappe</button>
+<button type="button" class="filter-tab" data-blog-tag="git">Git</button>
+<button type="button" class="filter-tab" data-blog-tag="gitops">GitOps</button>
+<button type="button" class="filter-tab" data-blog-tag="kubernetes">Kubernetes</button>
+<button type="button" class="filter-tab" data-blog-tag="lambda">Lambda</button>
+<button type="button" class="filter-tab" data-blog-tag="linux">Linux</button>
+<button type="button" class="filter-tab" data-blog-tag="llm">LLM</button>
+<button type="button" class="filter-tab" data-blog-tag="meetup">Meetup</button>
+<button type="button" class="filter-tab" data-blog-tag="platform engineering">Platform Engineering</button>
+<button type="button" class="filter-tab" data-blog-tag="powershell">Powershell</button>
+<button type="button" class="filter-tab" data-blog-tag="python">Python</button>
+<button type="button" class="filter-tab" data-blog-tag="resilience">Resilience</button>
+<button type="button" class="filter-tab" data-blog-tag="sandbox siege">Sandbox Siege</button>
+<button type="button" class="filter-tab" data-blog-tag="security">Security</button>
+<button type="button" class="filter-tab" data-blog-tag="serverless">Serverless</button>
+<button type="button" class="filter-tab" data-blog-tag="ssrf">SSRF</button>
+<button type="button" class="filter-tab" data-blog-tag="storage">Storage</button>
+<button type="button" class="filter-tab" data-blog-tag="testing">Testing</button>
+<button type="button" class="filter-tab" data-blog-tag="troubleshooting">Troubleshooting</button>
+        </div>
+      </div>
+
+      <ul class="row-list" id="blog-list" data-reveal>
+        
+        <li data-blog-item data-cat="Cloud &amp; DevOps" data-tags="aws|linux|devops|docker|automation|cloud|cybersecurity|ai|storage" data-search="zero-friction linux vm bootstrap: my daily tools in aws userdata تشغيل خادم لينكس متكامل تلقائيا عبر aws userdata spinning up a fresh ec2 instance or cloud vm shouldn&#x27;t mean 30 minutes of manual apt installs and broken configs. here is my idempotent userdata script for agy, claude code, opencode, herdr, freellmapi, docker, terraform, tailscale, and security tooling, automatically installed onto the largest drive on the machine. إعداد فوري وأوتوماتيكي لأدوات التطوير، docker، terraform، وtailscale على أكبر قرص متاح عند تشغيل أي خادم جديد بدون تدخل يدوي. cloud &amp; devops aws linux devops docker automation cloud cybersecurity ai storage">
+          <button type="button" class="sweep-row is-btn sweep" data-open-post="aws-vm-userdata-daily-tools-bootstrap">
+            <div class="sweep-lead">
+              <span dir="ltr">2026-11-29</span><br>
+              <span>السحابة و DevOps · 12 min</span>
+            </div>
+            <div>
+              <span class="sweep-title">تشغيل خادم لينكس متكامل تلقائيا عبر AWS UserData</span>
+              <p class="sweep-desc">إعداد فوري وأوتوماتيكي لأدوات التطوير، Docker، Terraform، وTailscale على أكبر قرص متاح عند تشغيل أي خادم جديد بدون تدخل يدوي.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">AWS</span><span class="tag-chip">Linux</span><span class="tag-chip">DevOps</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">قراءة المقال ↗</span>
+          </button>
+        </li>
+        <li data-blog-item data-cat="Cloud &amp; DevOps" data-tags="aws|kubernetes|eks|gitops|platform engineering" data-search="devlaunch: designing a lite internal developer platform on eks تصميم منصة مطورين مصغرة devlaunch فوق aws eks one yaml file in, a monitored kubernetes deployment out. the design choices behind it. ملف yaml واحد ينشر التطبيق تلقائيا على kubernetes مع فحص، وبناء صورة docker، ومراقبة الإنتاج. cloud &amp; devops aws kubernetes eks gitops platform engineering">
+          <button type="button" class="sweep-row is-btn sweep" data-open-post="devlaunch-lite-internal-developer-platform">
+            <div class="sweep-lead">
+              <span dir="ltr">2026-11-17</span><br>
+              <span>السحابة و DevOps · 1 min</span>
+            </div>
+            <div>
+              <span class="sweep-title">تصميم منصة مطورين مصغرة DevLaunch فوق AWS EKS</span>
+              <p class="sweep-desc">ملف YAML واحد ينشر التطبيق تلقائيا على Kubernetes مع فحص، وبناء صورة Docker، ومراقبة الإنتاج.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">AWS</span><span class="tag-chip">Kubernetes</span><span class="tag-chip">EKS</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">قراءة المقال ↗</span>
+          </button>
+        </li>
+        <li data-blog-item data-cat="AI agents &amp; MCP" data-tags="python|testing|ci/cd|sandbox siege" data-search="a pass mark that gets harder when the tests get scarier عتبة نجاح متدرجة لاختبارات أمان وكلاء الذكاء الاصطناعي why sandbox siege computes its pass threshold from the severity of the scenarios instead of using a fixed 80, in 10 lines of python. لماذا نحسب حد النجاح في sandbox siege وفق خطورة السيناريوهات الأمنية بدلا من نسبة ثابتة. ai agents &amp; mcp python testing ci/cd sandbox siege">
+          <button type="button" class="sweep-row is-btn sweep" data-open-post="risk-adaptive-pass-threshold">
+            <div class="sweep-lead">
+              <span dir="ltr">2026-11-15</span><br>
+              <span>هندسة البرمجيات · 2 min</span>
+            </div>
+            <div>
+              <span class="sweep-title">عتبة نجاح متدرجة لاختبارات أمان وكلاء الذكاء الاصطناعي</span>
+              <p class="sweep-desc">لماذا نحسب حد النجاح في Sandbox Siege وفق خطورة السيناريوهات الأمنية بدلا من نسبة ثابتة.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">Python</span><span class="tag-chip">Testing</span><span class="tag-chip">CI/CD</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">قراءة المقال ↗</span>
+          </button>
+        </li>
+        <li data-blog-item data-cat="AI agents &amp; MCP" data-tags="python|llm|resilience|sandbox siege" data-search="a rate limit shouldn&#x27;t end a 15-scenario test run ضمان استمرار اختبارات النماذج اللغوية عند حدود الاستخدام sandbox siege runs agents on free-tier llm apis. here is the 45-line fallback chain that keeps a run alive when a provider says 429. آلية الانتقال التلقائي بين مزودي النماذج اللغوية عند استلام خطأ 429 حتى لا تتوقف الاختبارات. ai agents &amp; mcp python llm resilience sandbox siege">
+          <button type="button" class="sweep-row is-btn sweep" data-open-post="cascading-llm-provider-fallbacks">
+            <div class="sweep-lead">
+              <span dir="ltr">2026-11-13</span><br>
+              <span>هندسة البرمجيات · 2 min</span>
+            </div>
+            <div>
+              <span class="sweep-title">ضمان استمرار اختبارات النماذج اللغوية عند حدود الاستخدام</span>
+              <p class="sweep-desc">آلية الانتقال التلقائي بين مزودي النماذج اللغوية عند استلام خطأ 429 حتى لا تتوقف الاختبارات.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">Python</span><span class="tag-chip">LLM</span><span class="tag-chip">Resilience</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">قراءة المقال ↗</span>
+          </button>
+        </li>
+        <li data-blog-item data-cat="Security" data-tags="erpnext|frappe|security|ssrf|troubleshooting" data-search="frappe 16 ssrf protection broke my whatsapp broadcasts حماية ssrf في frappe 16 وكيف أوقفت إشعارات واتساب الداخلية after upgrading erpnext, server scripts could no longer call my internal whatsapp bot. the cause was a security feature. تحليل عملي لسبب توقف السكربتات عن الاتصال ببوت واتساب بعد ترقية erpnext وكيفية معالجتها بأمان. security erpnext frappe security ssrf troubleshooting">
+          <button type="button" class="sweep-row is-btn sweep" data-open-post="frappe-ssrf-guard-broke-webhook">
+            <div class="sweep-lead">
+              <span dir="ltr">2026-11-11</span><br>
+              <span>الأمان · 1 min</span>
+            </div>
+            <div>
+              <span class="sweep-title">حماية SSRF في Frappe 16 وكيف أوقفت إشعارات واتساب الداخلية</span>
+              <p class="sweep-desc">تحليل عملي لسبب توقف السكربتات عن الاتصال ببوت واتساب بعد ترقية ERPNext وكيفية معالجتها بأمان.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">ERPNext</span><span class="tag-chip">Frappe</span><span class="tag-chip">Security</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">قراءة المقال ↗</span>
+          </button>
+        </li>
+        <li data-blog-item data-cat="Teaching &amp; community" data-tags="devops|cloud|event|devopsdays" data-search="devopsdays 2026 تجربة الفوز بالمركز الثالث في devopsdays cairo 2026 devopsdays 2026 concluded ملخص مشاركة فريق fo2 el-sa7ab وبناء sandbox siege وسط 142 فريقا في القاهرة. teaching &amp; community devops cloud event devopsdays">
+          <button type="button" class="sweep-row is-btn sweep" data-open-post="devopsdays-2026">
+            <div class="sweep-lead">
+              <span dir="ltr">2026-09-28</span><br>
+              <span>التعليم والمجتمع · 2 min</span>
+            </div>
+            <div>
+              <span class="sweep-title">تجربة الفوز بالمركز الثالث في DevOpsDays Cairo 2026</span>
+              <p class="sweep-desc">ملخص مشاركة فريق Fo2 El-Sa7ab وبناء Sandbox Siege وسط 142 فريقا في القاهرة.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">DevOps</span><span class="tag-chip">Cloud</span><span class="tag-chip">Event</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">قراءة المقال ↗</span>
+          </button>
+        </li>
+        <li data-blog-item data-cat="Cloud &amp; DevOps" data-tags="aws|serverless|lambda|apis|cloudfront" data-search="serverless infrastructure dilemma مفاضلة البنية السحابية بدون خوادم على aws sewrverless webapp on aws متى تختار معمارية serverless لتقليل الكلفة والتشغيل ومتى تصبح الخوادم الدائمة أوفر. cloud &amp; devops aws serverless lambda apis cloudfront">
+          <button type="button" class="sweep-row is-btn sweep" data-open-post="serverless-infrastructure-dilemma">
+            <div class="sweep-lead">
+              <span dir="ltr">أرشيف</span><br>
+              <span>السحابة و DevOps · 3 min</span>
+            </div>
+            <div>
+              <span class="sweep-title">مفاضلة البنية السحابية بدون خوادم على AWS</span>
+              <p class="sweep-desc">متى تختار معمارية Serverless لتقليل الكلفة والتشغيل ومتى تصبح الخوادم الدائمة أوفر.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">AWS</span><span class="tag-chip">Serverless</span><span class="tag-chip">Lambda</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">قراءة المقال ↗</span>
+          </button>
+        </li>
+        <li data-blog-item data-cat="Homelab &amp; networking" data-tags="automation|bash|powershell|git" data-search="cross platform repo autosync مزامنة المستودعات تلقائيا بين linux و windows script to sync a directory between linux &amp; windows سكربت عملي لمزامنة مجلدات العمل والملاحظات بأمان بين نظامي التشغيل بدون تعارض. homelab &amp; networking automation bash powershell git">
+          <button type="button" class="sweep-row is-btn sweep" data-open-post="cross-platform-repo-autosync">
+            <div class="sweep-lead">
+              <span dir="ltr">أرشيف</span><br>
+              <span>الخوادم والشبكات · 2 min</span>
+            </div>
+            <div>
+              <span class="sweep-title">مزامنة المستودعات تلقائيا بين Linux و Windows</span>
+              <p class="sweep-desc">سكربت عملي لمزامنة مجلدات العمل والملاحظات بأمان بين نظامي التشغيل بدون تعارض.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">Automation</span><span class="tag-chip">Bash</span><span class="tag-chip">Powershell</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">قراءة المقال ↗</span>
+          </button>
+        </li>
+        <li data-blog-item data-cat="Teaching &amp; community" data-tags="aws|cloud|devops|devsecops|meetup" data-search="aws meetup لقاءات ومجتمع aws في جامعة القاهرة community, innovation, resilience كيف بنينا جلسات تطبيقية في السحابة لطلبة ومطوري المجتمع الجامعي. teaching &amp; community aws cloud devops devsecops meetup">
+          <button type="button" class="sweep-row is-btn sweep" data-open-post="aws-meetup">
+            <div class="sweep-lead">
+              <span dir="ltr">أرشيف</span><br>
+              <span>التعليم والمجتمع · 2 min</span>
+            </div>
+            <div>
+              <span class="sweep-title">لقاءات ومجتمع AWS في جامعة القاهرة</span>
+              <p class="sweep-desc">كيف بنينا جلسات تطبيقية في السحابة لطلبة ومطوري المجتمع الجامعي.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">AWS</span><span class="tag-chip">Cloud</span><span class="tag-chip">DevOps</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">قراءة المقال ↗</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="brand-name">غسان الجندي · <span class="signal">ghassan.app</span> · <span style="font-weight:400; font-size:0.84rem; color:var(--dim);">القاهرة <span class="ltr-inline" data-cairo-clock dir="ltr">--:--</span></span></div>
+        <p style="margin:6px 0 0; font-size:0.86rem; color:var(--dim);">القاهرة، مصر · تواصل مباشر عبر <a class="link" href="mailto:info@ghassan.app"><span class="ltr-inline" dir="ltr">info@ghassan.app</span></a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/ar/">الرئيسية</a>
+<a href="/ar/projects/">الأنظمة</a>
+<a href="/ar/experience/">الخبرات</a>
+<a href="/ar/blog/">المدونة</a>
+<a href="/ar/toolbox/">الأدوات</a>
+<a href="/ar/contact/">تواصل</a>
+        <a href="https://wa.me/201120766619" target="_blank" rel="noopener noreferrer">واتساب</a>
+        <a href="https://github.com/ghassanelgendy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ghassan-elgendy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://pub-897b3a924891458c898b001fa33bfc60.r2.dev/portfolio/experience/Ghassan-Elgendy.pdf" target="_blank" rel="noopener noreferrer">السيرة PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent animation overlays & modals outside swapped chrome -->
+  <div id="page-curtain" class="page-curtain" aria-hidden="true">
+    <div class="page-curtain-inner">
+      <span class="mask-line"><span id="curtain-label" class="page-curtain-label">SYSTEMS</span></span>
+      <div id="curtain-sub" class="page-curtain-sub" dir="ltr">$ cd /</div>
+    </div>
+  </div>
+
+  <div id="lang-shutter" class="lang-shutter" aria-hidden="true">
+    <div class="lang-shutter-blade" aria-hidden="true"></div>
+    <div class="lang-shutter-card">
+      <div id="shutter-kicker" class="lang-shutter-kicker" dir="ltr">SCRIPT // TRANSLATE</div>
+      <div id="shutter-word" class="lang-shutter-word">العربية</div>
+      <div id="shutter-scramble" class="lang-shutter-scramble" dir="ltr">LOADING...</div>
+      <div class="lang-shutter-progress" aria-hidden="true"><div id="shutter-bar" class="lang-shutter-bar"></div></div>
+    </div>
+  </div>
+
+  <div id="reader-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <div id="modal-kicker" class="label signal">ITEM</div>
+          <h2 id="modal-title" style="margin:6px 0 0; font-size:1.45rem;"></h2>
+          <div id="modal-meta" style="margin-top:6px; font-size:0.84rem; color:var(--dim);"></div>
+        </div>
+        <button type="button" class="pill-btn" data-modal-close aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal-panel" style="max-width:620px;">
+      <div class="modal-top">
+        <div>
+          <div class="label signal" dir="ltr">$ command-palette</div>
+          <h2 style="margin:4px 0 0; font-size:1.15rem;">تنقل سريع داخل الموقع</h2>
+        </div>
+        <button type="button" class="pill-btn" data-cmd-close>Esc</button>
+      </div>
+      <input id="cmd-input" type="search" class="search-line" placeholder="اكتب اسم صفحة، نظام، أو مقالة..." autocomplete="off">
+      <ul id="cmd-results" class="row-list" style="margin-top:14px;"></ul>
+    </div>
+  </div>
+
+  
+
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

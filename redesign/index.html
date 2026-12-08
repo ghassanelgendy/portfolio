@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghassan Elgendy | Cloud, Automation &amp; AI Systems</title>
+  <meta name="description" content="Cloud, Terraform, ERPNext MCP, and n8n systems engineered and operated in production by Ghassan Elgendy.">
+  <meta property="og:title" content="Ghassan Elgendy | Cloud, Automation &amp; AI Systems">
+  <meta property="og:description" content="Cloud, Terraform, ERPNext MCP, and n8n systems engineered and operated in production by Ghassan Elgendy.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="alternate" hreflang="en" href="/">
+  <link rel="alternate" hreflang="ar" href="/ar/">
+</head>
+<body data-route="home" data-lang="en">
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="top-laser-bar" class="top-laser-bar" aria-hidden="true"></div>
+  <a class="skip-link" href="#site-main">Skip to content</a>
+
+  <header id="site-header" class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/memoji-192.png" alt="Ghassan Elgendy" width="32" height="32" class="brand-avatar">
+        <span class="brand-name">Ghassan Elgendy</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/" class="nav-link is-active" data-nav="home">Home</a>
+<a href="/projects/" class="nav-link" data-nav="projects">Systems</a>
+<a href="/experience/" class="nav-link" data-nav="experience">Experience</a>
+<a href="/blog/" class="nav-link" data-nav="blog">Blog</a>
+<a href="/toolbox/" class="nav-link" data-nav="toolbox">Toolbox</a>
+<a href="/contact/" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="pill-btn" data-cmd-open aria-label="Command palette">
+          <span class="signal">$</span>
+          <span class="kbd-hint" dir="ltr">Ctrl+K</span>
+        </button>
+        <a href="/ar/" class="pill-btn is-accent" data-lang-switch data-counterpart="/ar/">
+          <span>عربي</span>
+        </a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="/" class="is-active"><span>Home</span><span aria-hidden>→</span></a>
+<a href="/projects/" class=""><span>Systems</span><span aria-hidden>→</span></a>
+<a href="/experience/" class=""><span>Experience</span><span aria-hidden>→</span></a>
+<a href="/blog/" class=""><span>Blog</span><span aria-hidden>→</span></a>
+<a href="/toolbox/" class=""><span>Toolbox</span><span aria-hidden>→</span></a>
+<a href="/contact/" class=""><span>Contact</span><span aria-hidden>→</span></a>
+    </div>
+  </header>
+
+  <main id="site-main" class="wrap site-main">
+    
+    <aside class="scroll-rail" aria-label="Section progress">
+      <span class="rail-pct" data-scroll-pct dir="ltr">0%</span>
+      <div class="rail-track"><div class="rail-fill" data-scroll-fill></div></div>
+      <div class="rail-dots" dir="ltr">
+        <a href="#room-servixa" class="rail-dot" data-rail-target="room-servixa" title="Servixa">01</a>
+        <a href="#room-lifeos" class="rail-dot" data-rail-target="room-lifeos" title="lifeOS">02</a>
+        <a href="#room-awscu" class="rail-dot" data-rail-target="room-awscu" title="AWS CU">03</a>
+        <a href="#room-hermes" class="rail-dot" data-rail-target="room-hermes" title="Hermes">04</a>
+      </div>
+    </aside>
+    <section id="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge-row" data-reveal>
+            <img src="/assets/memoji.png" alt="Ghassan Elgendy memoji" width="72" height="72" class="hero-memoji">
+            <div style="display:flex; align-items:center; gap:9px; font-size:0.9rem; color:var(--green);">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Available · Cairo <span class="ltr-inline" data-cairo-clock dir="ltr">--:--</span></span>
+            </div>
+          </div>
+
+          <h1 class="hero-title" data-trans-anim>
+            <span class="mask-line" data-reveal="mask"><span>Ghassan</span></span>
+            <span class="mask-line" data-reveal="mask"><span>Elgendy<span class="signal">.</span></span></span>
+          </h1>
+
+          <p class="hero-sub" data-reveal data-trans-anim>
+            <strong>Cloud, automation & AI systems engineer.</strong> I architect Terraform on AWS, wire guarded AI agents into ERPNext, and ship real operational systems backed by telemetry.
+          </p>
+
+          <div class="hero-cta-row" data-reveal>
+            <a href="#work" class="btn-primary">Inspect 4 Flagship Systems <span aria-hidden="true">→</span></a>
+            <a href="#audit" class="btn-secondary">Book Free 24h System Audit</a>
+          </div>
+        </div>
+
+        <div class="workbench glow-card" data-reveal aria-label="Live API and telemetry workbench">
+          <canvas id="hero-sparks" class="sparks-canvas" aria-hidden="true"></canvas>
+          <div class="wb-topbar">
+            <div class="wb-tabs" role="tablist">
+              <button type="button" class="wb-tab is-active" data-wb-tab="me" role="tab" aria-selected="true">GET /me</button>
+              <button type="button" class="wb-tab" data-wb-tab="wa" role="tab" aria-selected="false">POST /wa-erp</button>
+              <button type="button" class="wb-tab" data-wb-tab="audit" role="tab" aria-selected="false">GET /audit</button>
+              <button type="button" class="wb-tab" data-wb-tab="logs" role="tab" aria-selected="false">tail -f live</button>
+            </div>
+            <div class="power-meter" id="power-meter" aria-hidden="true">
+              <span class="power-bar"></span><span class="power-bar"></span><span class="power-bar"></span>
+              <span class="power-bar"></span><span class="power-bar"></span><span class="power-bar"></span>
+              <span class="power-bar"></span>
+            </div>
+          </div>
+          <div id="wb-body" class="wb-body">
+              <pre style="margin:0; white-space:pre-wrap; color:var(--ink);"><code><span class="signal">$ curl -s https://api.ghassan.app/v1/me</span>
+{
+  "engineer": "Ghassan Elgendy",
+  "architect_certs": ["AWS SAP-C02", "GCP PCA", "AWS SAA-C03"],
+  "shipped_systems": 13,
+  "erp_mcp_tools": 45,
+  "proven_impact": "-25% incident resolution (noon)",
+  "contact": "info@ghassan.app"
+}</code></pre>
+          </div>
+          <div class="wb-status-bar">
+            <span id="wb-latency" class="ok-text">HTTP 200 OK · 38 ms</span>
+            <button type="button" class="wb-replay" id="wb-replay">Replay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="receipts" aria-label="Verified engineering impact">
+      <div class="receipt-grid" data-reveal>
+        <div class="receipt-cell glow-card">
+          <span class="label" data-cipher>CLOUD ARCHITECT</span>
+          <span class="receipt-val"><span class="ltr-inline" dir="ltr">AWS SAP + GCP</span></span>
+          <p class="receipt-note">AWS Solutions Architect Pro & GCP Architect (14 total creds)</p>
+        </div>
+        <div class="receipt-cell glow-card">
+          <span class="label" data-cipher>PROVEN IMPACT</span>
+          <span class="receipt-val ok"><span class="ltr-inline" dir="ltr">-25%</span></span>
+          <p class="receipt-note">Faster incident resolution at noon via Zendesk-Zoho APIs</p>
+        </div>
+        <div class="receipt-cell glow-card">
+          <span class="label" data-cipher>ERPNext + MCP</span>
+          <span class="receipt-val">45</span>
+          <p class="receipt-note">Guardrail-locked MCP tools managing invoicing & stock</p>
+        </div>
+        <div class="receipt-cell glow-card">
+          <span class="label" data-cipher>SHIPPED WORK</span>
+          <span class="receipt-val ok">13</span>
+          <p class="receipt-note">Shipped cloud platforms plus 117 AWS CU builders led</p>
+        </div>
+      </div>
+    </section>
+    <section id="work" class="sec-block">
+      <div class="sec-header" data-reveal>
+        <div class="sec-kicker"><span class="idx">01</span><span>FLAGSHIP WORK</span></div>
+        <div>
+          <h2 class="sec-title" data-trans-anim>Four flagship systems, shipped end to end</h2>
+          <p class="sec-lead" data-trans-anim>Problem, build, verified result, live previews, and interactive Blueprint flips.</p>
+        </div>
+      </div>
+
+      <div class="rooms-cmd-bar" data-reveal>
+        <div class="rooms-pills" dir="ltr">
+          <a href="#room-servixa" class="room-pill is-active">01/servixa-erp</a>
+          <a href="#room-lifeos" class="room-pill">02/lifeos</a>
+          <a href="#room-awscu" class="room-pill">03/aws-cu</a>
+          <a href="#room-hermes" class="room-pill">04/hermes-ai</a>
+        </div>
+        <a href="/projects/" class="link" style="font-size:0.88rem;">View all 13 systems →</a>
+      </div>
+
+      <div class="case-stack">
+        
+        <article id="room-servixa" class="case-card glow-card" data-reveal>
+          <div class="case-copy">
+            <div class="case-head">
+              <span class="label signal" dir="ltr">ROOM 01 // CLOUD + ERP + MCP</span>
+              <code class="tag-chip" dir="ltr">$ open servixa</code>
+            </div>
+            <h3 class="case-title">Servixa IT &amp; ERPNext MCP Gateway</h3>
+            <dl class="case-facts">
+              <div class="case-fact"><dt>Problem</dt><dd>Sales ops ran on disconnected sheets with zero sync between WhatsApp inquiries, stock, and invoices.</dd></div>
+              <div class="case-fact"><dt>What I Built</dt><dd>Self-hosted ERPNext wired to a 45-tool MCP server and AI gateway enforcing human confirmation before writes.</dd></div>
+              <div class="case-fact"><dt>Verified Result</dt><dd>Unified invoicing, stock &amp; quotes in production backed by encrypted weekly Cloudflare R2 restores.</dd></div>
+            </dl>
+            <div class="tag-row"><span class="tag-chip">ERPNext</span><span class="tag-chip">MCP Server</span><span class="tag-chip">Docker</span><span class="tag-chip">Next.js</span></div>
+            <div class="case-actions">
+              <a href="https://servixa-it.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">Live platform ↗</a><a href="https://erp.servixa-it.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">ERP portal ↗</a>
+            </div>
+          </div>
+
+          <div class="case-visual-col">
+            <div class="visual-toolbar">
+              <div class="shot-tabs"><button type="button" class="shot-tab is-active" data-shot-target="room-servixa" data-src="/assets/servixa-desktop.jpg" data-is-diagram="0" data-chrome="servixa-it.com">Live Site</button>
+<button type="button" class="shot-tab" data-shot-target="room-servixa" data-src="/assets/servixa-erp-portal.jpg" data-is-diagram="0" data-chrome="erp.servixa-it.com">ERP Portal</button>
+<button type="button" class="shot-tab" data-shot-target="room-servixa" data-src="/assets/erp-mcp-agent-gateway-diagram.png" data-is-diagram="1" data-chrome="mcp-gateway.arch">MCP Diagram</button></div>
+              <button type="button" class="flip-btn" data-flip-card="room-servixa-flip" aria-pressed="false">Flip Blueprint ↻</button>
+            </div>
+            <div id="room-servixa-flip" class="flip-stage tilt-frame">
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <div class="browser-chrome">
+                    <span>● ● ●</span>
+                    <span data-chrome-label="room-servixa">servixa-it.com</span>
+                    <span class="ok-text">LIVE</span>
+                  </div>
+                  <div class="shot-img-wrap">
+                    <img id="room-servixa-img" src="/assets/servixa-desktop.jpg" alt="Servixa IT &amp; ERPNext MCP Gateway" class="shot-img" loading="eager">
+                  </div>
+                </div>
+                <div class="flip-face flip-back">
+                  <div>
+                    <div class="label blue-text" dir="ltr">ARCHITECTURE // SERVIXA_MCP_V2</div>
+                    <h4 style="margin:6px 0 12px; font-size:1.05rem;">System Architecture & Guardrails</h4>
+                    <ul style="list-style:none; margin:0; padding:0;"><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">1. Ingress: Cloudflare Tunnel -&gt; Caddy reverse proxy (HTTPS)</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">2. ERP Core: Frappe 16 + ERPNext (18 Docker Compose services)</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">3. Guarded Gateway: Python LLM router (45 MCP tools, read vs write lock)</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">4. Human Approval: Write ops (Sales Invoice / PO) require WhatsApp confirm</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">5. DR: Automated MariaDB dump + encrypted .env backup -&gt; Cloudflare R2</span></li></ul>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:10px;">
+                    <span class="label ok-text" dir="ltr">VERIFIED // PROD</span>
+                    <span style="font-size:0.76rem; color:var(--faint);" dir="ltr">Verified live at servixa-it.com and erp.servixa-it.com</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="room-lifeos" class="case-card glow-card" data-reveal>
+          <div class="case-copy">
+            <div class="case-head">
+              <span class="label signal" dir="ltr">ROOM 02 // PRODUCT ARCHITECTURE</span>
+              <code class="tag-chip" dir="ltr">$ open lifeos</code>
+            </div>
+            <h3 class="case-title">lifeOS Personal Operating System</h3>
+            <dl class="case-facts">
+              <div class="case-fact"><dt>Problem</dt><dd>Daily tasks, habits, and focus timers lived across sluggish disconnected tools.</dd></div>
+              <div class="case-fact"><dt>What I Built</dt><dd>Built a responsive workspace with React, TypeScript, Tauri desktop support, and Supabase sync.</dd></div>
+              <div class="case-fact"><dt>Verified Result</dt><dd>Shipped open-source web and desktop app live on Vercel with persistent cloud sync.</dd></div>
+            </dl>
+            <div class="tag-row"><span class="tag-chip">React</span><span class="tag-chip">TypeScript</span><span class="tag-chip">Tauri</span><span class="tag-chip">Supabase</span></div>
+            <div class="case-actions">
+              <a href="https://life-os-tan.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Open app ↗</a><a href="https://github.com/ghassanelgendy/lifeOS" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub source ↗</a>
+            </div>
+          </div>
+
+          <div class="case-visual-col">
+            <div class="visual-toolbar">
+              <div class="shot-tabs"><button type="button" class="shot-tab is-active" data-shot-target="room-lifeos" data-src="/assets/lifeos-desktop.jpg" data-is-diagram="0" data-chrome="life-os-tan.vercel.app">Workspace View</button></div>
+              <button type="button" class="flip-btn" data-flip-card="room-lifeos-flip" aria-pressed="false">Flip Blueprint ↻</button>
+            </div>
+            <div id="room-lifeos-flip" class="flip-stage tilt-frame">
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <div class="browser-chrome">
+                    <span>● ● ●</span>
+                    <span data-chrome-label="room-lifeos">life-os-tan.vercel.app</span>
+                    <span class="ok-text">LIVE</span>
+                  </div>
+                  <div class="shot-img-wrap">
+                    <img id="room-lifeos-img" src="/assets/lifeos-desktop.jpg" alt="lifeOS Personal Operating System" class="shot-img" loading="eager">
+                  </div>
+                </div>
+                <div class="flip-face flip-back">
+                  <div>
+                    <div class="label blue-text" dir="ltr">ARCHITECTURE // LIFEOS_WORKSPACE</div>
+                    <h4 style="margin:6px 0 12px; font-size:1.05rem;">System Architecture & Guardrails</h4>
+                    <ul style="list-style:none; margin:0; padding:0;"><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">1. UI Layer: React + TypeScript state engine with keyboard shortcuts</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">2. Native Bridge: Tauri binary target alongside PWA web build</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">3. Persistence: Supabase Postgres tables with row-level policies</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">4. Focus Engine: Session timer + habit streak continuity</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">5. Delivery: Zero-config edge deploy on Vercel</span></li></ul>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:10px;">
+                    <span class="label ok-text" dir="ltr">VERIFIED // PROD</span>
+                    <span style="font-size:0.76rem; color:var(--faint);" dir="ltr">Verified live demo at life-os-tan.vercel.app and public repo on GitHub</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="room-awscu" class="case-card glow-card" data-reveal>
+          <div class="case-copy">
+            <div class="case-head">
+              <span class="label signal" dir="ltr">ROOM 03 // COMMUNITY + AUTOMATION</span>
+              <code class="tag-chip" dir="ltr">$ open aws-cu</code>
+            </div>
+            <h3 class="case-title">aws-cu.tech Community &amp; Publishing Pipeline</h3>
+            <dl class="case-facts">
+              <div class="case-fact"><dt>Problem</dt><dd>Onboarding 117 student builders and publishing AWS hands-on workshops required a reliable approval pipeline.</dd></div>
+              <div class="case-fact"><dt>What I Built</dt><dd>Founded Cairo University&#x27;s AWS Builder Group, launched aws-cu.tech, and wired an n8n-to-Telegram publishing flow.</dd></div>
+              <div class="case-fact"><dt>Verified Result</dt><dd>Grew active builder community to 117 members with zero-cost cloud compute automation.</dd></div>
+            </dl>
+            <div class="tag-row"><span class="tag-chip">AWS</span><span class="tag-chip">n8n</span><span class="tag-chip">Oracle Cloud</span><span class="tag-chip">Cloudflare</span></div>
+            <div class="case-actions">
+              <a href="https://aws-cu.tech" target="_blank" rel="noopener noreferrer" class="btn-secondary">Live aws-cu.tech ↗</a>
+            </div>
+          </div>
+
+          <div class="case-visual-col">
+            <div class="visual-toolbar">
+              <div class="shot-tabs"><button type="button" class="shot-tab is-active" data-shot-target="room-awscu" data-src="/assets/aws-cu-desktop.jpg" data-is-diagram="0" data-chrome="aws-cu.tech">Live Portal</button>
+<button type="button" class="shot-tab" data-shot-target="room-awscu" data-src="/assets/n8n-oracle-cloud-always-free-diagram.png" data-is-diagram="1" data-chrome="oracle-n8n.arch">n8n Topology</button></div>
+              <button type="button" class="flip-btn" data-flip-card="room-awscu-flip" aria-pressed="false">Flip Blueprint ↻</button>
+            </div>
+            <div id="room-awscu-flip" class="flip-stage tilt-frame">
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <div class="browser-chrome">
+                    <span>● ● ●</span>
+                    <span data-chrome-label="room-awscu">aws-cu.tech</span>
+                    <span class="ok-text">LIVE</span>
+                  </div>
+                  <div class="shot-img-wrap">
+                    <img id="room-awscu-img" src="/assets/aws-cu-desktop.jpg" alt="aws-cu.tech Community &amp; Publishing Pipeline" class="shot-img" loading="eager">
+                  </div>
+                </div>
+                <div class="flip-face flip-back">
+                  <div>
+                    <div class="label blue-text" dir="ltr">ARCHITECTURE // AWS_CU_PIPELINE</div>
+                    <h4 style="margin:6px 0 12px; font-size:1.05rem;">System Architecture & Guardrails</h4>
+                    <ul style="list-style:none; margin:0; padding:0;"><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">1. Public Portal: aws-cu.tech community hub &amp; session tracks</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">2. Automation Node: Self-hosted n8n on Oracle Cloud ARM Always Free</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">3. Approval Gate: Draft payload -&gt; Telegram inline approve button</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">4. Security: Private GitHub daily backups + Tailscale ACL + Cloudflare Tunnel</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">5. Outcome: Zero monthly compute bill, 117 community builders onboarded</span></li></ul>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:10px;">
+                    <span class="label ok-text" dir="ltr">VERIFIED // PROD</span>
+                    <span style="font-size:0.76rem; color:var(--faint);" dir="ltr">Verified live at https://aws-cu.tech with 117 active builders</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="room-hermes" class="case-card glow-card" data-reveal>
+          <div class="case-copy">
+            <div class="case-head">
+              <span class="label signal" dir="ltr">ROOM 04 // AI AGENTS + GUARDRAILS</span>
+              <code class="tag-chip" dir="ltr">$ open hermes</code>
+            </div>
+            <h3 class="case-title">Hermes AI Qualifying Agent &amp; Guardrail Stack</h3>
+            <dl class="case-facts">
+              <div class="case-fact"><dt>Problem</dt><dd>Incoming client chats needed fast intake qualification and scoped triage without unsafe agent writes.</dd></div>
+              <div class="case-fact"><dt>What I Built</dt><dd>Production Groq agent embedded in Servixa with Langfuse tracing, LLM provider fallback, and strict SSRF guardrails.</dd></div>
+              <div class="case-fact"><dt>Verified Result</dt><dd>Live interactive lead intake with full observability and fault-tolerant model fallbacks.</dd></div>
+            </dl>
+            <div class="tag-row"><span class="tag-chip">Groq LLM</span><span class="tag-chip">FastAPI</span><span class="tag-chip">Langfuse</span><span class="tag-chip">Guardrails</span></div>
+            <div class="case-actions">
+              <a href="https://www.servixa-it.com/ar" target="_blank" rel="noopener noreferrer" class="btn-secondary">Inspect live assistant ↗</a>
+            </div>
+          </div>
+
+          <div class="case-visual-col">
+            <div class="visual-toolbar">
+              <div class="shot-tabs"><button type="button" class="shot-tab is-active" data-shot-target="room-hermes" data-src="/assets/hermes-agent-live.jpg" data-is-diagram="0" data-chrome="servixa-it.com/ar (live drawer)">Live Assistant Drawer</button>
+<button type="button" class="shot-tab" data-shot-target="room-hermes" data-src="/assets/batcave-homelab-diagram.png" data-is-diagram="1" data-chrome="agent-guardrail-topology.arch">System Topology</button></div>
+              <button type="button" class="flip-btn" data-flip-card="room-hermes-flip" aria-pressed="false">Flip Blueprint ↻</button>
+            </div>
+            <div id="room-hermes-flip" class="flip-stage tilt-frame">
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <div class="browser-chrome">
+                    <span>● ● ●</span>
+                    <span data-chrome-label="room-hermes">servixa-it.com/ar (live drawer)</span>
+                    <span class="ok-text">LIVE</span>
+                  </div>
+                  <div class="shot-img-wrap">
+                    <img id="room-hermes-img" src="/assets/hermes-agent-live.jpg" alt="Hermes AI Qualifying Agent &amp; Guardrail Stack" class="shot-img" loading="eager">
+                  </div>
+                </div>
+                <div class="flip-face flip-back">
+                  <div>
+                    <div class="label blue-text" dir="ltr">ARCHITECTURE // HERMES_GUARDRAIL_STACK</div>
+                    <h4 style="margin:6px 0 12px; font-size:1.05rem;">System Architecture & Guardrails</h4>
+                    <ul style="list-style:none; margin:0; padding:0;"><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">1. Conversational Intake: Groq low-latency streaming assistant drawer</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">2. Structured Triage: Captures scope, stack fit &amp; timeline into intake ticket</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">3. Sandbox Proven: Security boundaries verified via automated attack suite</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">4. Observability: Self-hosted Langfuse LLM tracing across providers</span></li><li style="padding:7px 0; border-bottom:1px solid #243038; font-size:0.84rem; color:var(--dim);"><span dir="ltr">5. Runtime: Isolated reverse proxy behind Cloudflare Tunnel &amp; Tailscale</span></li></ul>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:10px;">
+                    <span class="label ok-text" dir="ltr">VERIFIED // PROD</span>
+                    <span style="font-size:0.76rem; color:var(--faint);" dir="ltr">Screenshot captured directly from live drawer on servixa-it.com/ar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="services-business" class="sec-block">
+      <div class="sec-header" data-reveal>
+        <div class="sec-kicker"><span class="idx">02</span><span>FOR COMPANIES</span></div>
+        <div>
+          <h2 class="sec-title" data-trans-anim>Systems built for operations, finance & engineering teams</h2>
+          <p class="sec-lead" data-trans-anim>Fixed-scope architecture engagements designed around uptime, cloud cost reduction, and verifiable team handover.</p>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <div class="offer-card glow-card" data-reveal>
+          <span class="label" dir="ltr">TRACK // 01</span>
+          <h3 style="margin:0; font-size:1.25rem;">ERPNext, MCP & Operations Workflows</h3>
+          <p style="margin:0; color:var(--dim);">Deploy self-hosted ERPNext wired via guarded MCP tools so sales and ops can execute invoicing and stock checks safely from chat.</p>
+          <div class="offer-price">From 25,000 EGP</div>
+          <div class="offer-meta">
+            <span>Terms: 50% deposit, 50% on production sign-off</span>
+            <span>Delivery: 3 to 4 weeks + 30-day warranty</span>
+          </div>
+        </div>
+
+        <div class="offer-card glow-card" data-reveal>
+          <span class="label" dir="ltr">TRACK // 02</span>
+          <h3 style="margin:0; font-size:1.25rem;">AWS Cloud & Terraform Infrastructure</h3>
+          <p style="margin:0; color:var(--dim);">Reproducible AWS environments in Terraform with VPC isolation, automated R2/S3 disaster recovery, CI/CD, and cloud cost auditing.</p>
+          <div class="offer-price">From 15,000 EGP</div>
+          <div class="offer-meta">
+            <span>Terms: 50% deposit, 50% after full IaC handover</span>
+            <span>Delivery: 1 to 2 weeks + full runbook</span>
+          </div>
+        </div>
+
+        <div class="offer-card glow-card" data-reveal>
+          <span class="label" dir="ltr">TRACK // 03</span>
+          <h3 style="margin:0; font-size:1.25rem;">Custom Web Platforms & Client Portals</h3>
+          <p style="margin:0; color:var(--dim);">Custom web platforms and financial back offices built with strict PostgreSQL row-level security, lead-qualifying AI chat, and automated billing alerts.</p>
+          <div class="offer-price">From 18,000 EGP</div>
+          <div class="offer-meta">
+            <span>Terms: 50% deposit, 50% on launch</span>
+            <span>Delivery: 2 to 3 weeks + 30-day warranty</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="services-shops" class="sec-block">
+      <div class="sec-header" data-reveal>
+        <div class="sec-kicker"><span class="idx">03</span><span>FOR SHOPS & CLINICS</span></div>
+        <div>
+          <h2 class="sec-title" data-trans-anim>Turn messy WhatsApp orders into tracked receipts automatically</h2>
+          <p class="sec-lead" data-trans-anim>Instead of manually copying customer DMs into spreadsheets, orders are captured on WhatsApp, confirmed, logged, and alerted in seconds.</p>
+        </div>
+      </div>
+
+      <div class="shops-split">
+        <div class="offer-card" data-reveal>
+          <span class="label ok-text">READY TO DEPLOY PACKAGE</span>
+          <h3 style="margin:0; font-size:1.35rem;">WhatsApp Order & Stock Automation Pack</h3>
+          <p style="margin:0; color:var(--dim);">Tailored setup for retail shops, clinics, and service desks: auto-replies, order capture, stock deduction, and daily summary straight to your phone.</p>
+          <div class="offer-price">From 8,500 EGP</div>
+          <div class="offer-meta">
+            <span>Payment: 50% upfront, 50% once live</span>
+            <span>Delivery: 7 to 10 days + 30-day free support</span>
+          </div>
+          <div style="padding-top:10px;">
+            <a href="#audit" class="btn-primary">Send Your Workflow Details</a>
+          </div>
+        </div>
+
+        <div class="wa-sim glow-card" data-reveal>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:10px; gap:8px; flex-wrap:wrap;">
+            <span class="label ok-text">LIVE ORDER PIPELINE</span>
+            <button type="button" class="wb-replay" data-sim-wa>▶ Simulate Order</button>
+          </div>
+          <div class="wa-steps">
+            <span class="wa-step is-done" data-wa-step="0">1. Capture DM</span>
+            <span class="wa-step is-done" data-wa-step="1">2. Sync Stock</span>
+            <span class="wa-step is-done" data-wa-step="2">3. Book Invoice</span>
+          </div>
+          <div class="wa-bubble client" data-wa-client>
+            Need 2 boxes of HP 85A toner delivered today to Nasr City, cash on delivery.
+          </div>
+          <div class="wa-bubble bot" data-wa-bot>
+            <strong class="ok-text" dir="ltr">ORDER #ORD-412 · VERIFIED</strong><br>
+            Order logged & inventory deducted automatically. Total 1,850 EGP, dispatch notified for same-day delivery.
+          </div>
+          <div style="border-top:1px solid var(--line); padding-top:10px; font-size:0.84rem; color:var(--dim);">
+            Zero dropped chats. Every order lands in a searchable ledger with instant owner alerts.
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="process" class="sec-block">
+      <div class="sec-header" data-reveal>
+        <div class="sec-kicker"><span class="idx">04</span><span>HOW WE WORK</span></div>
+        <div>
+          <h2 class="sec-title" data-trans-anim>Four clear stages from audit to documented handover</h2>
+          <p class="sec-lead" data-trans-anim>Predictable milestones, written scope, and full repository handover with zero lock-in.</p>
+        </div>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step" data-reveal>
+          <span class="process-num">01 / FREE CHECK</span>
+          <h3 style="margin:8px 0 6px;">24h Free Diagnostic</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--dim);">I review your infrastructure or workflow bottleneck and return a written architectural plan.</p>
+        </div>
+        <div class="process-step" data-reveal>
+          <span class="process-num">02 / SCOPE</span>
+          <h3 style="margin:8px 0 6px;">Fixed Scope & 50% Deposit</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--dim);">Exact pricing, milestones, and deliverables locked before the first commit.</p>
+        </div>
+        <div class="process-step" data-reveal>
+          <span class="process-num">03 / BUILD</span>
+          <h3 style="margin:8px 0 6px;">Iterative Build & Staging</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--dim);">You test each milestone on a real staging environment with backups verified.</p>
+        </div>
+        <div class="process-step" data-reveal>
+          <span class="process-num">04 / HANDOVER</span>
+          <h3 style="margin:8px 0 6px;">Production & 30-Day Support</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--dim);">Full source repo, docs, and 30 days of included post-launch monitoring.</p>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="sec-block">
+      <div class="sec-header" data-reveal>
+        <div class="sec-kicker"><span class="idx">05</span><span>FAQ</span></div>
+        <div>
+          <h2 class="sec-title" data-trans-anim>Clear answers before we start</h2>
+          <p class="sec-lead" data-trans-anim>Ownership, security boundaries, and delivery guarantees.</p>
+        </div>
+      </div>
+      <div class="faq-list" data-reveal><div class="faq-item is-open">
+          <button type="button" class="faq-trigger" data-faq-btn aria-expanded="true">
+            <span>How long does a typical build take?</span>
+            <span class="faq-plus">-</span>
+          </button>
+          <div class="faq-panel">WhatsApp workflow automations ship in 7 to 10 days, AWS/Terraform setups in 1 to 2 weeks, and full ERPNext + MCP systems in 3 to 4 weeks.</div>
+        </div>
+<div class="faq-item">
+          <button type="button" class="faq-trigger" data-faq-btn aria-expanded="false">
+            <span>How do you prevent an AI agent from corrupting database or ERP records?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">Read tools are isolated from state-mutating write tools. Financial writes require explicit human confirmation and run behind strict parameter validation.</div>
+        </div>
+<div class="faq-item">
+          <button type="button" class="faq-trigger" data-faq-btn aria-expanded="false">
+            <span>Do we own all code, repositories, and cloud accounts on handover?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">Yes. Every GitHub repository, Terraform state, cloud account, and backup bucket lives directly under your organization from day one.</div>
+        </div></div>
+    </section>
+    <section id="audit" class="sec-block">
+      <div class="sec-header" data-reveal>
+        <div class="sec-kicker"><span class="idx">06</span><span>FREE FIRST STEP</span></div>
+        <div>
+          <h2 class="sec-title" data-trans-anim>Get a free 24h infrastructure or workflow diagnostic</h2>
+          <p class="sec-lead" data-trans-anim>Pick what is slowing you down right now, and I will reply with concrete next steps via WhatsApp or info@ghassan.app.</p>
+        </div>
+      </div>
+
+      <div class="audit-grid">
+        <div class="offer-card" data-reveal style="justify-content:center;">
+          <span class="label ok-text">DIRECT CHANNELS</span>
+          <ul class="row-list" style="margin-top:8px;">
+            <li><a href="mailto:info@ghassan.app" class="sweep-row sweep" style="grid-template-columns:110px 1fr auto;"><span class="sweep-lead">Email</span><span class="sweep-title ltr-inline" dir="ltr">info@ghassan.app</span><span class="signal">→</span></a></li>
+            <li><a href="https://wa.me/201120766619" target="_blank" rel="noopener noreferrer" class="sweep-row sweep" style="grid-template-columns:110px 1fr auto;"><span class="sweep-lead">WhatsApp</span><span class="sweep-title ltr-inline" dir="ltr">+20 112 076 6619</span><span class="signal">↗</span></a></li>
+            <li><a href="https://pub-897b3a924891458c898b001fa33bfc60.r2.dev/portfolio/experience/Ghassan-Elgendy.pdf" target="_blank" rel="noopener noreferrer" class="sweep-row sweep" style="grid-template-columns:110px 1fr auto;"><span class="sweep-lead">Resume</span><span class="sweep-title">Download CV PDF</span><span class="signal">↗</span></a></li>
+          </ul>
+        </div>
+
+        <form class="audit-form" data-audit-form data-reveal>
+          <div>
+            <label class="field-label" for="audit-track">What are you looking to build or fix?</label>
+            <select id="audit-track" class="field-select">
+              <option value="AWS / Terraform Cost & Audit">AWS / Terraform Architecture & Cost Audit</option>
+              <option value="ERPNext + MCP / AI Agent">ERPNext Deployment + AI Agent Gateway</option>
+              <option value="Shop / Clinic WhatsApp Automation">WhatsApp Order & Stock Automation</option>
+              <option value="Custom Platform & Portal">Custom Web Platform & Portal</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="audit-name">Your Name / Company</label>
+            <input id="audit-name" class="field-input" type="text" placeholder="e.g. Tariq, Logistics Team">
+          </div>
+          <div>
+            <label class="field-label" for="audit-note">Current setup or bottleneck</label>
+            <textarea id="audit-note" class="field-textarea" rows="3" placeholder="Describe your stack, order volume, or cloud pain point..."></textarea>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:4px;">
+            <button type="button" class="btn-primary" data-send-wa>Send Brief via WhatsApp ↗</button>
+            <button type="button" class="btn-secondary" data-send-mail>Open Email to info@ghassan.app</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="brand-name">Ghassan Elgendy · <span class="signal">ghassan.app</span> · <span style="font-weight:400; font-size:0.84rem; color:var(--dim);">Cairo <span class="ltr-inline" data-cairo-clock dir="ltr">--:--</span></span></div>
+        <p style="margin:6px 0 0; font-size:0.86rem; color:var(--dim);">Cairo, Egypt · Direct mail <a class="link" href="mailto:info@ghassan.app">info@ghassan.app</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+<a href="/projects/">Systems</a>
+<a href="/experience/">Experience</a>
+<a href="/blog/">Blog</a>
+<a href="/toolbox/">Toolbox</a>
+<a href="/contact/">Contact</a>
+        <a href="https://wa.me/201120766619" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://github.com/ghassanelgendy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ghassan-elgendy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://pub-897b3a924891458c898b001fa33bfc60.r2.dev/portfolio/experience/Ghassan-Elgendy.pdf" target="_blank" rel="noopener noreferrer">CV PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent animation overlays & modals outside swapped chrome -->
+  <div id="page-curtain" class="page-curtain" aria-hidden="true">
+    <div class="page-curtain-inner">
+      <span class="mask-line"><span id="curtain-label" class="page-curtain-label">SYSTEMS</span></span>
+      <div id="curtain-sub" class="page-curtain-sub" dir="ltr">$ cd /</div>
+    </div>
+  </div>
+
+  <div id="lang-shutter" class="lang-shutter" aria-hidden="true">
+    <div class="lang-shutter-blade" aria-hidden="true"></div>
+    <div class="lang-shutter-card">
+      <div id="shutter-kicker" class="lang-shutter-kicker" dir="ltr">SCRIPT // TRANSLATE</div>
+      <div id="shutter-word" class="lang-shutter-word">العربية</div>
+      <div id="shutter-scramble" class="lang-shutter-scramble" dir="ltr">LOADING...</div>
+      <div class="lang-shutter-progress" aria-hidden="true"><div id="shutter-bar" class="lang-shutter-bar"></div></div>
+    </div>
+  </div>
+
+  <div id="reader-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <div id="modal-kicker" class="label signal">ITEM</div>
+          <h2 id="modal-title" style="margin:6px 0 0; font-size:1.45rem;"></h2>
+          <div id="modal-meta" style="margin-top:6px; font-size:0.84rem; color:var(--dim);"></div>
+        </div>
+        <button type="button" class="pill-btn" data-modal-close aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal-panel" style="max-width:620px;">
+      <div class="modal-top">
+        <div>
+          <div class="label signal" dir="ltr">$ command-palette</div>
+          <h2 style="margin:4px 0 0; font-size:1.15rem;">Jump anywhere</h2>
+        </div>
+        <button type="button" class="pill-btn" data-cmd-close>Esc</button>
+      </div>
+      <input id="cmd-input" type="search" class="search-line" placeholder="Type route, system, blog post, or 'arabic'..." autocomplete="off">
+      <ul id="cmd-results" class="row-list" style="margin-top:14px;"></ul>
+    </div>
+  </div>
+
+  
+
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

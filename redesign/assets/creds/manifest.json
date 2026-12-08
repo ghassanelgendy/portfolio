@@ -1,0 +1,20 @@
+{
+  "certs": {
+    "Cloud Services Management and Operation": "/assets/creds/cert-01.jpg",
+    "Huawei Certified Cloud Developer Associate \u2013 Big Data": "/assets/creds/cert-02.jpg",
+    "Professional Data Engineer": "/assets/creds/cert-03.png",
+    "Huawei Certified Cloud Developer Associate \u2013 IT Essentials": "/assets/creds/cert-04.jpg",
+    "DevOps Foundations Summer Camp NTI": "/assets/creds/cert-05.jpg",
+    "Data Engineering Associate": "/assets/creds/cert-06.png",
+    "GitHub Certification": "/assets/creds/cert-07.png",
+    "AWS Cloud Practitioner": "/assets/creds/cert-08.png"
+  },
+  "badges": {
+    "GCP Professional Architect": "/assets/creds/badge-01.png",
+    "AWS Certified SAP": "/assets/creds/badge-02.png",
+    "AWS Certified SAA": "/assets/creds/badge-03.png",
+    "AWS Certified CP": "/assets/creds/badge-04.png",
+    "AWS Academy - Cloud Architecting": "/assets/creds/badge-05.png",
+    "AWS Educate - Cloud 101": "/assets/creds/badge-06.png"
+  }
+}

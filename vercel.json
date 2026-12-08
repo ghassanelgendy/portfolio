@@ -7,10 +7,6 @@
     {
       "source": "/cisco/",
       "destination": "/cisco.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ]
 }

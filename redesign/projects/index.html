@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Systems Archive (13) | Ghassan Elgendy</title>
+  <meta name="description" content="All 13 production systems, DevOps harnesses, and open-source tools by Ghassan Elgendy.">
+  <meta property="og:title" content="Systems Archive (13) | Ghassan Elgendy">
+  <meta property="og:description" content="All 13 production systems, DevOps harnesses, and open-source tools by Ghassan Elgendy.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="alternate" hreflang="en" href="/projects/">
+  <link rel="alternate" hreflang="ar" href="/ar/projects/">
+</head>
+<body data-route="projects" data-lang="en">
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="top-laser-bar" class="top-laser-bar" aria-hidden="true"></div>
+  <a class="skip-link" href="#site-main">Skip to content</a>
+
+  <header id="site-header" class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/memoji-192.png" alt="Ghassan Elgendy" width="32" height="32" class="brand-avatar">
+        <span class="brand-name">Ghassan Elgendy</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/" class="nav-link" data-nav="home">Home</a>
+<a href="/projects/" class="nav-link is-active" data-nav="projects">Systems</a>
+<a href="/experience/" class="nav-link" data-nav="experience">Experience</a>
+<a href="/blog/" class="nav-link" data-nav="blog">Blog</a>
+<a href="/toolbox/" class="nav-link" data-nav="toolbox">Toolbox</a>
+<a href="/contact/" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="pill-btn" data-cmd-open aria-label="Command palette">
+          <span class="signal">$</span>
+          <span class="kbd-hint" dir="ltr">Ctrl+K</span>
+        </button>
+        <a href="/ar/projects/" class="pill-btn is-accent" data-lang-switch data-counterpart="/ar/projects/">
+          <span>عربي</span>
+        </a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="/" class=""><span>Home</span><span aria-hidden>→</span></a>
+<a href="/projects/" class="is-active"><span>Systems</span><span aria-hidden>→</span></a>
+<a href="/experience/" class=""><span>Experience</span><span aria-hidden>→</span></a>
+<a href="/blog/" class=""><span>Blog</span><span aria-hidden>→</span></a>
+<a href="/toolbox/" class=""><span>Toolbox</span><span aria-hidden>→</span></a>
+<a href="/contact/" class=""><span>Contact</span><span aria-hidden>→</span></a>
+    </div>
+  </header>
+
+  <main id="site-main" class="wrap site-main">
+    
+    <section>
+      <div class="sec-header" data-reveal>
+        <div class="sec-kicker"><span class="idx">P</span><span>SYSTEMS ARCHIVE</span></div>
+        <div>
+          <h1 class="hero-title" style="margin:0; font-size:clamp(2.2rem, 5vw, 4rem);" data-trans-anim>
+            Shipped systems & labs (13)
+          </h1>
+          <p class="sec-lead" data-trans-anim>Every production platform, DevOps harness, ERP gateway, and open-source tool with architecture diagrams and repositories.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" data-reveal>
+        <input id="proj-search" type="search" class="search-line" placeholder="Search systems by name, stack, or summary...">
+        <div class="filter-tabs">
+          <button type="button" class="filter-tab is-active" data-proj-tag="all">All (13)</button>
+          <button type="button" class="filter-tab" data-proj-tag="accounting">Accounting</button>
+<button type="button" class="filter-tab" data-proj-tag="ai agents">AI Agents</button>
+<button type="button" class="filter-tab" data-proj-tag="audio">Audio</button>
+<button type="button" class="filter-tab" data-proj-tag="automation">Automation</button>
+<button type="button" class="filter-tab" data-proj-tag="aws">AWS</button>
+<button type="button" class="filter-tab" data-proj-tag="browser extension">Browser Extension</button>
+<button type="button" class="filter-tab" data-proj-tag="cloudflare">Cloudflare</button>
+<button type="button" class="filter-tab" data-proj-tag="desktop">Desktop</button>
+<button type="button" class="filter-tab" data-proj-tag="dhcp">DHCP</button>
+<button type="button" class="filter-tab" data-proj-tag="docker">Docker</button>
+<button type="button" class="filter-tab" data-proj-tag="eks">EKS</button>
+<button type="button" class="filter-tab" data-proj-tag="erpnext">ERPNext</button>
+<button type="button" class="filter-tab" data-proj-tag="fastapi">FastAPI</button>
+<button type="button" class="filter-tab" data-proj-tag="firewall">Firewall</button>
+<button type="button" class="filter-tab" data-proj-tag="forensics">Forensics</button>
+<button type="button" class="filter-tab" data-proj-tag="frontend">Frontend</button>
+        </div>
+        <div id="proj-count" class="label">13 systems shown</div>
+      </div>
+
+      <ul class="row-list" id="proj-list" data-reveal>
+        
+        <li data-proj-item data-tags="python|fastapi|ai agents|aws|localstack|security|react" data-search="sandbox siege sandbox siege (اختبار وكلاء devops) built for the devopsdays cairo 2026 hackathon (3rd place of 142 teams): a chaos-engineering harness that tests autonomous devops agents against traps in a local aws emulator and scores how they behave. python fastapi ai agents aws localstack security react">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="sandbox-siege">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/sandbox-siege-architecture.png" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">Sandbox Siege</span>
+              <p class="sweep-desc">Built for the DevOpsDays Cairo 2026 hackathon (3rd place of 142 teams): a chaos-engineering harness that tests autonomous DevOps agents against traps in a local AWS emulator and scores how they behave.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">Python</span><span class="tag-chip">FastAPI</span><span class="tag-chip">AI Agents</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="erpnext|mcp|ai agents|python|docker|automation" data-search="erp with an mcp server and ai agent gateway نظام erpnext مع خادم mcp وبوابة وكيل واتساب self-hosted erpnext for an it services company, with an mcp server of about 45 tools and an agent gateway that lets staff run it from whatsapp. erpnext mcp ai agents python docker automation">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="erp-mcp-agent-gateway">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/erp-mcp-agent-gateway-diagram.png" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">ERP with an MCP Server and AI Agent Gateway</span>
+              <p class="sweep-desc">Self-hosted ERPNext for an IT services company, with an MCP server of about 45 tools and an agent gateway that lets staff run it from WhatsApp.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">ERPNext</span><span class="tag-chip">MCP</span><span class="tag-chip">AI Agents</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="react|tauri|webapp|supabase|vercel|pwa" data-search="lifeos نظام lifeos لإدارة المهام والعادات a personal life management system, a minimal, notion-inspired dashboard to track tasks, habits, and goals all in one place. react tauri webapp supabase vercel pwa">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="lifeos">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/lifeos-desktop.jpg" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">lifeOS</span>
+              <p class="sweep-desc">A personal life management system, a minimal, Notion-inspired dashboard to track tasks, habits, and goals all in one place.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">react</span><span class="tag-chip">tauri</span><span class="tag-chip">webapp</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="next.js|typescript|postgresql|llm|i18n|accounting" data-search="servixa it platform منصة servixa it والمكتب المالي web platform, lead-qualifying chat assistant and finance back office for an egyptian managed-it provider. next.js typescript postgresql llm i18n accounting">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="servixa-it-platform">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/servixa-desktop.jpg" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">Servixa IT Platform</span>
+              <p class="sweep-desc">Web platform, lead-qualifying chat assistant and finance back office for an Egyptian managed-IT provider.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">Next.js</span><span class="tag-chip">TypeScript</span><span class="tag-chip">PostgreSQL</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="n8n|automation|oracle cloud|cloudflare|tailscale|self-hosting" data-search="n8n on oracle cloud always free استضافة n8n مجانا على oracle cloud مع النسخ الاحتياطي a self-hosted n8n instance on a free oracle cloud vm, behind a cloudflare tunnel and locked down with tailscale acls, with daily backups to a private github repo. n8n automation oracle cloud cloudflare tailscale self-hosting">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="n8n-oracle-cloud-always-free">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/n8n-oracle-cloud-always-free-diagram.png" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">n8n on Oracle Cloud Always Free</span>
+              <p class="sweep-desc">A self-hosted n8n instance on a free Oracle Cloud VM, behind a Cloudflare Tunnel and locked down with Tailscale ACLs, with daily backups to a private GitHub repo.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">n8n</span><span class="tag-chip">Automation</span><span class="tag-chip">Oracle Cloud</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="aws|kubernetes|eks|terraform|gitops|platform engineering" data-search="devlaunch: a lite internal developer platform منصة devlaunch للنشر على aws eks deploy a containerised app to aws eks from one yaml file: validation, build, ecr, helm values and gitops rollout. aws kubernetes eks terraform gitops platform engineering">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="devlaunch-internal-developer-platform">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/devlaunch-internal-developer-platform-diagram.png" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">DevLaunch: a Lite Internal Developer Platform</span>
+              <p class="sweep-desc">Deploy a containerised app to AWS EKS from one YAML file: validation, build, ECR, Helm values and GitOps rollout.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">AWS</span><span class="tag-chip">Kubernetes</span><span class="tag-chip">EKS</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="next.js|python|postgresql|vercel|automation" data-search="government tender radar رادار المناقصات الحكومية (tender radar) a procurement dashboard that ingests public tenders weekly into postgres and alerts on deadlines. next.js python postgresql vercel automation">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="tender-radar">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/tender-radar-desktop.jpg" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">Government Tender Radar</span>
+              <p class="sweep-desc">A procurement dashboard that ingests public tenders weekly into Postgres and alerts on deadlines.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">Next.js</span><span class="tag-chip">Python</span><span class="tag-chip">PostgreSQL</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="python|desktop|linux|windows|github actions|pyinstaller" data-search="mouse sebha تطبيق mouse sebha المكتبي cross-platform background app that turns a mouse button into a digital tasbih and a morning and evening dhikr companion. python desktop linux windows github actions pyinstaller">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="mouse-sebha">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/mouse-sebha-diagram.png" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">Mouse Sebha</span>
+              <p class="sweep-desc">Cross-platform background app that turns a mouse button into a digital tasbih and a morning and evening dhikr companion.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">Python</span><span class="tag-chip">Desktop</span><span class="tag-chip">Linux</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="rust|linux|windows|supabase|browser extension" data-search="chronos minimal متتبع الوقت chronos minimal بلغة rust rust screen-time tracker for linux and windows with a browser extension and supabase sync, using almost no cpu or ram. rust linux windows supabase browser extension">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="chronos-minimal">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/chronos-minimal-diagram.png" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">Chronos Minimal</span>
+              <p class="sweep-desc">Rust screen-time tracker for Linux and Windows with a browser extension and Supabase sync, using almost no CPU or RAM.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">Rust</span><span class="tag-chip">Linux</span><span class="tag-chip">Windows</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="react|vercel|audio|privacy|frontend" data-search="sakina تطبيق سكينة (sakina) a calm audio and remembrance web app with a 339-track catalogue and a zero-backend recommender. react vercel audio privacy frontend">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="sakina">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/sakina-desktop.jpg" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">Sakina</span>
+              <p class="sweep-desc">A calm audio and remembrance web app with a 339-track catalogue and a zero-backend recommender.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">React</span><span class="tag-chip">Vercel</span><span class="tag-chip">Audio</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="networking|dhcp|python|homelab|security" data-search="network tracker with captive portal متتبع الشبكة وبوابة captive portal a gateway tool for my home network: dhcp, a captive portal, per-user bandwidth quotas, process traffic tracking and a log vault. networking dhcp python homelab security">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="network-tracker-captive-portal">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/network-tracker-captive-portal-diagram.png" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">Network Tracker with Captive Portal</span>
+              <p class="sweep-desc">A gateway tool for my home network: DHCP, a captive portal, per-user bandwidth quotas, process traffic tracking and a log vault.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">Networking</span><span class="tag-chip">DHCP</span><span class="tag-chip">Python</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="powershell|windows|security|firewall|forensics" data-search="windows app isolation toolkit حزمة عزل وفحص تطبيقات windows powershell toolkit that audits what an installer changes, diffs the system and firewalls the result. powershell windows security firewall forensics">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="windows-app-isolation">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/windows-app-isolation-diagram.png" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">Windows App Isolation Toolkit</span>
+              <p class="sweep-desc">PowerShell toolkit that audits what an installer changes, diffs the system and firewalls the result.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">PowerShell</span><span class="tag-chip">Windows</span><span class="tag-chip">Security</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+        <li data-proj-item data-tags="homelab|docker|networking|linux|home automation|ai agents" data-search="the batcave homelab بيئة الخادم المنزلي the batcave homelab my self-hosted server: about 70 containers, erp stacks, llm observability, a local voice assistant and smart-home automation. homelab docker networking linux home automation ai agents">
+          <button type="button" class="sweep-row is-btn sweep" data-open-project="batcave-homelab">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="/assets/projects/batcave-homelab-diagram.png" alt="" width="68" height="48" class="cert-thumb" loading="lazy">
+            </div>
+            <div>
+              <span class="sweep-title">The Batcave Homelab</span>
+              <p class="sweep-desc">My self-hosted server: about 70 containers, ERP stacks, LLM observability, a local voice assistant and smart-home automation.</p>
+              <div class="tag-row" style="margin-top:8px;"><span class="tag-chip">Homelab</span><span class="tag-chip">Docker</span><span class="tag-chip">Networking</span></div>
+            </div>
+            <span class="label signal" style="align-self:center;">Inspect ↗</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="brand-name">Ghassan Elgendy · <span class="signal">ghassan.app</span> · <span style="font-weight:400; font-size:0.84rem; color:var(--dim);">Cairo <span class="ltr-inline" data-cairo-clock dir="ltr">--:--</span></span></div>
+        <p style="margin:6px 0 0; font-size:0.86rem; color:var(--dim);">Cairo, Egypt · Direct mail <a class="link" href="mailto:info@ghassan.app">info@ghassan.app</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+<a href="/projects/">Systems</a>
+<a href="/experience/">Experience</a>
+<a href="/blog/">Blog</a>
+<a href="/toolbox/">Toolbox</a>
+<a href="/contact/">Contact</a>
+        <a href="https://wa.me/201120766619" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://github.com/ghassanelgendy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ghassan-elgendy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://pub-897b3a924891458c898b001fa33bfc60.r2.dev/portfolio/experience/Ghassan-Elgendy.pdf" target="_blank" rel="noopener noreferrer">CV PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent animation overlays & modals outside swapped chrome -->
+  <div id="page-curtain" class="page-curtain" aria-hidden="true">
+    <div class="page-curtain-inner">
+      <span class="mask-line"><span id="curtain-label" class="page-curtain-label">SYSTEMS</span></span>
+      <div id="curtain-sub" class="page-curtain-sub" dir="ltr">$ cd /</div>
+    </div>
+  </div>
+
+  <div id="lang-shutter" class="lang-shutter" aria-hidden="true">
+    <div class="lang-shutter-blade" aria-hidden="true"></div>
+    <div class="lang-shutter-card">
+      <div id="shutter-kicker" class="lang-shutter-kicker" dir="ltr">SCRIPT // TRANSLATE</div>
+      <div id="shutter-word" class="lang-shutter-word">العربية</div>
+      <div id="shutter-scramble" class="lang-shutter-scramble" dir="ltr">LOADING...</div>
+      <div class="lang-shutter-progress" aria-hidden="true"><div id="shutter-bar" class="lang-shutter-bar"></div></div>
+    </div>
+  </div>
+
+  <div id="reader-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <div id="modal-kicker" class="label signal">ITEM</div>
+          <h2 id="modal-title" style="margin:6px 0 0; font-size:1.45rem;"></h2>
+          <div id="modal-meta" style="margin-top:6px; font-size:0.84rem; color:var(--dim);"></div>
+        </div>
+        <button type="button" class="pill-btn" data-modal-close aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal-panel" style="max-width:620px;">
+      <div class="modal-top">
+        <div>
+          <div class="label signal" dir="ltr">$ command-palette</div>
+          <h2 style="margin:4px 0 0; font-size:1.15rem;">Jump anywhere</h2>
+        </div>
+        <button type="button" class="pill-btn" data-cmd-close>Esc</button>
+      </div>
+      <input id="cmd-input" type="search" class="search-line" placeholder="Type route, system, blog post, or 'arabic'..." autocomplete="off">
+      <ul id="cmd-results" class="row-list" style="margin-top:14px;"></ul>
+    </div>
+  </div>
+
+  
+
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
