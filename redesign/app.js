@@ -2,7 +2,6 @@
   "use strict";
 
   const EMAIL = "info@ghassan.app";
-  const WA_BASE = "https://wa.me/201120766619";
   const reducedMotion = () =>
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -596,12 +595,13 @@
 
   /* 8. Audit & Contact Form Builder */
   function initAuditForms() {
+    const isAr = getLang() === "ar";
     document.querySelectorAll("[data-audit-form]").forEach((form) => {
       const trackEl = form.querySelector("#audit-track");
       const nameEl = form.querySelector("#audit-name");
       const noteEl = form.querySelector("#audit-note");
-      const waBtn = form.querySelector("[data-send-wa]");
       const mailBtn = form.querySelector("[data-send-mail]");
+      const copyBtn = form.querySelector("[data-copy-brief]");
 
       const buildMsg = () => {
         const track = trackEl ? trackEl.value : "System Audit";
@@ -610,13 +610,6 @@
         return `Hello Ghassan,\n\nName: ${name}\nTrack: ${track}\nNotes: ${note}\n`;
       };
 
-      if (waBtn) {
-        const h = () => {
-          window.open(`${WA_BASE}?text=${encodeURIComponent(buildMsg())}`, "_blank", "noopener,noreferrer");
-        };
-        waBtn.addEventListener("click", h);
-        registerCleanup(() => waBtn.removeEventListener("click", h));
-      }
       if (mailBtn) {
         const h = () => {
           const track = trackEl ? trackEl.value : "Project Brief";
@@ -625,15 +618,28 @@
         mailBtn.addEventListener("click", h);
         registerCleanup(() => mailBtn.removeEventListener("click", h));
       }
+      if (copyBtn) {
+        const origLabel = copyBtn.textContent;
+        const h = () => {
+          navigator.clipboard?.writeText(buildMsg());
+          copyBtn.textContent = isAr ? "تم النسخ ✓" : "Copied ✓";
+          window.setTimeout(() => {
+            copyBtn.textContent = origLabel;
+          }, 1600);
+        };
+        copyBtn.addEventListener("click", h);
+        registerCleanup(() => copyBtn.removeEventListener("click", h));
+      }
     });
   }
 
-  /* 9. Experience Page: Interactive Architecture Constellation Canvas */
+  /* 9. Experience Page: Interactive Architecture Constellation Canvas (14 Projects) */
   function initConstellation() {
     const canvas = document.getElementById("constellation-canvas");
     const titleEl = document.getElementById("node-title");
     const descEl = document.getElementById("node-desc");
     const linksEl = document.getElementById("node-links");
+    const actionsEl = document.getElementById("node-actions");
     if (!canvas) return;
 
     const isAr = getLang() === "ar";
@@ -641,9 +647,10 @@
     if (!ctx) return;
 
     const box = canvas.parentElement;
+    const targetH = () => (window.innerWidth <= 560 ? 420 : 490);
     const resize = () => {
       const w = box ? box.clientWidth : 740;
-      const h = 410;
+      const h = targetH();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = w * dpr;
       canvas.height = h * dpr;
@@ -653,28 +660,51 @@
     let dims = resize();
 
     const specs = [
-      { id: "aws", label: "AWS + Terraform", color: "#ff6b2c", desc: isAr ? "تصميم شبكات VPC وEKS بمعمارية قابلة للتكرار وتقليل الكلفة السحابية." : "Repeatable VPCs, EKS modules, and cloud cost architecture shipped across production and labs.", tags: ["AWS SAP", "GCP PCA", "Terraform"] },
-      { id: "erp", label: "ERPNext + MCP", color: "#ffc53d", desc: isAr ? "نشر ذاتي من 18 حاوية مربوط بـ 45 أداة MCP وتأكيد بشري للمحاسبة." : "18-container self-hosted ERPNext wired to a 45-tool MCP server and human-verified write locks.", tags: ["ERPNext", "45 MCP Tools", "MariaDB"] },
-      { id: "ai", label: "Hermes AI", color: "#3ddc97", desc: isAr ? "وكلاء ذكاء اصطناعي لتأهيل العملاء واختبار النماذج بآلية حماية ضد تجاوز الصلاحيات." : "Groq-powered customer triage & Langfuse-traced agents with strict write guardrails.", tags: ["Groq", "FastAPI", "Langfuse"] },
-      { id: "n8n", label: "n8n + Oracle", color: "#5cc8ff", desc: isAr ? "أتمتة العمليات وتدفق النشر والموافقات عبر تيليجرام وواتساب بتكلفة سحابية صفرية." : "Always-Free Oracle ARM workflows bridging webhooks, Telegram approvals & R2/GitHub backups.", tags: ["n8n", "WhatsApp", "Telegram"] },
-      { id: "sec", label: "Sandbox Siege", color: "#ff6b2c", desc: isAr ? "منصة هندسة فوضى لاختبار أمان وكلاء DevOps ضد أفخاخ الصلاحيات في AWS." : "Chaos-testing benchmark scoring autonomous DevOps agents against seeded IAM traps.", tags: ["Security", "LocalStack", "IAM"] },
-      { id: "eks", label: "DevLaunch EKS", color: "#5cc8ff", desc: isAr ? "منصة مطورين تنشر التطبيقات الحاوية إلى Kubernetes من ملف YAML واحد عبر GitOps." : "Internal developer platform turning a single YAML spec into ECR builds & EKS GitOps rollouts.", tags: ["Kubernetes", "EKS", "GitOps"] },
+      { id: "servixa", slug: "servixa-it-platform", url: "https://servixa-it.com", ring: 0, label: "Servixa Platform", color: "#ff6b2c", desc: isAr ? "منصة الشركة مع مساعد الذكاء الاصطناعي وبوابة عملاء PostgreSQL." : "Managed-IT web platform with PostgreSQL financial back office & Groq lead agent.", tags: ["Next.js", "PostgreSQL", "Groq"] },
+      { id: "erp", slug: "erp-mcp-agent-gateway", url: "https://erp.servixa-it.com", ring: 0, label: "ERPNext + MCP", color: "#ffc53d", desc: isAr ? "نشر ذاتي مربوط بـ 45 أداة MCP وتأكيد بشري للمحاسبة والفواتير." : "Self-hosted ERPNext wired to a 45-tool MCP server and human-verified write locks.", tags: ["ERPNext", "45 MCP Tools", "Python"] },
+      { id: "awscu", slug: null, url: "https://aws-cu.tech", ring: 0, label: "aws-cu.tech", color: "#ff6b2c", desc: isAr ? "منصة مجتمع AWS بجامعة القاهرة لـ 117 مطورا بورش عمل سحابية." : "Cairo University AWS builder community platform & workshop tracks for 117 members.", tags: ["AWS", "Community", "Cloud"] },
+      { id: "lifeos", slug: "lifeos", url: "https://life-os-tan.vercel.app/", ring: 0, label: "lifeOS", color: "#3ddc97", desc: isAr ? "مساحة عمل شخصية للمهام والعادات والتركيز عبر الويب وسطح المكتب." : "Fast task, habit, and focus workspace built with React, TypeScript, Tauri & Supabase.", tags: ["React", "Tauri", "Supabase"] },
+      { id: "eks", slug: "devlaunch-internal-developer-platform", url: "https://github.com/ghassanelgendy/dev-launch", ring: 0, label: "DevLaunch EKS", color: "#5cc8ff", desc: isAr ? "منصة مطورين تنشر التطبيقات إلى AWS EKS من ملف YAML واحد عبر GitOps." : "Lite internal developer platform taking one YAML spec to ECR & EKS GitOps.", tags: ["AWS EKS", "Terraform", "GitOps"] },
+      { id: "siege", slug: "sandbox-siege", url: "https://github.com/ghassanelgendy/sandbox-siege", ring: 1, label: "Sandbox Siege", color: "#ff6b2c", desc: isAr ? "بيئة هندسة فوضى لاختبار أمان وكلاء DevOps أمام أفخاخ الصلاحيات في AWS." : "Chaos harness scoring DevOps AI agents against seeded IAM traps in LocalStack.", tags: ["FastAPI", "LocalStack", "Security"] },
+      { id: "radar", slug: "tender-radar", url: "https://mazad.servixa-it.com", ring: 1, label: "Tender Radar", color: "#3ddc97", desc: isAr ? "رادار المناقصات الحكومية: يجمع المناقصات أسبوعيا ويرسل تنبيهات المواعيد." : "Procurement dashboard ingesting public tenders weekly into Postgres with alerts.", tags: ["Next.js", "Python", "Postgres"] },
+      { id: "n8n", slug: "n8n-oracle-cloud-always-free", url: null, ring: 1, label: "n8n Oracle Cloud", color: "#ffc53d", desc: isAr ? "تشغيل أتمتة n8n على Oracle Cloud Always Free مع نسخ يومي على GitHub." : "Always-Free Oracle ARM workflow host behind Cloudflare Tunnel & Tailscale ACLs.", tags: ["n8n", "Oracle Cloud", "Tailscale"] },
+      { id: "chronos", slug: "chronos-minimal", url: "https://github.com/ghassanelgendy/chronos-minimal", ring: 1, label: "Chronos Minimal", color: "#5cc8ff", desc: isAr ? "متتبع وقت الشاشة بلغة Rust لأنظمة Linux وWindows باستهلاك موارد شبه معدوم." : "Low-overhead Rust time tracker for Linux & Windows with Supabase sync.", tags: ["Rust", "Linux", "Supabase"] },
+      { id: "sakina", slug: "sakina", url: "https://sakina-lyart.vercel.app", ring: 1, label: "Sakina", color: "#3ddc97", desc: isAr ? "تطبيق صوتي هادئ للأذكار والتلاوات يضم 339 مقطعا بتوصيات بدون خادم." : "Calm audio & dhikr web app with a 339-track catalogue and client-side recommender.", tags: ["React", "Vercel", "Audio"] },
+      { id: "nettrack", slug: "network-tracker-captive-portal", url: "https://github.com/ghassanelgendy/nettrack", ring: 1, label: "NetTrack Portal", color: "#5cc8ff", desc: isAr ? "بوابة تحكم لشبكة محلية تدير DHCP وحصص الاستهلاك لكل مستخدم وتسجيل الحركة." : "Gateway utility handling DHCP, captive portal auth, per-user quotas & telemetry.", tags: ["Python", "Networking", "DHCP"] },
+      { id: "isolation", slug: "windows-app-isolation", url: "https://github.com/ghassanelgendy/windows-app-isolation", ring: 1, label: "Win App Isolation", color: "#ff6b2c", desc: isAr ? "حزمة PowerShell تفحص تغييرات المثبتات وتطبق قيود جدار الحماية تلقائيا." : "PowerShell forensic toolkit diffing installer changes and firewalling untrusted apps.", tags: ["PowerShell", "Security", "Windows"] },
+      { id: "sebha", slug: "mouse-sebha", url: "https://github.com/ghassanelgendy/mouse-sebha", ring: 1, label: "Mouse Sebha", color: "#3ddc97", desc: isAr ? "برنامج مكتبي خفيف يحول زر الفأرة إلى مسبحة ورفيق للأذكار على Linux وWindows." : "Lightweight cross-platform tray utility turning a mouse click into a digital tasbih.", tags: ["Python", "Desktop", "Linux"] },
+      { id: "batcave", slug: "batcave-homelab", url: null, ring: 1, label: "Batcave Stack", color: "#5cc8ff", desc: isAr ? "بنية استضافة ذاتية تضم مكدس ERP ومراقبة النماذج اللغوية خلف Cloudflare Tunnel." : "Self-hosted infrastructure hosting ERP stacks, Langfuse tracing & local automation.", tags: ["Docker", "Cloudflare", "Linux"] },
     ];
 
-    const nodes = specs.map((s, i) => {
-      const ang = (i / specs.length) * Math.PI * 2;
-      return {
+    const ring0 = specs.filter((s) => s.ring === 0);
+    const ring1 = specs.filter((s) => s.ring === 1);
+    const nodes = [];
+    ring0.forEach((s, i) => {
+      const ang = (i / ring0.length) * Math.PI * 2 - Math.PI / 2;
+      nodes.push({
         ...s,
-        x: dims.w * 0.5 + Math.cos(ang) * Math.min(dims.w * 0.28, 160),
-        y: dims.h * 0.5 + Math.sin(ang) * 118,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        r: 18,
-      };
+        x: dims.w * 0.5 + Math.cos(ang) * Math.min(dims.w * 0.17, 108),
+        y: dims.h * 0.5 + Math.sin(ang) * 86,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: (Math.random() - 0.5) * 0.2,
+      });
+    });
+    ring1.forEach((s, i) => {
+      const ang = (i / ring1.length) * Math.PI * 2 + 0.18;
+      nodes.push({
+        ...s,
+        x: dims.w * 0.5 + Math.cos(ang) * Math.min(dims.w * 0.36, 240),
+        y: dims.h * 0.48 + Math.sin(ang) * Math.min(dims.h * 0.33, 155),
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+      });
     });
 
     const edges = [
-      [0, 1], [0, 3], [0, 4], [1, 2], [1, 3], [2, 4], [3, 5], [1, 5], [2, 3]
+      [0, 1], [1, 2], [2, 4], [4, 0], [0, 3],
+      [0, 6], [1, 7], [1, 13], [2, 7], [2, 5],
+      [4, 5], [3, 8], [3, 9], [3, 12], [7, 13],
+      [13, 10], [5, 11], [6, 7], [8, 12], [9, 12],
     ];
 
     let activeIdx = 1;
@@ -687,6 +717,14 @@
       if (titleEl) titleEl.textContent = n.label;
       if (descEl) descEl.textContent = n.desc;
       if (linksEl) linksEl.innerHTML = n.tags.map((t) => `<span class="tag-chip">${esc(t)}</span>`).join("");
+      if (actionsEl) {
+        const prefix = isAr ? "/ar" : "";
+        const linkBtn = n.url
+          ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:7px 12px;font-size:0.8rem;">${isAr ? "فتح المشروع ↗" : "Open Project ↗"}</a>`
+          : "";
+        const archBtn = `<a href="${prefix}/projects/" class="pill-btn" style="font-size:0.78rem;">${isAr ? "كل الأنظمة" : "Systems Archive"}</a>`;
+        actionsEl.innerHTML = `${linkBtn}${archBtn}`;
+      }
     };
     selectNode(1);
 
@@ -695,24 +733,31 @@
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     };
 
-    const onDown = (e) => {
-      const pos = getPos(e);
+    const hitNode = (pos) => {
       for (let i = 0; i < nodes.length; i++) {
-        const dx = pos.x - nodes[i].x;
-        const dy = pos.y - nodes[i].y;
-        if (Math.hypot(dx, dy) <= 28) {
-          dragged = nodes[i];
-          selectNode(i);
-          canvas.setPointerCapture(e.pointerId);
-          break;
-        }
+        if (Math.hypot(pos.x - nodes[i].x, pos.y - nodes[i].y) <= 24) return i;
+      }
+      return -1;
+    };
+
+    const onDown = (e) => {
+      const idx = hitNode(getPos(e));
+      if (idx !== -1) {
+        dragged = nodes[idx];
+        selectNode(idx);
+        canvas.setPointerCapture(e.pointerId);
       }
     };
     const onMove = (e) => {
-      if (!dragged) return;
       const pos = getPos(e);
-      dragged.x = Math.max(36, Math.min(dims.w - 36, pos.x));
-      dragged.y = Math.max(36, Math.min(dims.h - 36, pos.y));
+      if (dragged) {
+        dragged.x = Math.max(46, Math.min(dims.w - 46, pos.x));
+        dragged.y = Math.max(36, Math.min(dims.h - 46, pos.y));
+        return;
+      }
+      const hIdx = hitNode(pos);
+      canvas.style.cursor = hIdx !== -1 ? "pointer" : "grab";
+      if (hIdx !== -1 && hIdx !== activeIdx) selectNode(hIdx);
     };
     const onUp = () => {
       dragged = null;
@@ -726,15 +771,41 @@
     let packetT = 0;
     const render = () => {
       ctx.clearRect(0, 0, dims.w, dims.h);
-      packetT = (packetT + 0.011) % 1;
+      packetT = (packetT + 0.01) % 1;
 
       if (!reducedMotion()) {
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const dx = nodes[i].x - nodes[j].x;
+            const dy = nodes[i].y - nodes[j].y;
+            const d = Math.hypot(dx, dy) || 1;
+            if (d < 84) {
+              const push = (84 - d) * 0.008;
+              if (nodes[i] !== dragged) {
+                nodes[i].vx += (dx / d) * push;
+                nodes[i].vy += (dy / d) * push;
+              }
+              if (nodes[j] !== dragged) {
+                nodes[j].vx -= (dx / d) * push;
+                nodes[j].vy -= (dy / d) * push;
+              }
+            }
+          }
+        }
         for (const n of nodes) {
           if (n === dragged) continue;
+          n.vx = Math.max(-0.55, Math.min(0.55, n.vx * 0.992));
+          n.vy = Math.max(-0.55, Math.min(0.55, n.vy * 0.992));
           n.x += n.vx;
           n.y += n.vy;
-          if (n.x < 52 || n.x > dims.w - 52) n.vx *= -1;
-          if (n.y < 42 || n.y > dims.h - 42) n.vy *= -1;
+          if (n.x < 56 || n.x > dims.w - 56) {
+            n.vx *= -1;
+            n.x = Math.max(56, Math.min(dims.w - 56, n.x));
+          }
+          if (n.y < 36 || n.y > dims.h - 46) {
+            n.vy *= -1;
+            n.y = Math.max(36, Math.min(dims.h - 46, n.y));
+          }
         }
       }
 
@@ -745,17 +816,16 @@
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = lit ? "rgba(255, 107, 44, 0.72)" : "rgba(236, 235, 228, 0.14)";
-        ctx.lineWidth = lit ? 2 : 1;
+        ctx.strokeStyle = lit ? "rgba(255, 107, 44, 0.72)" : "rgba(236, 235, 228, 0.13)";
+        ctx.lineWidth = lit ? 1.8 : 0.9;
         ctx.stroke();
 
-        // Glowing data packet flowing along lit edges
         if (!reducedMotion() && lit) {
-          const t = (packetT + eIdx * 0.23) % 1;
+          const t = (packetT + eIdx * 0.19) % 1;
           const px = a.x + (b.x - a.x) * t;
           const py = a.y + (b.y - a.y) * t;
           ctx.beginPath();
-          ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+          ctx.arc(px, py, 3, 0, Math.PI * 2);
           ctx.fillStyle = "#ffc53d";
           ctx.fill();
         }
@@ -765,13 +835,13 @@
         const isSel = idx === activeIdx;
         if (isSel && !reducedMotion()) {
           ctx.beginPath();
-          ctx.arc(n.x, n.y, 26 + Math.sin(packetT * Math.PI * 2) * 3, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(255, 107, 44, 0.35)";
-          ctx.lineWidth = 1.5;
+          ctx.arc(n.x, n.y, 20 + Math.sin(packetT * Math.PI * 2) * 3, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(255, 107, 44, 0.38)";
+          ctx.lineWidth = 1.4;
           ctx.stroke();
         }
         ctx.beginPath();
-        ctx.arc(n.x, n.y, isSel ? 22 : 17, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, isSel ? 15 : 11, 0, Math.PI * 2);
         ctx.fillStyle = isSel ? n.color : "#1c1c18";
         ctx.fill();
         ctx.lineWidth = 2;
@@ -779,10 +849,10 @@
         ctx.stroke();
 
         ctx.direction = "ltr";
-        ctx.font = '700 11px "JetBrains Mono", monospace';
-        ctx.fillStyle = "#ecebe4";
+        ctx.font = `${isSel ? "700" : "500"} 10.5px "JetBrains Mono", monospace`;
+        ctx.fillStyle = isSel ? "#ffffff" : "#b8b4a8";
         ctx.textAlign = "center";
-        ctx.fillText(n.label, n.x, n.y + (isSel ? 38 : 33));
+        ctx.fillText(n.label, n.x, n.y + (isSel ? 28 : 24));
       });
 
       rafId = requestAnimationFrame(render);
@@ -1210,10 +1280,10 @@
       const prefix = isAr ? "/ar" : "";
       const entries = [
         { k: "PAGE", t: isAr ? "الرئيسية والأنظمة الأساسية" : "Home & Flagships", href: `${prefix}/` },
-        { k: "PAGE", t: isAr ? "أرشيف الأنظمة (13)" : "Systems Archive (13)", href: `${prefix}/projects/` },
+        { k: "PAGE", t: isAr ? "أرشيف الأنظمة" : "Systems Archive", href: `${prefix}/projects/` },
         { k: "PAGE", t: isAr ? "الخبرات والشهادات" : "Experience & Credentials", href: `${prefix}/experience/` },
-        { k: "PAGE", t: isAr ? "المدونة (9 مقالات)" : "Engineering Blog (9)", href: `${prefix}/blog/` },
-        { k: "PAGE", t: isAr ? "صندوق الأدوات (88)" : "Toolbox (88)", href: `${prefix}/toolbox/` },
+        { k: "PAGE", t: isAr ? "المدونة التقنية" : "Engineering Blog", href: `${prefix}/blog/` },
+        { k: "PAGE", t: isAr ? "صندوق الأدوات" : "Toolbox", href: `${prefix}/toolbox/` },
         { k: "PAGE", t: isAr ? "تواصل وفحص 24 ساعة" : "Contact & 24h Audit", href: `${prefix}/contact/` },
         { k: "LANG", t: isAr ? "Switch to English" : "التحويل إلى العربية", langSwitch: true },
         ...((window.PORTFOLIO_DATA?.posts || []).slice(0, 5).map((p) => ({

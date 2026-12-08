@@ -1275,27 +1275,24 @@ html[dir="rtl"] .marquee-track {
   to { transform: translateX(50%); }
 }
 
-/* Editorial Proof Strip (4 columns, open borders) */
+/* Editorial Proof Strip (4 columns, spacious padded hover cards) */
 .receipt-grid {
   margin-top: clamp(64px, 8vw, 96px);
-  padding-block: 32px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px 32px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: transparent;
+  gap: 20px;
 }
 
 .receipt-cell {
-  border: 0;
-  padding: 6px 4px;
-  transition: transform 0.22s var(--ease-out);
+  border: 1px solid var(--line);
+  background: rgba(22, 22, 19, 0.65);
+  padding: 26px 26px;
+  transition: transform 0.22s var(--ease-out), background-color 0.22s ease, border-color 0.22s ease;
 }
 
 .receipt-cell:hover {
-  background: transparent;
-  transform: translateY(-2px);
+  background: var(--surface);
+  transform: translateY(-3px);
 }
 
 .receipt-val {
@@ -1492,10 +1489,11 @@ html[lang="ar"] .case-fact dt {
 
 /* 3D CSS Flip Stage (Visual Proof Front <-> Blueprint Spec Back) */
 .case-visual-col {
-  padding: clamp(16px, 2.5vw, 24px);
+  padding: clamp(18px, 2.5vw, 24px);
   background: var(--raised);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 12px;
 }
 
@@ -1549,15 +1547,12 @@ html[lang="ar"] .case-fact dt {
 .flip-stage {
   perspective: 1400px;
   position: relative;
-  min-height: 330px;
-  flex: 1;
+  width: 100%;
 }
 
 .flip-inner {
   position: relative;
   width: 100%;
-  height: 100%;
-  min-height: 330px;
   transform-style: preserve-3d;
   transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1567,8 +1562,6 @@ html[lang="ar"] .case-fact dt {
 }
 
 .flip-face {
-  position: absolute;
-  inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border: 1px solid var(--line-strong);
@@ -1579,12 +1572,17 @@ html[lang="ar"] .case-fact dt {
 }
 
 .flip-front {
+  position: relative;
   z-index: 2;
+  width: 100%;
 }
 
 .flip-back {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
   transform: rotateY(180deg);
-  padding: 18px 20px;
+  padding: 16px 20px;
   justify-content: space-between;
   background:
     linear-gradient(rgba(92, 200, 255, 0.04) 1px, transparent 1px),
@@ -1618,20 +1616,19 @@ html[lang="ar"] .case-fact dt {
 
 .shot-img-wrap {
   position: relative;
-  flex: 1;
-  background: #0c0c0b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--surface);
   overflow: hidden;
 }
 
 .shot-img {
   width: 100%;
   height: 100%;
-  max-height: 295px;
+  max-height: none;
   object-fit: cover;
   object-position: top center;
+  display: block;
 }
 
 .shot-img.is-diagram {
@@ -1935,7 +1932,7 @@ html[lang="ar"] .field-label {
 
 .constellation-canvas-box {
   position: relative;
-  min-height: 410px;
+  min-height: 490px;
   border-inline-end: 1px solid var(--line);
   background:
     radial-gradient(circle at 50% 45%, rgba(255, 107, 44, 0.08), transparent 65%),
@@ -1944,7 +1941,7 @@ html[lang="ar"] .field-label {
 
 #constellation-canvas {
   width: 100%;
-  height: 410px;
+  height: 490px;
   display: block;
   cursor: grab;
   touch-action: none;
@@ -2342,6 +2339,12 @@ html[lang="ar"] .field-label {
   .receipt-grid,
   .process-grid {
     grid-template-columns: 1fr;
+  }
+  .constellation-canvas-box {
+    min-height: 420px;
+  }
+  #constellation-canvas {
+    height: 420px;
   }
   .brand-meta {
     display: none;
